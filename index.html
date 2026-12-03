@@ -10,25 +10,36 @@
   <style>
     :root {
       --bg-cream: #faf6f0;
-      --bg-card: #ffffff;
+      --bg-card: rgba(255, 253, 249, 0.96);
       --bg-soft: #f3ece1;
       --emerald-deep: #14362d;
       --emerald-mid: #1f4f42;
+      --emerald-dark: #0c231d;
       --gold: #b88c3a;
-      --gold-light: #e2c27d;
+      --gold-light: #e7c882;
+      --rosegold: #c97e68;
+      --rosegold-light: #f0b8a8;
       --text-main: #222624;
       --text-muted: #5f6763;
-      --border-soft: rgba(184, 140, 58, 0.24);
-      --shadow-soft: 0 14px 36px rgba(20, 54, 45, 0.08);
+      --border-soft: rgba(201, 126, 104, 0.34);
+      --shadow-soft: 0 14px 36px rgba(9, 28, 23, 0.24);
       --radius-lg: 22px;
       --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
+    /* Lapisan kertas paling belakang: hijau mewah bertekstur motif batik arab */
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
+      background-color: var(--emerald-deep);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(240, 184, 168, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(231, 200, 130, 0.14), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-width='1.1'%3E%3Cpath d='M60 8 L82 30 L60 52 L38 30 Z' stroke='%23e7c882' stroke-opacity='0.14'/%3E%3Cpath d='M60 68 L82 90 L60 112 L38 90 Z' stroke='%23f0b8a8' stroke-opacity='0.14'/%3E%3Cpath d='M8 60 L30 38 L52 60 L30 82 Z' stroke='%23f0b8a8' stroke-opacity='0.14'/%3E%3Cpath d='M68 60 L90 38 L112 60 L90 82 Z' stroke='%23e7c882' stroke-opacity='0.14'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23e7c882' stroke-opacity='0.16'/%3E%3Ccircle cx='60' cy='60' r='7' stroke='%23f0b8a8' stroke-opacity='0.2'/%3E%3Cpath d='M0 0 Q30 15 60 0 T120 0' stroke='%23e7c882' stroke-opacity='0.1'/%3E%3Cpath d='M0 120 Q30 105 60 120 T120 120' stroke='%23f0b8a8' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(165deg, #102d25 0%, #173e33 50%, #0d251f 100%);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
@@ -39,8 +50,9 @@
       inset: 0;
       z-index: 100;
       background:
-        radial-gradient(circle at top, rgba(226, 194, 125, 0.16), transparent 55%),
-        linear-gradient(165deg, #102b24 0%, #173d33 55%, #0e241e 100%);
+        radial-gradient(circle at top, rgba(240, 184, 168, 0.16), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-width='1.15'%3E%3Cpath d='M60 10 L80 30 L60 50 L40 30 Z' stroke='%23e7c882' stroke-opacity='0.16'/%3E%3Cpath d='M60 70 L80 90 L60 110 L40 90 Z' stroke='%23f0b8a8' stroke-opacity='0.16'/%3E%3Ccircle cx='60' cy='60' r='14' stroke='%23f0b8a8' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(165deg, #0e2821 0%, #163b30 55%, #0b201a 100%);
       color: #fdfbf7;
       display: flex;
       align-items: center;
@@ -58,22 +70,45 @@
     }
 
     .cover-inner {
+      position: relative;
       max-width: 560px;
       width: 100%;
-      padding: 36px 28px;
+      padding: 38px 28px;
       border-radius: 28px;
-      border: 1px solid rgba(226, 194, 125, 0.35);
-      background: rgba(16, 43, 36, 0.72);
+      border: 1.5px solid rgba(240, 184, 168, 0.45);
+      background: rgba(14, 38, 31, 0.84);
       backdrop-filter: blur(8px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .batik-corner {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .batik-corner.tl { top: 6px; left: 6px; }
+    .batik-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .batik-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .batik-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .batik-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 14px;
     }
 
     .cover-kicker {
       font-size: 0.78rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--rosegold-light), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .cover-names {
@@ -82,7 +117,7 @@
       line-height: 1.18;
       color: #fff8e7;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-      margin: 10px 0 18px;
+      margin: 8px 0 16px;
     }
 
     .cover-names span.amp {
@@ -90,16 +125,16 @@
       font-family: 'Cinzel Decorative', serif;
       font-size: 1rem;
       letter-spacing: 0.2em;
-      color: var(--gold-light);
+      color: var(--rosegold-light);
       margin: 4px 0;
     }
 
     .guest-box {
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(226, 194, 125, 0.32);
+      border: 1px solid rgba(240, 184, 168, 0.36);
       border-radius: 16px;
       padding: 16px 20px;
-      margin: 18px auto 24px;
+      margin: 16px auto 22px;
       max-width: 400px;
     }
 
@@ -111,7 +146,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background: linear-gradient(135deg, var(--rosegold-light) 0%, var(--gold-light) 55%, var(--gold) 100%);
       color: #132922;
       font-weight: 700;
       font-size: 0.96rem;
@@ -119,47 +154,84 @@
       border-radius: 999px;
       padding: 14px 32px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(184, 140, 58, 0.35);
+      box-shadow: 0 10px 26px rgba(201, 126, 104, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(184, 140, 58, 0.45); }
+    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(231, 200, 130, 0.45); }
     .cover-doa { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: #e6dfd1; opacity: 0.92; }
 
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 64px 0; }
+    section { padding: 54px 0; }
 
     .hero {
-      padding-top: 56px;
-      padding-bottom: 52px;
+      padding-top: 52px;
+      padding-bottom: 48px;
       text-align: center;
-      background: radial-gradient(circle at top, rgba(184, 140, 58, 0.12), transparent 65%);
-      border-bottom: 1px solid var(--border-soft);
+      background:
+        radial-gradient(circle at top, rgba(240, 184, 168, 0.16), transparent 65%),
+        rgba(14, 39, 32, 0.55);
+      border-bottom: 1px solid rgba(240, 184, 168, 0.28);
     }
 
-    .bismillah { font-family: 'Amiri', serif; font-size: 1.85rem; color: var(--emerald-deep); margin-bottom: 10px; }
-    .hero-sub { font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .hero-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem, 7.5vw, 4.4rem); line-height: 1.15; color: var(--emerald-deep); margin: 8px 0 14px; }
-    .hero-names span.amp { display: block; font-family: 'Cinzel Decorative', serif; font-size: 1.05rem; letter-spacing: 0.22em; color: var(--gold); margin: 4px 0; }
+    .bismillah { font-family: 'Amiri', serif; font-size: 1.85rem; color: var(--gold-light); margin-bottom: 8px; }
+    .hero-sub {
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rosegold-light);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7.5vw, 4.4rem);
+      line-height: 1.15;
+      color: #fffaf0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin: 6px 0 12px;
+    }
+    .hero-names span.amp {
+      display: block;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      color: var(--rosegold-light);
+      margin: 4px 0;
+    }
 
     .hero-date {
       display: inline-block;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
+      background: rgba(255, 253, 249, 0.95);
+      border: 1px solid rgba(201, 126, 104, 0.45);
       color: var(--emerald-deep);
       font-weight: 600;
       font-size: 0.95rem;
-      padding: 8px 20px;
+      padding: 8px 22px;
       border-radius: 999px;
-      margin-top: 6px;
+      margin-top: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
     .countdown { display: grid; grid-template-columns: repeat(4, minmax(68px, 1fr)); gap: 12px; max-width: 480px; margin: 28px auto 0; }
-    .count-box { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px 8px; box-shadow: var(--shadow-soft); }
+    .count-box {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(201, 126, 104, 0.36);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      box-shadow: var(--shadow-soft);
+    }
     .count-num { font-size: 1.65rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
-    .count-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 4px; }
+    .count-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rosegold); font-weight: 700; margin-top: 4px; }
 
-    .music-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-soft); max-width: 640px; margin: 0 auto; }
+    .music-card, .couple-card, .event-card, .venue-box, .form-card, .wishes-panel {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(201, 126, 104, 0.35);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .music-card { border-radius: var(--radius-lg); padding: 24px 22px; max-width: 640px; margin: 0 auto; }
     .music-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .music-title-now { font-weight: 700; font-size: 1rem; color: var(--emerald-deep); }
     .music-sub-now { font-size: 0.82rem; color: var(--text-muted); }
@@ -169,37 +241,72 @@
     .track-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px;
-      border: 1px solid var(--border-soft); background: var(--bg-soft); color: var(--emerald-deep);
+      border: 1px solid rgba(201, 126, 104, 0.32); background: var(--bg-soft); color: var(--emerald-deep);
       font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
 
-    .track-item.active { background: var(--emerald-deep); color: #fff8e7; border-color: var(--emerald-deep); }
-    .track-meta { font-size: 0.76rem; opacity: 0.8; font-weight: 500; }
+    .track-item.active {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #fff8e7;
+      border-color: var(--gold-light);
+    }
+    .track-meta { font-size: 0.76rem; opacity: 0.82; font-weight: 500; }
 
-    .section-header { text-align: center; margin-bottom: 34px; }
-    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
-    .section-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.35rem, 3.2vw, 1.95rem); color: var(--emerald-deep); margin-bottom: 10px; }
-    .section-desc { max-width: 620px; margin: 0 auto; color: var(--text-muted); font-size: 0.96rem; }
+    .section-header { text-align: center; margin-bottom: 32px; }
+    .section-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--rosegold-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+      color: #fffaf0;
+      margin-bottom: 8px;
+    }
+    .section-desc { max-width: 620px; margin: 0 auto; color: #e4ded2; font-size: 0.96rem; }
 
     .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .couple-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center; box-shadow: var(--shadow-soft); }
-    .couple-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+    .couple-card { border-radius: var(--radius-lg); padding: 34px 24px; text-align: center; }
+    .couple-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--rosegold); font-weight: 700; margin-bottom: 8px; }
     .couple-name { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--emerald-deep); line-height: 1.2; margin-bottom: 10px; }
     .couple-parents { font-size: 0.92rem; color: var(--text-muted); }
     .couple-parents strong { color: var(--text-main); }
 
-    .verse-card { margin-top: 28px; background: var(--emerald-deep); color: #fdfbf7; border-radius: var(--radius-lg); padding: 28px 24px; text-align: center; box-shadow: var(--shadow-soft); }
+    .verse-card {
+      margin-top: 28px;
+      background: rgba(12, 35, 29, 0.88);
+      border: 1.5px solid rgba(231, 200, 130, 0.42);
+      color: #fdfbf7;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
     .verse-card p { max-width: 680px; margin: 0 auto 10px; font-style: italic; color: #f3ece1; font-size: 0.95rem; }
-    .verse-ref { font-size: 0.84rem; font-weight: 600; color: var(--gold-light); }
+    .verse-ref { font-size: 0.84rem; font-weight: 700; color: var(--rosegold-light); }
 
     .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .event-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 28px 24px; box-shadow: var(--shadow-soft); }
-    .event-badge { display: inline-block; background: var(--bg-soft); color: var(--emerald-deep); font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .event-card { border-radius: var(--radius-lg); padding: 28px 24px; }
+    .event-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(240, 184, 168, 0.25), rgba(231, 200, 130, 0.25));
+      border: 1px solid rgba(201, 126, 104, 0.35);
+      color: var(--emerald-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
     .event-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 1.25rem; color: var(--emerald-deep); margin-bottom: 14px; }
     .event-detail { font-size: 0.94rem; color: var(--text-main); margin-bottom: 8px; }
     .event-detail span { color: var(--text-muted); display: inline-block; min-width: 74px; }
 
-    .venue-box { margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .venue-box { margin-top: 24px; border-radius: var(--radius-lg); padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .venue-info h4 { font-size: 1.12rem; color: var(--emerald-deep); margin-bottom: 4px; }
     .venue-info p { font-size: 0.92rem; color: var(--text-muted); }
 
@@ -209,64 +316,130 @@
       text-decoration: none; border-radius: 12px; padding: 11px 18px; font-size: 0.88rem;
       font-weight: 600; cursor: pointer; border: none; transition: transform 0.2s ease, background 0.2s ease;
     }
-    .btn-primary { background: var(--emerald-deep); color: #fff; }
-    .btn-primary:hover { background: var(--emerald-mid); transform: translateY(-1px); }
-    .btn-secondary { background: var(--bg-soft); color: var(--emerald-deep); border: 1px solid var(--border-soft); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #fffaf0;
+      border: 1px solid rgba(231, 200, 130, 0.4);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--emerald-deep);
+      border: 1px solid rgba(201, 126, 104, 0.35);
+    }
     .btn-secondary:hover { background: #eadfce; transform: translateY(-1px); }
 
     .rsvp-layout { display: grid; grid-template-columns: minmax(290px, 1fr) minmax(320px, 1.25fr); gap: 24px; align-items: start; }
     @media (max-width: 768px) { .rsvp-layout { grid-template-columns: 1fr; } }
 
-    .form-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-soft); }
+    .form-card { border-radius: var(--radius-lg); padding: 26px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--emerald-deep); margin-bottom: 6px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #d5cdc0;
       background: #fcfaf7; font-family: inherit; font-size: 0.92rem; color: var(--text-main);
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--emerald-mid); background: #fff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--rosegold); background: #fff; }
 
-    .wishes-panel { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-soft); }
+    .wishes-panel { border-radius: var(--radius-lg); padding: 22px; }
     .wishes-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .wishes-count { font-size: 0.86rem; font-weight: 700; color: var(--emerald-deep); }
     .search-input { flex: 1; min-width: 180px; padding: 9px 12px; border-radius: 10px; border: 1px solid #d5cdc0; font-family: inherit; font-size: 0.86rem; background: #fcfaf7; }
 
     .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .chip-btn { border: 1px solid var(--border-soft); background: var(--bg-soft); color: var(--emerald-deep); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
-    .chip-btn.active { background: var(--emerald-deep); color: #fff8e7; border-color: var(--emerald-deep); }
+    .chip-btn {
+      border: 1px solid rgba(201, 126, 104, 0.35); background: var(--bg-soft); color: var(--emerald-deep);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    }
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #fff8e7;
+      border-color: var(--gold-light);
+    }
 
     .wishes-list { max-height: 460px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
-    .wish-item { background: var(--bg-soft); border-radius: 14px; padding: 13px 16px; border-left: 3px solid var(--gold); }
+    .wish-item {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 13px 16px;
+      border-left: 3.5px solid var(--rosegold);
+    }
     .wish-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     .wish-author { font-weight: 700; font-size: 0.92rem; color: var(--emerald-deep); }
-    .wish-badge { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #ffffff; color: var(--text-muted); border: 1px solid rgba(20, 54, 45, 0.12); }
+    .wish-badge {
+      font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      background: #ffffff; color: var(--rosegold); border: 1px solid rgba(201, 126, 104, 0.35);
+    }
     .wish-text { font-size: 0.9rem; color: var(--text-main); }
 
-    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(184, 140, 58, 0.18); font-size: 0.84rem; color: var(--text-muted); }
-    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(201, 126, 104, 0.25); font-size: 0.84rem; color: var(--text-muted); }
+    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(201, 126, 104, 0.35); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
     .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    footer { text-align: center; padding: 40px 20px 64px; border-top: 1px solid var(--border-soft); color: var(--text-muted); font-size: 0.9rem; }
-    footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--emerald-deep); margin-bottom: 6px; }
+    footer {
+      text-align: center;
+      padding: 40px 20px 64px;
+      border-top: 1px solid rgba(240, 184, 168, 0.28);
+      background: rgba(11, 31, 25, 0.75);
+      color: #e4ded2;
+      font-size: 0.9rem;
+    }
+    footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: var(--gold-light); margin-bottom: 4px; }
 
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-      background: var(--emerald-deep); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease; z-index: 120;
+      background: var(--emerald-deep); color: #fff; border: 1px solid var(--rosegold-light);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 120;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="rgGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f0b8a8" />
+        <stop offset="50%" stop-color="#e7c882" />
+        <stop offset="100%" stop-color="#c97e68" />
+      </linearGradient>
+      <g id="batikCornerMotif">
+        <path d="M4 4 H56 C40 6 28 14 22 28 C16 14 8 8 4 4 Z" fill="url(#rgGoldGrad)" fill-opacity="0.22" stroke="url(#rgGoldGrad)" stroke-width="1.3" />
+        <path d="M4 4 V56 C6 40 14 28 28 22 C14 16 8 8 4 4 Z" fill="url(#rgGoldGrad)" fill-opacity="0.18" stroke="url(#rgGoldGrad)" stroke-width="1.3" />
+        <circle cx="14" cy="14" r="4.5" fill="none" stroke="#f0b8a8" stroke-width="1.2" />
+        <circle cx="14" cy="14" r="1.6" fill="#e7c882" />
+        <path d="M26 10 Q38 10 44 18 Q34 22 26 10 Z" fill="none" stroke="#e7c882" stroke-width="1.1" />
+        <path d="M10 26 Q10 38 18 44 Q22 34 10 26 Z" fill="none" stroke="#f0b8a8" stroke-width="1.1" />
+      </g>
+      <g id="batikArabDivider">
+        <line x1="8" y1="14" x2="92" y2="14" stroke="url(#rgGoldGrad)" stroke-width="1.1" stroke-opacity="0.7" />
+        <polygon points="120,4 132,14 120,24 108,14" fill="none" stroke="#e7c882" stroke-width="1.2" />
+        <circle cx="120" cy="14" r="4" fill="#f0b8a8" fill-opacity="0.85" />
+        <path d="M98 14 Q104 6 108 14 Q104 22 98 14 Z" fill="none" stroke="#f0b8a8" stroke-width="1.1" />
+        <path d="M142 14 Q136 6 132 14 Q136 22 142 14 Z" fill="none" stroke="#f0b8a8" stroke-width="1.1" />
+        <line x1="148" y1="14" x2="232" y2="14" stroke="url(#rgGoldGrad)" stroke-width="1.1" stroke-opacity="0.7" />
+      </g>
+    </defs>
+  </svg>
+
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
+      <svg class="batik-corner tl" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+      <svg class="batik-corner tr" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+      <svg class="batik-corner bl" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+      <svg class="batik-corner br" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+
       <div class="cover-kicker">The Wedding Invitation</div>
       <div class="cover-names">
         Royhan Althaf Omar
         <span class="amp">&amp;</span>
         Fairuz Aulia Humaira
       </div>
+
+      <div class="batik-divider">
+        <svg width="240" height="28" viewBox="0 0 240 28"><use href="#batikArabDivider" /></svg>
+      </div>
+
       <p style="font-size: 0.9rem; color: #e6dfd1;">
         Ahad, 20 Desember 2026 &bull; Hotel Mercure Malang
       </p>
@@ -295,6 +468,9 @@
           <span class="amp">&amp;</span>
           Fairuz Aulia Humaira
         </h1>
+        <div class="batik-divider">
+          <svg width="240" height="28" viewBox="0 0 240 28"><use href="#batikArabDivider" /></svg>
+        </div>
         <div class="hero-date">Ahad, 20 Desember 2026 &bull; Hotel Mercure Malang</div>
 
         <div class="countdown" aria-label="Hitung mundur acara">
@@ -306,9 +482,12 @@
       </div>
     </header>
 
-    <section id="musik" style="padding-top: 32px; padding-bottom: 12px;">
+    <section id="musik" style="padding-top: 36px; padding-bottom: 12px;">
       <div class="container">
         <div class="music-card">
+          <svg class="batik-corner tl" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+          <svg class="batik-corner tr" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+
           <div class="music-header">
             <div>
               <div class="music-sub-now">Sedang Dipilih</div>
@@ -343,6 +522,9 @@
         <div class="section-header">
           <div class="section-tag">Calon Pengantin</div>
           <h2 class="section-title">Dua Hati Disatukan</h2>
+          <div class="batik-divider">
+            <svg width="240" height="28" viewBox="0 0 240 28"><use href="#batikArabDivider" /></svg>
+          </div>
           <p class="section-desc">
             Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan akad nikah dan resepsi pernikahan putra-putri kami.
           </p>
@@ -350,12 +532,16 @@
 
         <div class="couple-grid">
           <div class="couple-card">
+            <svg class="batik-corner tl" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+            <svg class="batik-corner br" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
             <div class="couple-role">Mempelai Pria</div>
             <div class="couple-name">Royhan Althaf Omar</div>
             <p class="couple-parents">Putra dari<br /><strong>Bpk. Alm. Omar Farooq Hashmi</strong></p>
           </div>
 
           <div class="couple-card">
+            <svg class="batik-corner tr" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
+            <svg class="batik-corner bl" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
             <div class="couple-role">Mempelai Wanita</div>
             <div class="couple-name">Fairuz Aulia Humaira</div>
             <p class="couple-parents">Putri dari<br /><strong>Bpk. M. Agung Nugroho</strong></p>
@@ -376,6 +562,9 @@
         <div class="section-header">
           <div class="section-tag">Rangkaian Acara</div>
           <h2 class="section-title">Waktu &amp; Tempat</h2>
+          <div class="batik-divider">
+            <svg width="240" height="28" viewBox="0 0 240 28"><use href="#batikArabDivider" /></svg>
+          </div>
           <p class="section-desc">
             Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan tersendiri bagi keluarga besar kedua mempelai.
           </p>
@@ -383,6 +572,7 @@
 
         <div class="event-grid">
           <div class="event-card">
+            <svg class="batik-corner tr" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
             <div class="event-badge">Prosesi Sakral</div>
             <h3>Akad Nikah</h3>
             <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
@@ -391,6 +581,7 @@
           </div>
 
           <div class="event-card">
+            <svg class="batik-corner tr" viewBox="0 0 68 68"><use href="#batikCornerMotif" /></svg>
             <div class="event-badge">Walimatul &lsquo;Ursy</div>
             <h3>Resepsi Pernikahan</h3>
             <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
@@ -421,6 +612,9 @@
         <div class="section-header">
           <div class="section-tag">Doa &amp; Konfirmasi</div>
           <h2 class="section-title">RSVP &amp; Ucapan Sahabat</h2>
+          <div class="batik-divider">
+            <svg width="240" height="28" viewBox="0 0 240 28"><use href="#batikArabDivider" /></svg>
+          </div>
           <p class="section-desc">
             Kirimkan konfirmasi kehadiran serta doa atau pesan kreatif untuk Royhan (Roy / Al / Althaf) dan Fairuz (Fay).
           </p>
@@ -486,7 +680,6 @@
   <div class="toast" id="toastBox">Notifikasi</div>
 
   <script>
-    // 1. Nama Tamu dari URL (?to=...)
     (function initGuestName() {
       const params = new URLSearchParams(window.location.search);
       const toParam = params.get("to");
@@ -499,7 +692,6 @@
       }
     })();
 
-    // 2. Hitung Mundur ke 20 Desember 2026 08:00 WIB (+07:00)
     const targetDate = new Date("2026-12-20T08:00:00+07:00").getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -512,7 +704,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 3. Pemutar Nasheed (3 File Muhammad al Muqit + File Picker Manual)
     const nasheedPlaylist = [
       { title: "I Rise", artist: "Muhammad al Muqit", src: "./" + encodeURI("i-rise.MP3") },
       { title: "Blessings of Love", artist: "Muhammad Al-Muqit", src: "./" + encodeURI("nasheed_028_blessings_of_love.mp3") },
@@ -583,7 +774,6 @@
       if (isLooping) loadTrack(currentTrackIndex + 1, true);
     });
 
-    // 4. Buka Undangan & Kalender
     const coverOverlay = document.getElementById("coverOverlay");
     document.getElementById("openInvitationBtn").addEventListener("click", () => {
       coverOverlay.classList.add("hidden");
@@ -617,7 +807,6 @@
       showToast("Jadwal acara berhasil diunduh (.ics)");
     });
 
-    // 5. Generator 1.270 Ucapan Kreatif & Variatif
     const wishesData = (() => {
       const featured = [
         {
