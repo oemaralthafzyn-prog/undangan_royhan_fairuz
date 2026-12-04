@@ -11,9 +11,10 @@
     :root {
       --bg-card: rgba(255, 253, 248, 0.96);
       --bg-soft: #f4ede0;
-      --emerald-deep: #0f3329;
-      --emerald-mid: #174639;
-      --emerald-dark: #09211a;
+      --emerald-deep: #0d4736;
+      --emerald-mid: #15624a;
+      --emerald-bright: #1c785b;
+      --emerald-dark: #093326;
       --gold: #c6973f;
       --gold-light: #f5db96;
       --gold-yellow: #ffe98a;
@@ -24,7 +25,7 @@
       --rosegold-bright: #fff1ed;
       --text-main: #1f2522;
       --text-muted: #5b6460;
-      --shadow-soft: 0 16px 38px rgba(5, 20, 16, 0.34);
+      --shadow-soft: 0 16px 38px rgba(4, 24, 18, 0.34);
       --radius-lg: 22px;
       --radius-md: 14px;
     }
@@ -36,11 +37,11 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--emerald-deep);
       background-image:
-        radial-gradient(circle at 50% 10%, rgba(240, 210, 138, 0.16), transparent 48%),
-        radial-gradient(circle at 85% 22%, rgba(245, 191, 176, 0.11), transparent 42%),
-        radial-gradient(circle at 15% 78%, rgba(240, 210, 138, 0.12), transparent 46%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-width='1.05'%3E%3Cpath d='M70 10 C86 26 86 44 70 60 C54 44 54 26 70 10 Z' stroke='%23f0d28a' stroke-opacity='0.14'/%3E%3Cpath d='M70 80 C86 96 86 114 70 130 C54 114 54 96 70 80 Z' stroke='%23f0d28a' stroke-opacity='0.14'/%3E%3Cpath d='M10 70 C26 54 44 54 60 70 C44 86 26 86 10 70 Z' stroke='%23f5bfb0' stroke-opacity='0.12'/%3E%3Cpath d='M80 70 C96 54 114 54 130 70 C114 86 96 86 80 70 Z' stroke='%23f5bfb0' stroke-opacity='0.12'/%3E%3Ccircle cx='70' cy='70' r='13' stroke='%23f0d28a' stroke-opacity='0.16'/%3E%3Ccircle cx='70' cy='70' r='5' stroke='%23f5bfb0' stroke-opacity='0.2'/%3E%3Cpath d='M22 22 Q45 34 70 22 T118 22' stroke='%23f0d28a' stroke-opacity='0.09'/%3E%3Cpath d='M22 118 Q45 106 70 118 T118 118' stroke='%23f5bfb0' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(165deg, #0b261e 0%, #123a2e 52%, #081c16 100%);
+        radial-gradient(circle at 50% 10%, rgba(255, 233, 138, 0.18), transparent 48%),
+        radial-gradient(circle at 85% 22%, rgba(255, 210, 198, 0.12), transparent 42%),
+        radial-gradient(circle at 15% 78%, rgba(255, 233, 138, 0.14), transparent 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-width='1.05'%3E%3Cpath d='M70 10 C86 26 86 44 70 60 C54 44 54 26 70 10 Z' stroke='%23ffe98a' stroke-opacity='0.14'/%3E%3Cpath d='M70 80 C86 96 86 114 70 130 C54 114 54 96 70 80 Z' stroke='%23ffe98a' stroke-opacity='0.14'/%3E%3Cpath d='M10 70 C26 54 44 54 60 70 C44 86 26 86 10 70 Z' stroke='%23ffd2c6' stroke-opacity='0.12'/%3E%3Cpath d='M80 70 C96 54 114 54 130 70 C114 86 96 86 80 70 Z' stroke='%23ffd2c6' stroke-opacity='0.12'/%3E%3Ccircle cx='70' cy='70' r='13' stroke='%23ffe98a' stroke-opacity='0.16'/%3E%3Ccircle cx='70' cy='70' r='5' stroke='%23ffd2c6' stroke-opacity='0.2'/%3E%3Cpath d='M22 22 Q45 34 70 22 T118 22' stroke='%23ffe98a' stroke-opacity='0.09'/%3E%3Cpath d='M22 118 Q45 106 70 118 T118 118' stroke='%23ffd2c6' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(165deg, #0d4736 0%, #15624a 52%, #0a382a 100%);
       background-attachment: scroll;
       color: var(--text-main);
       line-height: 1.65;
@@ -50,11 +51,11 @@
     .cover-overlay {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 999;
       background:
-        radial-gradient(circle at 50% 22%, rgba(255, 233, 138, 0.15), transparent 58%),
-        radial-gradient(circle at 50% 88%, rgba(255, 210, 198, 0.1), transparent 52%),
-        linear-gradient(175deg, #051c15 0%, #09281f 50%, #04140f 100%);
+        radial-gradient(circle at 50% 24%, rgba(255, 233, 138, 0.18), transparent 58%),
+        radial-gradient(circle at 50% 86%, rgba(255, 210, 198, 0.12), transparent 54%),
+        linear-gradient(175deg, #0c4434 0%, #135b45 50%, #093427 100%);
       color: #fdfbf7;
       display: flex;
       align-items: center;
@@ -62,29 +63,29 @@
       padding: 14px;
       text-align: center;
       overflow-y: auto;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .cover-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      display: none;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      display: none !important;
     }
 
     .cover-inner {
       position: relative;
       max-width: 540px;
       width: 100%;
-      padding: 52px 42px 52px;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 233, 138, 0.72);
+      padding: 46px 34px 44px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 233, 138, 0.78);
       box-shadow:
-        inset 0 0 0 6px rgba(5, 24, 18, 0.9),
-        0 28px 70px rgba(0, 0, 0, 0.72);
+        inset 0 0 0 5px rgba(10, 56, 42, 0.75),
+        0 24px 64px rgba(0, 0, 0, 0.45);
       background:
-        radial-gradient(ellipse at 50% 44%, rgba(16, 56, 43, 0.55) 0%, rgba(5, 22, 16, 0.92) 74%),
-        linear-gradient(180deg, #08241b 0%, #051912 55%, #03120d 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(28, 120, 91, 0.45) 0%, rgba(10, 54, 41, 0.92) 76%),
+        linear-gradient(180deg, #125843 0%, #0b3f30 100%);
       overflow: hidden;
     }
 
@@ -99,7 +100,7 @@
 
     .cover-content {
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
     .ornament-corner {
@@ -122,36 +123,25 @@
       margin: 0 auto 8px;
     }
 
-    .cover-bismillah-stack {
+    .cover-bismillah-special {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 4px 12px 2px;
+      padding: 2px 10px 4px;
       margin-bottom: 4px;
     }
 
-    .cover-bismillah-line1 {
+    .cover-bismillah-calligraphy {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.52rem, 4vw, 2rem);
+      font-size: clamp(1.85rem, 5.2vw, 2.55rem);
       font-weight: 700;
-      line-height: 1.05;
-      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 65%, var(--gold-yellow-mid) 100%);
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fffbe6 0%, var(--gold-yellow) 55%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
-    }
-
-    .cover-bismillah-line2 {
-      font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.32rem, 3.5vw, 1.75rem);
-      font-weight: 700;
-      line-height: 1.12;
-      margin-top: -2px;
-      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 65%, var(--gold-yellow-mid) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.42));
     }
 
     .calligraphy-arabic {
@@ -162,7 +152,7 @@
       background: linear-gradient(135deg, #fffdf0 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
     }
 
     .cover-kicker {
@@ -186,7 +176,7 @@
       background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.38));
     }
 
     .name-fairuz {
@@ -195,7 +185,7 @@
       background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.38));
     }
 
     .amp-love {
@@ -212,7 +202,6 @@
       background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
     }
 
     .amp-love-heart {
@@ -230,26 +219,26 @@
     }
 
     .guest-box {
-      background: rgba(5, 22, 16, 0.84);
-      border: 1px solid rgba(255, 233, 138, 0.5);
+      background: rgba(8, 44, 33, 0.86);
+      border: 1.5px solid rgba(255, 233, 138, 0.62);
       border-radius: 16px;
       padding: 13px 18px;
       margin: 12px auto 18px;
       max-width: 350px;
     }
 
-    .guest-label { font-size: 0.78rem; color: #e6dfd1; margin-bottom: 3px; }
-    .guest-name { font-size: 1.12rem; font-weight: 700; color: var(--gold-yellow); }
+    .guest-label { font-size: 0.78rem; color: #f0ebe0; margin-bottom: 3px; }
+    .guest-name { font-size: 1.14rem; font-weight: 700; color: var(--gold-yellow); }
 
     .btn-open {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
-      color: #112620;
+      color: #0d3a2c;
       font-weight: 700;
       font-size: 0.95rem;
       border: none;
@@ -257,7 +246,8 @@
       padding: 12px 28px;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -267,8 +257,8 @@
       padding: 0 12px;
       font-size: 0.8rem;
       font-style: italic;
-      color: #ece6d9;
-      opacity: 0.95;
+      color: #f2ede2;
+      opacity: 0.96;
     }
 
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
@@ -280,9 +270,9 @@
       padding-bottom: 46px;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 15%, rgba(240, 210, 138, 0.16), transparent 62%),
-        rgba(10, 32, 26, 0.62);
-      border-bottom: 1.5px solid rgba(240, 210, 138, 0.32);
+        radial-gradient(circle at 50% 15%, rgba(255, 233, 138, 0.18), transparent 62%),
+        rgba(14, 77, 58, 0.56);
+      border-bottom: 1.5px solid rgba(255, 233, 138, 0.36);
     }
 
     .hero-sub {
@@ -306,7 +296,7 @@
       background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.36));
     }
 
     .hero-fairuz {
@@ -315,7 +305,7 @@
       background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.36));
     }
 
     .hero-amp-love {
@@ -332,7 +322,6 @@
       background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
     }
 
     .flourish-bar {
@@ -345,8 +334,8 @@
     .hero-date {
       display: inline-block;
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.55);
-      box-shadow: inset 0 0 0 2px rgba(209, 134, 114, 0.22), 0 8px 20px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(198, 151, 63, 0.58);
+      box-shadow: inset 0 0 0 2px rgba(209, 134, 114, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
       color: var(--emerald-deep);
       font-weight: 700;
       font-size: 0.94rem;
@@ -358,7 +347,7 @@
     .countdown { display: grid; grid-template-columns: repeat(4, minmax(68px, 1fr)); gap: 12px; max-width: 480px; margin: 26px auto 0; }
     .count-box {
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.48);
+      border: 1.5px solid rgba(198, 151, 63, 0.5);
       border-radius: var(--radius-md);
       padding: 14px 8px;
       box-shadow: var(--shadow-soft);
@@ -369,7 +358,7 @@
     .music-card, .couple-card, .event-card, .venue-box, .form-card, .wishes-panel {
       position: relative;
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.45);
+      border: 1.5px solid rgba(198, 151, 63, 0.48);
       box-shadow:
         inset 0 0 0 4px rgba(245, 191, 176, 0.16),
         var(--shadow-soft);
@@ -411,7 +400,7 @@
       color: var(--gold-light);
       margin-bottom: 6px;
     }
-    .section-desc { max-width: 620px; margin: 0 auto; color: #e6e0d4; font-size: 0.96rem; }
+    .section-desc { max-width: 620px; margin: 0 auto; color: #f0ebe0; font-size: 0.96rem; }
 
     .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .couple-card { border-radius: var(--radius-lg); padding: 34px 24px; text-align: center; }
@@ -422,23 +411,23 @@
 
     .verse-card {
       margin-top: 28px;
-      background: rgba(9, 31, 25, 0.9);
-      border: 1.5px solid rgba(240, 210, 138, 0.45);
+      background: rgba(11, 61, 46, 0.9);
+      border: 1.5px solid rgba(255, 233, 138, 0.5);
       color: #fdfbf7;
       border-radius: var(--radius-lg);
       padding: 28px 24px;
       text-align: center;
       box-shadow: var(--shadow-soft);
     }
-    .verse-card p { max-width: 680px; margin: 0 auto 10px; font-style: italic; color: #f4eee2; font-size: 0.95rem; }
+    .verse-card p { max-width: 680px; margin: 0 auto 10px; font-style: italic; color: #f5f0e6; font-size: 0.95rem; }
     .verse-ref { font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
 
     .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .event-card { border-radius: var(--radius-lg); padding: 28px 24px; }
     .event-badge {
       display: inline-block;
-      background: linear-gradient(135deg, rgba(240, 210, 138, 0.26), rgba(245, 191, 176, 0.22));
-      border: 1px solid rgba(198, 151, 63, 0.42);
+      background: linear-gradient(135deg, rgba(240, 210, 138, 0.28), rgba(245, 191, 176, 0.24));
+      border: 1px solid rgba(198, 151, 63, 0.45);
       color: var(--emerald-deep);
       font-size: 0.78rem;
       font-weight: 700;
@@ -461,15 +450,15 @@
       font-weight: 600; cursor: pointer; border: none; transition: transform 0.2s ease, background 0.2s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-bright));
       color: #fffaf0;
-      border: 1px solid rgba(240, 210, 138, 0.45);
+      border: 1px solid rgba(255, 233, 138, 0.48);
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-secondary {
       background: var(--bg-soft);
       color: var(--emerald-deep);
-      border: 1px solid rgba(198, 151, 63, 0.4);
+      border: 1px solid rgba(198, 151, 63, 0.42);
     }
     .btn-secondary:hover { background: #ece2d0; transform: translateY(-1px); }
 
@@ -496,7 +485,7 @@
       border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
     .chip-btn.active {
-      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-bright));
       color: #fff8e7;
       border-color: var(--gold-light);
     }
@@ -532,9 +521,9 @@
     footer {
       text-align: center;
       padding: 40px 20px 64px;
-      border-top: 1.5px solid rgba(240, 210, 138, 0.3);
-      background: rgba(8, 25, 20, 0.82);
-      color: #e6e0d4;
+      border-top: 1.5px solid rgba(255, 233, 138, 0.34);
+      background: rgba(11, 61, 46, 0.82);
+      color: #f0ebe0;
       font-size: 0.9rem;
     }
     footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.35rem; color: var(--gold-light); margin-bottom: 4px; }
@@ -543,7 +532,7 @@
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
       background: var(--emerald-deep); color: #fff; border: 1px solid var(--gold-light);
       padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 120;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 1200;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -567,21 +556,21 @@
         <stop offset="100%" stop-color="#ffd2c6" />
       </linearGradient>
       <g id="royalScrollCorner">
-        <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#f0d28a" stroke-width="1.35" />
-        <path d="M5 5 V68 C6 48 13 33 27 24 C21 34 20 48 27 60 C27 46 32 34 44 27 C32 21 19 14 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.2" stroke="#f0d28a" stroke-width="1.35" />
-        <path d="M16 16 C28 14 40 19 48 29" fill="none" stroke="#f5bfb0" stroke-width="1.15" />
-        <path d="M16 16 C14 28 19 40 29 48" fill="none" stroke="#f5bfb0" stroke-width="1.15" />
-        <circle cx="15" cy="15" r="4.2" fill="none" stroke="#f0d28a" stroke-width="1.25" />
-        <circle cx="15" cy="15" r="1.6" fill="#f5bfb0" />
+        <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#ffe98a" stroke-width="1.35" />
+        <path d="M5 5 V68 C6 48 13 33 27 24 C21 34 20 48 27 60 C27 46 32 34 44 27 C32 21 19 14 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.2" stroke="#ffe98a" stroke-width="1.35" />
+        <path d="M16 16 C28 14 40 19 48 29" fill="none" stroke="#ffd2c6" stroke-width="1.15" />
+        <path d="M16 16 C14 28 19 40 29 48" fill="none" stroke="#ffd2c6" stroke-width="1.15" />
+        <circle cx="15" cy="15" r="4.2" fill="none" stroke="#ffe98a" stroke-width="1.25" />
+        <circle cx="15" cy="15" r="1.6" fill="#ffd2c6" />
       </g>
       <g id="royalDivider">
-        <path d="M10 15 C45 6 75 24 105 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.88" />
-        <path d="M145 15 C175 6 205 24 240 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.88" />
+        <path d="M10 15 C45 6 75 24 105 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.9" />
+        <path d="M145 15 C175 6 205 24 240 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.9" />
         <polygon points="125,5 137,15 125,25 113,15" fill="none" stroke="#ffe98a" stroke-width="1.35" />
         <circle cx="125" cy="15" r="4" fill="#ffd2c6" fill-opacity="0.95" />
       </g>
       <g id="loveAmpFrame">
-        <path d="M34 40 C16 28 6 18 12 10 C17 4 27 6 34 14 C41 6 51 4 56 10 C62 18 52 28 34 40 Z" fill="none" stroke="url(#blendLoveGrad)" stroke-width="1.65" stroke-opacity="0.9" />
+        <path d="M34 40 C16 28 6 18 12 10 C17 4 27 6 34 14 C41 6 51 4 56 10 C62 18 52 28 34 40 Z" fill="none" stroke="url(#blendLoveGrad)" stroke-width="1.65" stroke-opacity="0.92" />
       </g>
     </defs>
   </svg>
@@ -590,11 +579,11 @@
     <div class="cover-inner">
       <svg class="cover-ornate-svg" viewBox="0 0 540 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="url(#classicGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 14 H526 V746 H14 Z" stroke-width="2" stroke-opacity="0.88" />
-          <path d="M26 26 H125 L142 46 H398 L415 26 H514 V240 L494 257 V503 L514 520 V734 H415 L398 714 H142 L125 734 H26 V520 L46 503 V257 L26 240 Z" stroke-width="1.65" stroke-opacity="0.86" />
+          <path d="M14 14 H526 V746 H14 Z" stroke-width="2" stroke-opacity="0.9" />
+          <path d="M26 26 H125 L142 46 H398 L415 26 H514 V240 L494 257 V503 L514 520 V734 H415 L398 714 H142 L125 734 H26 V520 L46 503 V257 L26 240 Z" stroke-width="1.65" stroke-opacity="0.88" />
 
-          <path d="M112 714 C72 620 68 380 86 225 C102 108 178 64 270 64 C362 64 438 108 454 225 C472 380 468 620 428 714" stroke-width="2.1" stroke-opacity="0.9" />
-          <path d="M122 714 C84 622 80 384 97 232 C112 120 184 76 270 76 C356 76 428 120 443 232 C460 384 456 622 418 714" stroke-width="1.15" stroke-opacity="0.6" />
+          <path d="M112 714 C72 620 68 380 86 225 C102 108 178 64 270 64 C362 64 438 108 454 225 C472 380 468 620 428 714" stroke-width="2.1" stroke-opacity="0.92" />
+          <path d="M122 714 C84 622 80 384 97 232 C112 120 184 76 270 76 C356 76 428 120 443 232 C460 384 456 622 418 714" stroke-width="1.2" stroke-opacity="0.65" />
 
           <path d="M34 34 C72 36 102 58 118 94" stroke-width="1.65" />
           <path d="M34 34 C36 72 58 102 94 118" stroke-width="1.65" />
@@ -626,7 +615,7 @@
           <circle cx="444" cy="682" r="4" stroke-width="1.2" />
         </g>
 
-        <g fill="url(#classicGoldGrad)" fill-opacity="0.88">
+        <g fill="url(#classicGoldGrad)" fill-opacity="0.9">
           <circle cx="96" cy="78" r="1.8" />
           <circle cx="444" cy="78" r="1.8" />
           <circle cx="96" cy="682" r="1.8" />
@@ -638,9 +627,8 @@
 
       <div class="cover-content">
         <div class="calligraphy-top">
-          <div class="cover-bismillah-stack" aria-label="Bismillahirrahmanirrahim">
-            <span class="cover-bismillah-line1">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616;</span>
-            <span class="cover-bismillah-line2">&#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</span>
+          <div class="cover-bismillah-special" aria-label="Bismillahirrahmanirrahim">
+            <span class="cover-bismillah-calligraphy">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</span>
           </div>
           <svg width="200" height="22" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
@@ -655,7 +643,7 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.86rem; color: #ece6d9;">
+        <p style="font-size: 0.86rem; color: #f2ede2;">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
@@ -664,9 +652,10 @@
           <div class="guest-name" id="coverGuestName">Tamu Undangan</div>
         </div>
 
-        <button class="btn-open" id="openInvitationBtn" type="button">
+        <button class="btn-open" id="openInvitationBtn" type="button" onclick="window.__openWeddingInvitation && window.__openWeddingInvitation(event)">
           <span>&#9993;</span> Buka Undangan
         </button>
+
         <div class="cover-doa">
           &ldquo;Barakallahu laka wa baraka &lsquo;alaika wa jama&rsquo;a bainakuma fi khair.&rdquo;
         </div>
@@ -922,23 +911,31 @@
     }
 
     (function initGuestAndCover() {
-      function applyGuestName() {
+      function parseGuestFromUrl() {
         try {
-          const params = new URLSearchParams(window.location.search);
-          const rawTo = params.get("to");
-          const guestEl = document.getElementById("coverGuestName");
-          const nameInput = document.getElementById("guestNameInput");
-          if (rawTo && guestEl) {
-            const cleanName = decodeURIComponent(rawTo)
-              .replace(/\+/g, " ")
-              .replace(/^kepada(\s+yth\.?)?\s*/i, "")
-              .trim();
-            if (cleanName) {
-              guestEl.textContent = cleanName;
-              if (nameInput) nameInput.value = cleanName;
-            }
+          const searchStr = window.location.search || "";
+          const match = searchStr.match(/[?&]to=([^&#]*)/i);
+          const params = new URLSearchParams(searchStr);
+          const rawTo = (match && match[1]) || params.get("to") || "";
+          if (!rawTo) return "";
+          return decodeURIComponent(rawTo.replace(/\+/g, " "))
+            .replace(/^kepada(\s+yth\.?)?\s*/i, "")
+            .trim();
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function applyGuestName() {
+        const cleanName = parseGuestFromUrl();
+        const guestEl = document.getElementById("coverGuestName");
+        const nameInput = document.getElementById("guestNameInput");
+        if (cleanName && guestEl) {
+          guestEl.textContent = cleanName;
+          if (nameInput && !nameInput.value) {
+            nameInput.value = cleanName;
           }
-        } catch (_) {}
+        }
       }
 
       function revealInvitation(e) {
@@ -955,20 +952,19 @@
         }
       }
 
+      window.__openWeddingInvitation = revealInvitation;
+
       document.addEventListener("DOMContentLoaded", applyGuestName);
+      window.addEventListener("load", applyGuestName);
       applyGuestName();
 
-      document.addEventListener("click", (e) => {
-        if (e.target && e.target.closest("#openInvitationBtn")) {
-          revealInvitation(e);
-        }
-      }, true);
-
-      document.addEventListener("touchend", (e) => {
-        if (e.target && e.target.closest("#openInvitationBtn")) {
-          revealInvitation(e);
-        }
-      }, { passive: false, capture: true });
+      ["click", "pointerup", "touchend"].forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+          if (e.target && e.target.closest("#openInvitationBtn")) {
+            revealInvitation(e);
+          }
+        }, { passive: false, capture: true });
+      });
     })();
 
     const targetDate = new Date("2026-12-20T08:00:00+07:00").getTime();
@@ -1155,6 +1151,12 @@
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
           text: "Faaay jangan sampe kendoor kencangiin😂🤭🤭 Pegang komandonya yang solid ya Fay, biar kapal jalan lurus terus ke pelaminan dan seterusnya!"
+        },
+        {
+          name: "Jaehan",
+          badge: "Becanda & Wanti-wanti",
+          category: "becanda",
+          text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
         }
       ];
 
@@ -1164,12 +1166,7 @@
         category: "haru",
         text: "Jujur ngetik ini sambil senyum dan mata ikutan panas, Bang. Kita pernah ada di fase di mana rasanya semuanya berat dan penuh tanya, pernah jadi bagian terindah di masa lalu yang akhirnya belajar saling merelakan. Hari ini ngelihat Abang berdiri di titik ini, aku bangga banget sama Abang—bangga karena Abang nggak berhenti bertumbuh dan tetap milih jadi laki-laki yang baik. Tumbuhin cintamu di tempat yang bener ya, Bang. Aku yakin ini saatnya, dan semoga sama Fay, Abang nemuin rumah yang bikin hati tenang selamanya."
       };
-        name: "Jaehan",
-        badge:Wanti-wanti
-        category:Wanti-wanti
-        text: Ehh itu siapaa tolong kondisikan dong jangan komen aneh" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken
-         }
-      ];
+
       const firstNames = [
         "Raka", "Nadia", "Fajar", "Salsa", "Ardi", "Dinda", "Naufal", "Alya",
         "Rizky", "Citra", "Galih", "Melly", "Bima", "Tari", "Yusuf", "Putri",
