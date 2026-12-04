@@ -388,7 +388,8 @@
       border-color: var(--gold-light);
     }
 
-    .wishes-list { max-height: 460px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
+    /* Area scroll dibuat lebih panjang ke bawah */
+    .wishes-list { max-height: 780px; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 10px; }
     .wish-item {
       background: var(--bg-soft);
       border-radius: 14px;
@@ -930,33 +931,34 @@
       ];
 
       const funnyLines = [
-        (fn, n) => `Masih suka senyum-senyum sendiri pas inget dulu tebak-tebakan soal Royhan & Fairuz, eh tau-tau udah nyebar undangan akad jam 08.00 di Hotel Mercure Malang! (${fn} #${n})`,
-        (fn, n) => `Fay, kalau Althaf mulai pasang tampang sok puitis atau mode ngebutnya kambuh, langsung kasih kode keras dari samping aja biar balik ke setelan kalem. (${fn} #${n})`,
-        (fn, n) => `Bang Roy, jangan lupa latihan vokal dikit biar pas naik pelaminan nggak kalah sama suara nasheed pembuka—satu ruangan udah siap nyorakin! (${fn} #${n})`,
-        (fn, n) => `Konsep undangannya berasa gabungan nuansa Timur Tengah, Melayu, sama sentuhan kerajaan gitu ya? Awas prasmanannya jangan sampai kehabisan sebelum rombongan datang! (${fn} #${n})`,
-        (fn, n) => `Pesan darurat buat Fairuz: pegang komando setir rumah tangganya yang mantap, jangan kendor kalau Royhan lagi mode overthinking receh! (${fn} #${n})`,
-        (fn, n) => `Dari awal denger kabar tanggal 20 Desember 2026, instingku udah bilang ini bukan konten prank biasa. Selamat ya Roy & Fay, akhirnya resmi juga! (${fn} #${n})`,
-        (fn, n) => `Al, hati-hati ya kalau habis sah nanti malah makin betah di rumah dan lupa ngabarin sirkel—wajib sisain jatah foto bareng pas resepsi! (${fn} #${n})`,
-        (fn, n) => `Jujur baru kali ini liat undangan nikah yang bikin pengen cepet-cepet otw Malang sekalian ngecek porsi hidangan resepsinya. Lancar-lancar ya kalian! (${fn} #${n})`
+        () => "Masih suka senyum-senyum sendiri pas inget dulu tebak-tebakan soal Royhan & Fairuz, eh tau-tau udah nyebar undangan akad jam 08.00 di Hotel Mercure Malang!",
+        () => "Fay, kalau Althaf mulai pasang tampang sok puitis atau mode ngebutnya kambuh, langsung kasih kode keras dari samping aja biar balik ke setelan kalem.",
+        () => "Bang Roy, jangan lupa latihan vokal dikit biar pas naik pelaminan nggak kalah sama suara nasheed pembuka—satu ruangan udah siap nyorakin!",
+        () => "Konsep undangannya berasa gabungan nuansa Timur Tengah, Melayu, sama sentuhan kerajaan gitu ya? Awas prasmanannya jangan sampai kehabisan sebelum rombongan datang!",
+        () => "Pesan darurat buat Fairuz: pegang komando setir rumah tangganya yang mantap, jangan kendor kalau Royhan lagi mode overthinking receh!",
+        () => "Dari awal denger kabar tanggal 20 Desember 2026, instingku udah bilang ini bukan konten prank biasa. Selamat ya Roy & Fay, akhirnya resmi juga!",
+        () => "Al, hati-hati ya kalau habis sah nanti malah makin betah di rumah dan lupa ngabarin sirkel—wajib sisain jatah foto bareng pas resepsi!",
+        () => "Jujur baru kali ini liat undangan nikah yang bikin pengen cepet-cepet otw Malang sekalian ngecek porsi hidangan resepsinya. Lancar-lancar ya kalian!"
       ];
 
       const heartfeltLines = [
-        (fn, n) => `Menyaksikan perjalanan Royhan Althaf Omar dan Fairuz Aulia Humaira sampai ke gerbang pernikahan bikin hati ikut hangat dan bersyukur. (${fn} #${n})`,
-        (fn, n) => `Semoga akad di pagi 20 Desember 2026 menjadi awal yang penuh ketenangan, saling menjaga amanah, dan menguatkan di setiap musim kehidupan. (${fn} #${n})`,
-        (fn, n) => `Doa terbaik kami iringi untuk Roy dan Fay agar rumah tangga yang dibangun menjadi tempat pulang yang paling teduh dan diridhai Allah SWT. (${fn} #${n})`,
-        (fn, n) => `Terkadang kisah yang paling menenangkan datang setelah proses panjang yang sabar; semoga kebersamaan Royhan dan Fairuz langgeng sampai ke surga. (${fn} #${n})`,
-        (fn, n) => `Selamat menempuh hidup baru untuk Royhan dan Fairuz—semoga setiap langkah kecil kalian ke depan dipenuhi keberkahan dan kasih sayang yang bertumbuh. (${fn} #${n})`,
-        (fn, n) => `Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair, semoga rumah tangga Roy & Fay selalu lapang dalam rezeki dan kesabaran. (${fn} #${n})`
+        () => "Menyaksikan perjalanan Royhan Althaf Omar dan Fairuz Aulia Humaira sampai ke gerbang pernikahan bikin hati ikut hangat dan bersyukur.",
+        () => "Semoga akad di pagi 20 Desember 2026 menjadi awal yang penuh ketenangan, saling menjaga amanah, dan menguatkan di setiap musim kehidupan.",
+        () => "Doa terbaik kami iringi untuk Roy dan Fay agar rumah tangga yang dibangun menjadi tempat pulang yang paling teduh dan diridhai Allah SWT.",
+        () => "Terkadang kisah yang paling menenangkan datang setelah proses panjang yang sabar; semoga kebersamaan Royhan dan Fairuz langgeng sampai ke surga.",
+        () => "Selamat menempuh hidup baru untuk Royhan dan Fairuz—semoga setiap langkah kecil kalian ke depan dipenuhi keberkahan dan kasih sayang yang bertumbuh.",
+        () => "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair, semoga rumah tangga Roy & Fay selalu lapang dalam rezeki dan kesabaran."
       ];
 
       const familyLines = [
-        (fn, n) => `Turut berbahagia dan mendoakan kelancaran akad nikah serta resepsi Royhan Althaf Omar dan Fairuz Aulia Humaira di Hotel Mercure Malang. (${fn} #${n})`,
-        (fn, n) => `Alhamdulillah, akhirnya putra-putri kita melangkah ke jenjang suci; semoga Allah limpahkan sakinah, mawaddah, dan warahmah dalam keluarga kalian. (${fn} #${n})`,
-        (fn, n) => `Restu dan doa tulus dari keluarga menyertai setiap langkah Roy dan Fay menuju kehidupan berumah tangga yang penuh berkah dan kebaikan. (${fn} #${n})`,
-        (fn, n) => `Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar. (${fn} #${n})`
+        () => "Turut berbahagia dan mendoakan kelancaran akad nikah serta resepsi Royhan Althaf Omar dan Fairuz Aulia Humaira di Hotel Mercure Malang.",
+        () => "Alhamdulillah, akhirnya putra-putri kita melangkah ke jenjang suci; semoga Allah limpahkan sakinah, mawaddah, dan warahmah dalam keluarga kalian.",
+        () => "Restu dan doa tulus dari keluarga menyertai setiap langkah Roy dan Fay menuju kehidupan berumah tangga yang penuh berkah dan kebaikan.",
+        () => "Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar."
       ];
 
       const usedTexts = new Set();
+      const usedNames = new Set();
       const result = [];
 
       function pushUnique(item) {
@@ -966,7 +968,11 @@
         }
       }
 
-      topFeatured.forEach(pushUnique);
+      topFeatured.forEach((item) => {
+        usedNames.add(item.name);
+        pushUnique(item);
+      });
+      usedNames.add(jaehanWish.name);
 
       const targetTotal = 1500;
       const jaehanInsertIndex = 1215;
@@ -980,7 +986,12 @@
 
         const fn = firstNames[(counter * 7) % firstNames.length];
         const ln = lastNames[(counter * 13 + 3) % lastNames.length];
-        const sender = `${fn} ${ln}`;
+        let sender = `${fn} ${ln}`;
+        if (usedNames.has(sender)) {
+          const ln2 = lastNames[(counter * 19 + 5) % lastNames.length];
+          sender = `${fn} ${ln2}`;
+        }
+        usedNames.add(sender);
 
         const mod = counter % 5;
         let badge, category, text;
@@ -988,15 +999,15 @@
         if (mod === 0) {
           badge = "Keluarga";
           category = "keluarga";
-          text = familyLines[counter % familyLines.length](sender, counter);
+          text = familyLines[counter % familyLines.length]();
         } else if (mod === 1 || mod === 3) {
           badge = "Becanda & Wanti-wanti";
           category = "becanda";
-          text = funnyLines[counter % funnyLines.length](sender, counter);
+          text = funnyLines[counter % funnyLines.length]();
         } else {
           badge = "Haru & Doa";
           category = "haru";
-          text = heartfeltLines[counter % heartfeltLines.length](sender, counter);
+          text = heartfeltLines[counter % heartfeltLines.length]();
         }
 
         pushUnique({ name: sender, badge, category, text });
@@ -1108,52 +1119,49 @@
       showToast("Ucapan dan konfirmasi kamu sudah terkirim!");
     });
 
-    (function startRandomLiveWishesStream() {
+    (function startRandomWishesStream() {
       const intervalsMs = [3000, 4500, 7000, 5600, 8000, 3000];
-      const liveSenders = [
-        "Raka Pratama", "Nadia Kusuma", "Fajar Hidayat", "Salsa Wijaya", "Ardi Saputra",
-        "Dinda Lestari", "Naufal Maulana", "Alya Rahmawati", "Rizky Hakim", "Citra Permata",
-        "Galih Firdaus", "Melly Kurniawan", "Bima Utami", "Tari Syahputra", "Yusuf Anggraini",
-        "Putri Nugroho", "Hendra Ramadhan", "Kania Safitri", "Iqbal Wibowo", "Zahra Puspita",
-        "Aldo Gunawan", "Vira Mardiana", "Dani Halim", "Bella Azizah", "Fikri Haryanto",
-        "Siti Salsabila", "Reza Firmansyah", "Lala Maharani", "Gilang Ananda", "Intan Zulfa"
+      const streamSenders = [
+        "Kevin Pratama", "Anisa Kusuma", "Rafi Wijaya", "Wulan Hidayat", "Farhan Saputra",
+        "Sari Lestari", "Rizal Maulana", "Rahma Rahmawati", "Agung Hakim", "Shelly Permata",
+        "Hafiz Firdaus", "Kirana Kurniawan", "Yoga Utami", "Novi Syahputra", "Dion Anggraini",
+        "Indah Nugroho", "Adrian Ramadhan", "Laras Safitri", "Satria Wibowo", "Fitri Puspita",
+        "Rendra Gunawan", "Ocha Mardiana", "Candra Halim", "Tiara Azizah", "Hafidz Haryanto",
+        "Yuni Salsabila", "Angga Firmansyah", "Mega Maharani", "Ferry Ananda", "Silvi Zulfa"
       ];
 
-      const liveTemplates = [
-        (name, n) => ({
-          name,
+      const streamTemplates = [
+        {
           badge: "Haru & Doa",
           category: "haru",
-          text: `Baru banget ngebuka undangannya, ikut terharu lihat perjalanan Royhan & Fairuz sampai 20 Desember 2026 nanti. Semoga selalu saling jaga ya! (#${n})`
-        }),
-        (name, n) => ({
-          name,
+          text: "Ikut terharu lihat perjalanan Royhan dan Fairuz menuju 20 Desember 2026, semoga rumah tangganya selalu penuh ketenangan dan saling menguatkan."
+        },
+        {
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
-          text: `Waduh pas lagi baca-baca, notif ucapannya ikut nambah terus nih! Fay, awas Royhan kalau mulai sok kalem pas akad di Hotel Mercure Malang! (#${n})`
-        }),
-        (name, n) => ({
-          name,
+          text: "Fay, awas kalau Althaf mulai pasang mode sok cool pas akad di Hotel Mercure Malang, langsung kasih kode santai aja biar tetap kalem!"
+        },
+        {
           badge: "Keluarga",
           category: "keluarga",
-          text: `Barakallahu lakuma buat Royhan Althaf Omar dan Fairuz Aulia Humaira, semoga sakinah mawaddah warahmah selalu menyertai keluarga kalian. (#${n})`
-        }),
-        (name, n) => ({
-          name,
+          text: "Barakallahu lakuma untuk Royhan Althaf Omar dan Fairuz Aulia Humaira, semoga sakinah mawaddah warahmah selalu menyertai langkah kalian."
+        },
+        {
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
-          text: `Serius ini undangannya niat banget, belum sempet scroll jauh udah nambah lagi ucapannya. Jangan lupa sisain jatah prasmanan buat rombongan ya, Roy & Fay! (#${n})`
-        }),
-        (name, n) => ({
-          name,
+          text: "Jangan lupa sisain jatah foto bareng sirkel sama prasmanan yang aman ya Roy dan Fay, rombongan udah siap otw ke Malang!"
+        },
+        {
           badge: "Haru & Doa",
           category: "haru",
-          text: `Doa terbaik dari jauh buat Roy dan Fay—semoga akad jam 08.00 sampai resepsi nanti berjalan lancar, penuh berkah, dan bikin hati tenang selamanya. (#${n})`
-        })
+          text: "Doa terbaik untuk Roy dan Fay—semoga akad nikah serta resepsinya berjalan lancar, penuh berkah, dan menjadi awal kisah yang indah selamanya."
+        }
       ];
 
       let addedCount = 0;
       const maxAutoAdd = 80;
+      let senderIdx = 0;
+      let tplIdx = 0;
 
       function scheduleNextWish() {
         if (addedCount >= maxAutoAdd) return;
@@ -1163,12 +1171,18 @@
           if (addedCount >= maxAutoAdd) return;
 
           if (currentSearch.trim() === "" && currentPage === 1) {
+            const sender = streamSenders[senderIdx % streamSenders.length];
+            const tpl = streamTemplates[tplIdx % streamTemplates.length];
+            senderIdx++;
+            tplIdx++;
             addedCount++;
-            const sender = liveSenders[(addedCount - 1) % liveSenders.length] + ` • Live #${addedCount}`;
-            const tpl = liveTemplates[(addedCount - 1) % liveTemplates.length];
-            const newWish = tpl(sender, 1500 + addedCount);
 
-            wishesData.unshift(newWish);
+            wishesData.unshift({
+              name: sender,
+              badge: tpl.badge,
+              category: tpl.category,
+              text: tpl.text
+            });
             renderWishes();
 
             const firstCard = document.querySelector("#wishesList .wish-item");
@@ -1192,3 +1206,4 @@
   </script>
 </body>
 </html>
+P
