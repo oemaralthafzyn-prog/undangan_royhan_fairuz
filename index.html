@@ -58,12 +58,11 @@
       justify-content: center;
       padding: 20px;
       text-align: center;
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .cover-overlay.hidden {
       opacity: 0;
-      transform: translateY(-20px);
       visibility: hidden;
       pointer-events: none;
       display: none;
@@ -1062,7 +1061,7 @@
     let currentFilter = "all";
     let currentSearch = "";
     let currentPage = 1;
-    const perPage = 15;
+    const perPage = 20;
 
     function getFilteredWishes() {
       return wishesData.filter((item) => {
@@ -1193,7 +1192,7 @@
       ];
 
       let addedCount = 0;
-      const maxAutoAdd = 979;
+      const maxAutoAdd = 250;
       let senderIdx = 0;
       let tplIdx = 0;
 
