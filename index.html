@@ -11,27 +11,27 @@
     :root {
       --bg-card: rgba(251, 248, 241, 0.97);
       --bg-soft: #f3ece0;
-      --emerald-royal: #052219;
-      --emerald-deep: #072e22;
-      --emerald-mid: #0d4232;
-      --gold-dark: #966819;
-      --gold: #cfa046;
-      --gold-bright: #f7d882;
-      --gold-shimmer: #fff7d6;
+      --emerald-royal: #042017;
+      --emerald-deep: #062b1f;
+      --emerald-mid: #0c3f2f;
+      --gold-dark: #8c5c12;
+      --gold: #cf9e3e;
+      --gold-bright: #f8da84;
+      --gold-shimmer: #fff8d8;
       --rosegold-deep: #b36452;
       --rosegold: #df8e7b;
       --rosegold-light: #fad0c3;
       --rosegold-shimmer: #fff2ed;
       --text-main: #1a211e;
       --text-muted: #56625c;
-      --shadow-grace: 0 24px 60px rgba(2, 13, 9, 0.62);
+      --shadow-grace: 0 24px 60px rgba(2, 13, 9, 0.65);
       --radius-lg: 26px;
       --radius-md: 16px;
     }
 
     @keyframes subtleGlow {
-      0%, 100% { filter: drop-shadow(0 0 6px rgba(247, 216, 130, 0.24)); }
-      50% { filter: drop-shadow(0 0 16px rgba(255, 247, 214, 0.52)); }
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(248, 218, 132, 0.22)); }
+      50% { filter: drop-shadow(0 0 14px rgba(255, 248, 216, 0.45)); }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,10 +41,10 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--emerald-royal);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(247, 216, 130, 0.14), transparent 55%),
+        radial-gradient(ellipse at 50% 0%, rgba(248, 218, 132, 0.14), transparent 55%),
         radial-gradient(ellipse at 15% 40%, rgba(250, 208, 195, 0.08), transparent 48%),
-        radial-gradient(ellipse at 85% 75%, rgba(247, 216, 130, 0.1), transparent 52%),
-        linear-gradient(175deg, #05241b 0%, #093528 50%, #031912 100%);
+        radial-gradient(ellipse at 85% 75%, rgba(248, 218, 132, 0.1), transparent 52%),
+        linear-gradient(175deg, #042219 0%, #083225 50%, #031711 100%);
       color: var(--text-main);
       line-height: 1.68;
       overflow-x: hidden;
@@ -56,14 +56,14 @@
       inset: 0;
       z-index: 999;
       background:
-        radial-gradient(circle at 50% 20%, rgba(247, 216, 130, 0.14), transparent 56%),
-        radial-gradient(circle at 50% 85%, rgba(250, 208, 195, 0.08), transparent 56%),
-        linear-gradient(180deg, #052119 0%, #093226 52%, #031711 100%);
+        radial-gradient(circle at 50% 22%, rgba(248, 218, 132, 0.13), transparent 56%),
+        radial-gradient(circle at 50% 82%, rgba(248, 218, 132, 0.09), transparent 56%),
+        linear-gradient(180deg, #041f17 0%, #072e22 52%, #02140e 100%);
       color: #fdfaf4;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       overflow-y: auto;
       transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -78,14 +78,14 @@
 
     .cover-inner {
       position: relative;
-      max-width: 500px;
+      max-width: 490px;
       width: 100%;
-      padding: 46px 32px 42px;
-      border-radius: 18px;
-      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
+      padding: 46px 34px 44px;
+      border-radius: 14px;
+      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.75);
       background:
-        radial-gradient(ellipse at 50% 35%, rgba(15, 68, 52, 0.36) 0%, rgba(3, 22, 16, 0.96) 80%),
-        linear-gradient(180deg, #073124 0%, #031912 100%);
+        radial-gradient(ellipse at 50% 42%, rgba(12, 58, 44, 0.34) 0%, rgba(3, 21, 15, 0.96) 78%),
+        linear-gradient(180deg, #062c20 0%, #02150f 100%);
       overflow: hidden;
     }
 
@@ -121,19 +121,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 8px;
+      margin: 0 auto 6px;
     }
 
     .arabic-basmala {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.56rem, 4vw, 2.15rem);
+      font-size: clamp(1.52rem, 3.9vw, 2.08rem);
       font-weight: 700;
-      line-height: 1.65;
+      line-height: 1.6;
       padding: 2px 10px;
       background: linear-gradient(180deg, #fffdf5 0%, var(--gold-bright) 52%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
     }
 
     .arabic-inline {
@@ -146,7 +146,7 @@
 
     .cover-kicker {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #f4ebd9;
@@ -157,25 +157,25 @@
     .cover-names {
       font-family: 'Great Vibes', cursive;
       line-height: 1.12;
-      margin: 2px 0 12px;
+      margin: 2px 0 10px;
     }
 
     .name-royhan {
       display: block;
-      font-size: clamp(2.45rem, 6.4vw, 3.55rem);
+      font-size: clamp(2.4rem, 6.2vw, 3.45rem);
       background: linear-gradient(180deg, var(--gold-shimmer) 0%, var(--gold-bright) 58%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.48));
     }
 
     .name-fairuz {
       display: block;
-      font-size: clamp(2.45rem, 6.4vw, 3.55rem);
+      font-size: clamp(2.4rem, 6.2vw, 3.45rem);
       background: linear-gradient(180deg, var(--rosegold-shimmer) 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.48));
     }
 
     .amp-love {
@@ -183,11 +183,11 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      width: 64px;
-      height: 50px;
+      width: 62px;
+      height: 48px;
       margin: 2px auto;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.72rem;
+      font-size: 1.68rem;
       font-weight: 700;
       background: linear-gradient(
         180deg,
@@ -216,16 +216,16 @@
     }
 
     .guest-box {
-      background: rgba(4, 22, 16, 0.88);
-      border: 1.25px solid rgba(247, 216, 130, 0.58);
+      background: rgba(4, 21, 15, 0.9);
+      border: 1.25px solid rgba(248, 218, 132, 0.58);
       border-radius: 16px;
-      padding: 12px 18px;
-      margin: 14px auto 16px;
-      max-width: 330px;
+      padding: 11px 18px;
+      margin: 12px auto 14px;
+      max-width: 310px;
     }
 
     .guest-label { font-size: 0.78rem; color: #ece5d5; margin-bottom: 3px; }
-    .guest-name { font-size: 1.14rem; font-weight: 700; color: var(--gold-bright); }
+    .guest-name { font-size: 1.12rem; font-weight: 700; color: var(--gold-bright); }
 
     .btn-open {
       position: relative;
@@ -238,29 +238,29 @@
       color: #05231b;
       font-weight: 700;
       font-size: 0.94rem;
-      border: 1px solid rgba(255, 247, 214, 0.85);
+      border: 1px solid rgba(255, 248, 216, 0.85);
       border-radius: 999px;
-      padding: 12px 28px;
+      padding: 11px 26px;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(247, 216, 130, 0.24);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(248, 218, 132, 0.24);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-open:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 24px rgba(247, 216, 130, 0.4);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 24px rgba(248, 218, 132, 0.4);
     }
 
     .cover-doa {
       font-family: 'Cormorant Garamond', serif;
-      margin-top: 14px;
-      padding: 0 18px;
-      font-size: 0.96rem;
+      margin-top: 12px;
+      padding: 0 26px;
+      font-size: 0.94rem;
       font-style: italic;
       color: #f2ece0;
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     /* ================= HALAMAN UTAMA ================= */
@@ -273,11 +273,11 @@
       padding-bottom: 56px;
       text-align: center;
       background:
-        radial-gradient(ellipse at 50% 22%, rgba(247, 216, 130, 0.12), transparent 60%),
-        radial-gradient(ellipse at 12% 88%, rgba(247, 216, 130, 0.08), transparent 45%),
-        radial-gradient(ellipse at 88% 15%, rgba(247, 216, 130, 0.08), transparent 45%),
+        radial-gradient(ellipse at 50% 22%, rgba(248, 218, 132, 0.12), transparent 60%),
+        radial-gradient(ellipse at 12% 88%, rgba(248, 218, 132, 0.08), transparent 45%),
+        radial-gradient(ellipse at 88% 15%, rgba(248, 218, 132, 0.08), transparent 45%),
         linear-gradient(180deg, #06281e 0%, #083226 52%, #041d15 100%);
-      border-bottom: 1.25px solid rgba(247, 216, 130, 0.36);
+      border-bottom: 1.25px solid rgba(248, 218, 132, 0.36);
       overflow: hidden;
     }
 
@@ -313,7 +313,7 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(247, 216, 130, 0.72);
+      border: 1px solid rgba(248, 218, 132, 0.72);
       background: rgba(4, 23, 17, 0.88);
       color: var(--gold-bright);
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -410,7 +410,7 @@
     .hero-date {
       display: inline-block;
       background: var(--bg-card);
-      border: 1.25px solid rgba(207, 160, 70, 0.6);
+      border: 1.25px solid rgba(207, 158, 62, 0.6);
       box-shadow: inset 0 0 0 2px rgba(223, 142, 123, 0.16), 0 10px 24px rgba(0, 0, 0, 0.36);
       color: var(--emerald-deep);
       font-weight: 700;
@@ -423,7 +423,7 @@
     .countdown { display: grid; grid-template-columns: repeat(4, minmax(68px, 1fr)); gap: 12px; max-width: 480px; margin: 26px auto 0; }
     .count-box {
       background: var(--bg-card);
-      border: 1.25px solid rgba(207, 160, 70, 0.52);
+      border: 1.25px solid rgba(207, 158, 62, 0.52);
       border-radius: var(--radius-md);
       padding: 14px 8px;
       box-shadow: var(--shadow-grace);
@@ -434,7 +434,7 @@
     .music-card, .couple-card, .event-card, .venue-box, .form-card, .wishes-panel {
       position: relative;
       background: var(--bg-card);
-      border: 1.25px solid rgba(207, 160, 70, 0.5);
+      border: 1.25px solid rgba(207, 158, 62, 0.5);
       box-shadow:
         inset 0 0 0 4px rgba(250, 208, 195, 0.12),
         var(--shadow-grace);
@@ -450,7 +450,7 @@
     .track-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px;
-      border: 1px solid rgba(207, 160, 70, 0.38); background: var(--bg-soft); color: var(--emerald-deep);
+      border: 1px solid rgba(207, 158, 62, 0.38); background: var(--bg-soft); color: var(--emerald-deep);
       font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
 
@@ -490,7 +490,7 @@
     .verse-card {
       margin-top: 28px;
       background: rgba(5, 31, 23, 0.92);
-      border: 1.25px solid rgba(247, 216, 130, 0.5);
+      border: 1.25px solid rgba(248, 218, 132, 0.5);
       color: #fdfaf4;
       border-radius: var(--radius-lg);
       padding: 26px 24px;
@@ -522,8 +522,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: linear-gradient(135deg, rgba(247, 216, 130, 0.24), rgba(250, 208, 195, 0.22));
-      border: 1px solid rgba(207, 160, 70, 0.45);
+      background: linear-gradient(135deg, rgba(248, 218, 132, 0.24), rgba(250, 208, 195, 0.22));
+      border: 1px solid rgba(207, 158, 62, 0.45);
       color: var(--emerald-deep);
       font-size: 0.78rem;
       font-weight: 700;
@@ -548,13 +548,13 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--emerald-royal), var(--emerald-mid));
       color: #fff8e6;
-      border: 1px solid rgba(247, 216, 130, 0.5);
+      border: 1px solid rgba(248, 218, 132, 0.5);
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-secondary {
       background: var(--bg-soft);
       color: var(--emerald-deep);
-      border: 1px solid rgba(207, 160, 70, 0.44);
+      border: 1px solid rgba(207, 158, 62, 0.44);
     }
     .btn-secondary:hover { background: #e9dec9; transform: translateY(-1px); }
 
@@ -577,7 +577,7 @@
 
     .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .chip-btn {
-      border: 1px solid rgba(207, 160, 70, 0.42); background: var(--bg-soft); color: var(--emerald-deep);
+      border: 1px solid rgba(207, 158, 62, 0.42); background: var(--bg-soft); color: var(--emerald-deep);
       border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
     .chip-btn.active {
@@ -610,14 +610,14 @@
       text-align: right;
     }
 
-    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(207, 160, 70, 0.25); font-size: 0.84rem; color: var(--text-muted); }
-    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(207, 160, 70, 0.42); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(207, 158, 62, 0.25); font-size: 0.84rem; color: var(--text-muted); }
+    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(207, 158, 62, 0.42); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
     .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     footer {
       text-align: center;
       padding: 40px 20px 64px;
-      border-top: 1.25px solid rgba(247, 216, 130, 0.36);
+      border-top: 1.25px solid rgba(248, 218, 132, 0.36);
       background: rgba(4, 24, 18, 0.9);
       color: #efe8d8;
       font-size: 0.9rem;
@@ -636,43 +636,65 @@
 <body>
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
-      <linearGradient id="foilGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#8c5c12" />
-        <stop offset="22%" stop-color="#f7d882" />
-        <stop offset="48%" stop-color="#fff8d8" />
-        <stop offset="72%" stop-color="#d49e38" />
-        <stop offset="100%" stop-color="#fff3c4" />
+      <linearGradient id="foilGoldGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#87560d" />
+        <stop offset="20%" stop-color="#e3b148" />
+        <stop offset="46%" stop-color="#fff8d6" />
+        <stop offset="68%" stop-color="#cf9932" />
+        <stop offset="88%" stop-color="#fbe092" />
+        <stop offset="100%" stop-color="#9e6914" />
       </linearGradient>
 
-      <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff7d6" />
-        <stop offset="48%" stop-color="#f7d882" />
-        <stop offset="100%" stop-color="#fad0c3" />
+      <linearGradient id="leafHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fffdf0" />
+        <stop offset="55%" stop-color="#f8da84" />
+        <stop offset="100%" stop-color="#c48c27" />
       </linearGradient>
 
       <linearGradient id="splitLoveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff7d6" />
-        <stop offset="48%" stop-color="#f7d882" />
+        <stop offset="48%" stop-color="#f8da84" />
         <stop offset="52%" stop-color="#fad0c3" />
         <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
 
-      <!-- Sulur & daun emas arabesque sesuai foto referensi -->
-      <g id="baroqueScrollCluster">
-        <path d="M12 165 C18 118 46 84 92 64 C66 86 52 112 46 142 C72 114 106 96 148 86 C112 108 86 134 74 168 C56 148 34 150 12 165 Z"
-              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
-        <path d="M84 66 C116 36 156 18 206 12 C168 28 142 46 122 72 C108 62 96 60 84 66 Z"
-              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
-        <path d="M134 52 C156 26 184 12 216 8 C192 22 174 38 160 58 Z"
-              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.8" />
-        <path d="M16 148 C6 176 8 204 20 232 C24 202 34 176 50 156 C38 148 26 146 16 148 Z"
-              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
-        <path d="M64 114 C78 96 102 94 112 108 C120 120 108 136 92 134 C80 132 76 120 84 112"
-              fill="none" stroke="#fff8d8" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M116 56 C130 40 152 38 162 50 C168 58 158 70 146 68"
-              fill="none" stroke="#fff8d8" stroke-width="1.35" stroke-linecap="round" />
-        <path d="M32 184 C20 198 22 216 34 222"
-              fill="none" stroke="#fff8d8" stroke-width="1.3" stroke-linecap="round" />
+      <!-- Ornamen sulur & dedaunan emas yang padat dan berlapis (ala referensi) -->
+      <g id="denseBaroqueFiligree">
+        <!-- Lapisan daun & sulur belakang yang rapat -->
+        <path d="M22 215 C16 175 28 134 58 104 C44 134 44 166 54 196 C70 156 102 126 144 108 C114 138 96 172 90 210 C72 192 48 196 22 215 Z"
+              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.9" />
+        <path d="M58 104 C84 62 126 32 182 18 C144 42 118 72 102 112 C86 102 72 100 58 104 Z"
+              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.9" />
+        <path d="M114 64 C142 32 178 14 224 8 C192 26 168 48 148 78 Z"
+              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.85" />
+        <path d="M166 36 C192 16 220 6 250 4 C224 18 202 34 184 54 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
+
+        <!-- Gugus daun runcing di bagian tengah & bawah sulur -->
+        <path d="M28 198 C12 182 8 156 18 132 C22 156 32 174 48 186 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
+        <path d="M44 166 C30 144 30 116 44 92 C46 118 54 138 68 154 Z"
+              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.8" />
+        <path d="M74 132 C62 108 66 80 84 58 C84 84 92 104 104 120 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
+        <path d="M108 98 C100 72 108 46 128 28 C126 52 132 72 142 88 Z"
+              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.8" />
+
+        <!-- Sulur melingkar (scrolls) yang rapat -->
+        <path d="M62 174 C76 154 102 152 114 168 C124 182 110 202 90 198 C76 196 72 180 82 170 C88 164 98 166 100 174"
+              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M106 122 C122 102 148 100 160 114 C168 126 156 144 138 140 C126 138 124 124 132 116"
+              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M148 76 C164 56 188 54 198 66 C206 76 196 92 180 88"
+              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.75" stroke-linecap="round" />
+        <path d="M36 218 C24 230 26 248 40 254 C52 258 62 246 56 234"
+              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.7" stroke-linecap="round" />
+
+        <!-- Garis kilau & urat daun halus -->
+        <path d="M46 188 C68 152 106 112 162 66"
+              fill="none" stroke="#fffef2" stroke-width="1.15" stroke-linecap="round" opacity="0.85" />
+        <path d="M84 118 C114 82 152 48 198 20"
+              fill="none" stroke="#fffef2" stroke-width="1" stroke-linecap="round" opacity="0.75" />
       </g>
 
       <!-- Sudut kartu bergaya ukiran emas -->
@@ -700,27 +722,32 @@
   <!-- ================= COVER ================= -->
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <svg class="cover-ornate-svg" viewBox="0 0 500 760" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Bingkai emas ganda & sulur rapat di sudut kanan atas & kiri bawah -->
+      <svg class="cover-ornate-svg" viewBox="0 0 500 780" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 24 H310" stroke-width="2.2" />
-          <path d="M18 24 V520" stroke-width="2.2" />
-          <path d="M190 736 H482" stroke-width="2.2" />
-          <path d="M482 240 V736" stroke-width="2.2" />
+          <!-- Bingkai luar -->
+          <path d="M18 22 H265" stroke-width="2.3" />
+          <path d="M18 22 V530" stroke-width="2.3" />
+          <path d="M235 758 H482" stroke-width="2.3" />
+          <path d="M482 250 V758" stroke-width="2.3" />
 
-          <path d="M26 32 H302" stroke-width="0.9" stroke-opacity="0.65" />
-          <path d="M26 32 V512" stroke-width="0.9" stroke-opacity="0.65" />
-          <path d="M198 728 H474" stroke-width="0.9" stroke-opacity="0.65" />
-          <path d="M474 248 V728" stroke-width="0.9" stroke-opacity="0.65" />
+          <!-- Bingkai dalam tipis -->
+          <path d="M26 30 H258" stroke-width="0.95" stroke-opacity="0.68" />
+          <path d="M26 30 V522" stroke-width="0.95" stroke-opacity="0.68" />
+          <path d="M242 750 H474" stroke-width="0.95" stroke-opacity="0.68" />
+          <path d="M474 258 V750" stroke-width="0.95" stroke-opacity="0.68" />
         </g>
 
-        <g transform="translate(278, -6) scale(1.05)"><use href="#baroqueScrollCluster" /></g>
-        <g transform="translate(222, 766) scale(-1.05, -1.05)"><use href="#baroqueScrollCluster" /></g>
+        <!-- Sulur padat sudut kanan atas -->
+        <g transform="translate(242, -10) scale(1.04)"><use href="#denseBaroqueFiligree" /></g>
+        <!-- Sulur padat sudut kiri bawah (cermin penuh) -->
+        <g transform="translate(258, 790) scale(-1.04, -1.04)"><use href="#denseBaroqueFiligree" /></g>
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
           <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="210" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <svg width="205" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker" data-i18n="coverKicker">Undangan Pernikahan</div>
@@ -733,7 +760,7 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.86rem; color: #f2ece0;" data-i18n="eventShortMeta">
+        <p style="font-size: 0.85rem; color: #f2ece0;" data-i18n="eventShortMeta">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
@@ -764,19 +791,19 @@
         <div class="hero-frame-wrap">
           <svg class="hero-border-svg" viewBox="0 0 760 540" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 22 H525" stroke-width="2" />
-              <path d="M22 22 V370" stroke-width="2" />
-              <path d="M235 518 H738" stroke-width="2" />
-              <path d="M738 170 V518" stroke-width="2" />
+              <path d="M22 22 H495" stroke-width="2.1" />
+              <path d="M22 22 V365" stroke-width="2.1" />
+              <path d="M265 518 H738" stroke-width="2.1" />
+              <path d="M738 175 V518" stroke-width="2.1" />
 
-              <path d="M30 30 H518" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M30 30 V362" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M242 510 H730" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M730 178 V510" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M30 30 H488" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M30 30 V358" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M272 510 H730" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M730 182 V510" stroke-width="0.9" stroke-opacity="0.62" />
             </g>
 
-            <g transform="translate(505, -8) scale(1.18)"><use href="#baroqueScrollCluster" /></g>
-            <g transform="translate(255, 548) scale(-1.18, -1.18)"><use href="#baroqueScrollCluster" /></g>
+            <g transform="translate(472, -12) scale(1.14)"><use href="#denseBaroqueFiligree" /></g>
+            <g transform="translate(288, 552) scale(-1.14, -1.14)"><use href="#denseBaroqueFiligree" /></g>
           </svg>
 
           <div class="hero-inner-content">
@@ -1406,7 +1433,6 @@
       text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     };
 
-    // 5 ucapan terima kasih + doa untuk Roy (teman & orang baru kenal: ide usaha jitu, modal, arahan, belajar)
     const ROY_THANKS_PRAYER_WISHES = [
       {
         name: "Rizky Hakim",
@@ -1440,7 +1466,6 @@
       }
     ];
 
-    // 2 ucapan terima kasih + doa bernuansa agak alim untuk Fay (dari murid ngaji privat)
     const FAY_THANKS_PRAYER_WISHES = [
       {
         name: "Aisyah Zahra",
@@ -1758,22 +1783,22 @@
       "Ismail Marzuki", "Ivan Gunawan", "Iwan Setiawan", "Jaka Sembada", "Jamaludin Malik", "Jasmin Azzahra", "Jihan Fahira", "Joko Widodo", "Julian Pratama", "Kamaludin Yusuf",
       "Karina Putri", "Kartika Sari", "Kevin Ardiansyah", "Khairul Anam", "Kiki Amalia", "Kirana Larasati", "Kresna Bayu", "Krisna Murti", "Laila Sari", "Laksono Putra",
       "Larasati Dewi", "Lestari Wulandari", "Lia Marlina", "Lina Herlina", "Linda Kusuma", "Lintang Prameswari", "Lisa Anggraini", "Lutfi Hakim", "Luthfi Ramadhan", "Mahmud Yunus",
-      "Malik Ibrahim", "Marcell Siahaan", "Maria Ulfah", "Marisa Putri", "Martha Christina", "Maulana Yusuf", "Maya Sari", "Mega Puspita", "Melani Putri", "Melati Ayu",
+      "Malik Ibrahim", "Maria Ulfah", "Marisa Putri", "Martha Christina", "Maulana Yusuf", "Maya Sari", "Mega Puspita", "Melani Putri", "Melati Ayu",
       "Mila Karmila", "Mira Santika", "Mita Wulandari", "Mohamad Hatta", "Monica Putri", "Muhammad Iqbal", "Mulyadi Santoso", "Murni Rahayu", "Mustofa Kamil", "Nabila Syakieb",
-      "Nada Salsabila", "Nadia Maulida", "Nafisa Putri", "Nailah Zahra", "Najwa Shihab", "Nanda Pratama", "Naufal Zaki", "Nina Zatulini", "Nindya Kusuma", "Nisa Khoirunnisa",
+      "Nada Salsabila", "Nadia Maulida", "Nafisa Putri", "Nailah Zahra", "Nanda Pratama", "Naufal Zaki", "Nina Zatulini", "Nindya Kusuma", "Nisa Khoirunnisa",
       "Novi Andriani", "Novita Sari", "Nugroho Adi", "Nurul Huda", "Octavia Putri", "Okta Pratama", "Oki Setiana", "Omar Bakri", "Ovi Sovianti", "Pandu Winata",
-      "Panji Gumilang", "Paramita Rusady", "Pasha Ungu", "Permata Sari", "Raka Pratama", "Prima Kusuma", "Putra Mahendra", "Putri Ayuningtyas", "Qori Sandioriva", "Raden Saleh",
+      "Panji Gumilang", "Paramita Rusady", "Permata Sari", "Raka Pratama", "Prima Kusuma", "Putra Mahendra", "Putri Ayuningtyas", "Qori Sandioriva", "Raden Saleh",
       "Rafiq Hakim", "Rahma Azalia", "Rahmad Hidayat", "Rahmat Efendi", "Raihan Maulana", "Ramadhan Putra", "Rani Maharani", "Rasyid Ridho", "Rendy Pratama", "Resa Octavia",
-      "Restu Sinulingga", "Reza Rahadian", "Rian D'Masiv", "Rika Amelia", "Rina Nose", "Rini Wulandari", "Rio Dewanto", "Risa Saraswati", "Riska Amelia", "Robby Purba",
+      "Restu Sinulingga", "Rika Amelia", "Rini Wulandari", "Rio Dewanto", "Risa Saraswati", "Riska Amelia", "Robby Purba",
       "Roni Setiawan", "Rosa Meldianti", "Rosalina Putri", "Rudi Hartono", "Ruslan Abdul", "Sabrina Chairunnisa", "Salsa Sabilillah", "Salwa Nabila", "Sandiaga Uno", "Santi Kusuma",
-      "Sari Mutiara", "Satria Baja", "Sefira Putri", "Sekar Ayu", "Selvia Putri", "Septian Dwi", "Shafa Marwah", "Shania Twain", "Sherina Munaf", "Shinta Dewi",
-      "Sigit Purnomo", "Silvia Sari", "Siska Kohl", "Sofyan Tsauri", "Sri Mulyani", "Stefan William", "Suci Rahayu", "Suherman Putra", "Surya Saputra", "Susi Pudjiastuti",
+      "Sari Mutiara", "Satria Baja", "Sefira Putri", "Sekar Ayu", "Selvia Putri", "Septian Dwi", "Shafa Marwah", "Shinta Dewi",
+      "Sigit Purnomo", "Silvia Sari", "Siska Kohl", "Sofyan Tsauri", "Sri Mulyani", "Stefan William", "Suci Rahayu", "Suherman Putra", "Surya Saputra",
       "Syahrini Putri", "Syarif Hidayatullah", "Tania Putri", "Taufiq Hidayat", "Teguh Santoso", "Tia Ivanka", "Tika Pangabean", "Tiara Andini", "Tommy Kurniawan", "Tri Utami",
-      "Tulus Prabowo", "Udin Sedunia", "Ulfa Damayanti", "Umar Kayam", "Usman Bin Affan", "Utami Dewi", "Vanya Larissa", "Vera Louisa", "Vicky Prasetyo", "Vina Panduwinata",
+      "Tulus Prabowo", "Udin Sedunia", "Ulfa Damayanti", "Umar Kayam", "Usman Bin Affan", "Utami Dewi", "Vanya Larissa", "Vera Louisa", "Vicky Prasetyo",
       "Vita Alvia", "Wahyu Hidayat", "Wanda Hamidah", "Wawan Kurniawan", "Weni Wahyuni", "Widya Ningrum", "Wina Natalia", "Windy Yunita", "Wisnu Wardhana", "Wulan Guritno",
       "Yanti Kusuma", "Yayan Ruhiyan", "Yenni Wahid", "Yogi Pratama", "Yola Octavia", "Yoseph Anggi", "Yosua Hutabarat", "Yuda Pratama", "Yudi Latif", "Yuli Rachmawati",
-      "Yulia Rahma", "Yuni Shara", "Yusuf Mansur", "Zaenal Abidin", "Zahra Putri", "Zainal Arifin", "Zaki Mubarak", "Zaskia Gotik", "Zebra Pratama", "Zelda Putri",
-      "Zidan Maulana", "Zihan Putri", "Zikri Daulay", "Zoya Amirin", "Zulfa Maharani", "Zulkifli Hasan", "Abimanyu Putra", "Achmad Zaini", "Adinda Azani", "Afgan Syahreza",
+      "Yulia Rahma", "Yusuf Mansur", "Zaenal Abidin", "Zahra Putri", "Zainal Arifin", "Zaki Mubarak", "Zaskia Gotik", "Zebra Pratama", "Zelda Putri",
+      "Zidan Maulana", "Zihan Putri", "Zikri Daulay", "Zoya Amirin", "Zulfa Maharani", "Zulkifli Hasan", "Abimanyu Putra", "Achmad Zaini", "Adinda Azani",
       "Agatha Pricilla", "Ahmad Dhani", "Aisyah Aqilah", "Ajil Ditto", "Akmal Maulana", "Al Ghazali", "Aldi Taher", "Alexa Key", "Aliando Syarief", "Alika Islamadina"
     ];
 
