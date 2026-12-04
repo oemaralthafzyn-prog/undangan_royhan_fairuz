@@ -404,6 +404,15 @@
       background: #ffffff; color: var(--rosegold); border: 1px solid rgba(209, 134, 114, 0.38);
     }
     .wish-text { font-size: 0.9rem; color: var(--text-main); }
+    .wish-arabic {
+      display: block;
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: var(--emerald-deep);
+      margin: 4px 0 6px;
+      text-align: right;
+    }
 
     .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(198, 151, 63, 0.25); font-size: 0.84rem; color: var(--text-muted); }
     .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(198, 151, 63, 0.38); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
@@ -685,7 +694,7 @@
           <div class="wishes-panel">
             <div class="wishes-toolbar">
               <div class="wishes-count" id="wishesCountLabel">Memuat ucapan...</div>
-              <input class="search-input" id="wishSearchInput" type="search" placeholder="Cari nama, Roy, Al, Althaf, Fay, Camelia, Jihan, Jaehan..." />
+              <input class="search-input" id="wishSearchInput" type="search" placeholder="Cari nama, Roy, Al, Althaf, Fay, Surabaya Mengaji, Malang Mengaji..." />
             </div>
 
             <div class="filter-chips" id="filterChips">
@@ -904,6 +913,20 @@
           text: "Om bangga sm kamu Roy 🥺 Alhamdulillah akhirnya sampai di titik indah ini. Semoga jadi imam yang sabar, bijak, dan membahagiakan Fairuz seumur hidup."
         },
         {
+          name: "Surabaya Mengaji",
+          badge: "Haru & Doa",
+          category: "haru",
+          arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+          text: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Dari Surabaya Mengaji, kami mendoakan Royhan Althaf Omar dan Fairuz Aulia Humaira menjadi keluarga yang kokoh di atas ilmu, taqwa, dan saling menuntun ke surga."
+        },
+        {
+          name: "Malang Mengaji",
+          badge: "Haru & Doa",
+          category: "haru",
+          arabic: "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِهِمَا وَأَصْلِحْ ذَاتَ بَيْنِهِمَا",
+          text: "Allahumma allif baina qulubihima wa ashlih dzata bainihima. Selamat menempuh hidup baru di Bumi Arema, Malang Mengaji turut mendoakan rumah tangga Roy & Fay penuh sakinah, mawaddah, warahmah, serta keberkahan rezeki."
+        },
+        {
           name: "Rani",
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
@@ -971,31 +994,55 @@
         "Haryanto", "Salsabila", "Firmansyah", "Maharani", "Ananda", "Zulfa"
       ];
 
-      const funnyLines = [
-        "Masih suka senyum-senyum sendiri pas inget dulu tebak-tebakan soal Royhan & Fairuz, eh tau-tau udah nyebar undangan akad jam 08.00 di Hotel Mercure Malang!",
-        "Fay, kalau Althaf mulai pasang tampang sok puitis atau mode ngebutnya kambuh, langsung kasih kode keras dari samping aja biar balik ke setelan kalem.",
-        "Bang Roy, jangan lupa latihan vokal dikit biar pas naik pelaminan nggak kalah sama suara nasheed pembuka—satu ruangan udah siap nyorakin!",
-        "Konsep undangannya berasa gabungan nuansa Timur Tengah, Melayu, sama sentuhan kerajaan gitu ya? Awas prasmanannya jangan sampai kehabisan sebelum rombongan datang!",
-        "Pesan darurat buat Fairuz: pegang komando setir rumah tangganya yang mantap, jangan kendor kalau Royhan lagi mode overthinking receh!",
-        "Dari awal denger kabar tanggal 20 Desember 2026, instingku udah bilang ini bukan konten prank biasa. Selamat ya Roy & Fay, akhirnya resmi juga!",
-        "Al, hati-hati ya kalau habis sah nanti malah makin betah di rumah dan lupa ngabarin sirkel—wajib sisain jatah foto bareng pas resepsi!",
-        "Jujur baru kali ini liat undangan nikah yang bikin pengen cepet-cepet otw Malang sekalian ngecek porsi hidangan resepsinya. Lancar-lancar ya kalian!"
+      const fayFamilyLines = [
+        "Keluarga besar Fairuz di Malang ikutan deg-degan sekaligus bahagia banget! Fay, titip Royhan ya—semoga sabarnya makin luas nemenin langkah kalian.",
+        "Dari keluarga Fay: akhirnya ya Dek Fairuz ketemu tambatan hatinya. Semoga Royhan bisa jadi sandaran yang hangat dan selalu bikin Fay tersenyum.",
+        "Selamat datang di keluarga besar Fairuz, Bang Roy! Jangan kaget kalau grup keluarga makin rame ngegodain pas akad di Hotel Mercure Malang.",
+        "Keluarga Fay mendoakan semoga rumah tangga kalian selalu dipenuhi rahmah, saling memaafkan, dan kuat menghadapi segala musim kehidupan."
       ];
 
-      const heartfeltLines = [
-        "Menyaksikan perjalanan Royhan Althaf Omar dan Fairuz Aulia Humaira sampai ke gerbang pernikahan bikin hati ikut hangat dan bersyukur.",
-        "Semoga akad di pagi 20 Desember 2026 menjadi awal yang penuh ketenangan, saling menjaga amanah, dan menguatkan di setiap musim kehidupan.",
-        "Doa terbaik kami iringi untuk Roy dan Fay agar rumah tangga yang dibangun menjadi tempat pulang yang paling teduh dan diridhai Allah SWT.",
-        "Terkadang kisah yang paling menenangkan datang setelah proses panjang yang sabar; semoga kebersamaan Royhan dan Fairuz langgeng sampai ke surga.",
-        "Selamat menempuh hidup baru untuk Royhan dan Fairuz—semoga setiap langkah kecil kalian ke depan dipenuhi keberkahan dan kasih sayang yang bertumbuh.",
-        "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair, semoga rumah tangga Roy & Fay selalu lapang dalam rezeki dan kesabaran."
+      const royFamilyLines = [
+        "Dari keluarga kecil Royhan: Alhamdulillah ya Roy, akhirnya sampai di titik indah ini. Semoga jadi imam yang amanah dan membahagiakan Fairuz.",
+        "Salam hangat dari keluarga Royhan—semoga Allah melimpahkan keberkahan dan ketenangan untuk Royhan & Fairuz selamanya."
       ];
 
-      const familyLines = [
-        "Turut berbahagia dan mendoakan kelancaran akad nikah serta resepsi Royhan Althaf Omar dan Fairuz Aulia Humaira di Hotel Mercure Malang.",
-        "Alhamdulillah, akhirnya putra-putri kita melangkah ke jenjang suci; semoga Allah limpahkan sakinah, mawaddah, dan warahmah dalam keluarga kalian.",
-        "Restu dan doa tulus dari keluarga menyertai setiap langkah Roy dan Fay menuju kehidupan berumah tangga yang penuh berkah dan kebaikan.",
-        "Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar."
+      const kidsThankYouLines = [
+        "Kak Royyy... makasih ya dulu sering bantuin kita ngerjain PR sama ngajarin ngaji sampe malem. Huhuu 😭❤️ semoga Kak Roy sama Kak Fairuz bahagia terus dan rezekinya lancar selamanya!",
+        "Bang Roy! Kita anak-anak binaan masih inget banget waktu Bang Roy nemenin kita latihan dan nyemangatin pas lagi jatuh. Huhuu 🥺🙏🏻 doa terbaik buat Bang Roy & Kak Fay, langgeng terus ya!",
+        "Kak Althaf makasih banyak udah pernah nolongin kita pas lagi kesusahan dulu, nggak pernah pelit ilmu sama waktu. Huhuu 😭✨ semoga Allah balas kebaikan Kak Roy & Kak Fairuz dengan rumah tangga yang penuh cinta!",
+        "Mas Royyy... dulu kita sering banget direpotin, eh Mas Roy tetep sabar bantuin. Huhuu 🥺💖 selamat nikah ya Mas Roy & Mbak Fay, semoga sakinah mawaddah warahmah dan selalu dijaga Allah!"
+      ];
+
+      const banterLines = [
+        "Waduh Roy, status udah mau naik kelas jadi suami—awas kebiasaan nunda atau mode sok cool pas akad di Hotel Mercure Malang langsung di-spill panitia!",
+        "Fay, kalau Althaf mulai pasang wajah serius kayak mau pidato atau mode ngebutnya kambuh, langsung senggol pelan aja biar balik ke mode kalem.",
+        "Bang Roy, latihan tarik napas dulu sebelum ijab qabul—jangan sampai suara akadnya kalah sama deg-degan satu ruangan yang nungguin!",
+        "Eh Al, beneran nih tanggal 20 Desember 2026 udah sah? Kemarin masih dikira tebak-tebakan receh, tau-tau udah nyebar undangan aja!",
+        "Pesan darurat buat Fairuz: pegang komando setirnya yang mantap ya Fay, jangan kendor kalau Royhan lagi mode overthinking random!",
+        "Selamat ya Roy & Fay! Jangan lupa sisain jatah foto bareng sirkel sama prasmanan yang aman sebelum rombongan tamu menyerbu!"
+      ];
+
+      const variedArabicPrayers = [
+        {
+          arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+          text: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga setiap langkah Royhan dan Fairuz selalu dalam lindungan dan ridha Allah SWT."
+        },
+        {
+          arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+          text: "Rabbana hablana min azwajina wa dzurriyyatina qurrata a'yun. Doa terbaik untuk Roy & Fay agar rumah tangganya menjadi penyejuk hati dan penuh berkah."
+        },
+        {
+          arabic: "اللَّهُمَّ اجْعَلْهُ زَوَاجًا مَبْرُورًا وَعِيشَةً هَنِيئَةً",
+          text: "Allahummaj'alhu zawajan mabruran wa 'isyatan hani'atan. Dari Surabaya Mengaji, semoga pernikahan Royhan & Fairuz dipenuhi ketenangan jiwa dan keberkahan yang luas."
+        },
+        {
+          arabic: "جَعَلَ اللهُ بَيْنَكُمَا مَوَدَّةً وَرَحْمَةً وَبَرَكَةً",
+          text: "Ja'alallahu bainakuma mawaddatan wa rahmatan wa barakatan. Dari Malang Mengaji, semoga cinta dan kasih sayang Roy dan Fay terus bertumbuh hingga ke surga."
+        },
+        {
+          arabic: "اللَّهُمَّ بَارِكْ لَهُمَا فِي أَيَّامِهِمَا وَارْزُقْهُمَا السَّكِينَةَ",
+          text: "Allahumma barik lahuma fi ayyamihima warzuqhuma as-sakinah. Semoga Allah menganugerahkan ketentraman, kesehatan, dan rezeki halal yang berlimpah untuk Roy & Fay."
+        }
       ];
 
       const usedNames = new Set();
@@ -1025,24 +1072,39 @@
         }
         usedNames.add(sender);
 
-        const mod = counter % 5;
-        let badge, category, text;
+        const mod = counter % 12;
+        let badge, category, text, arabic;
 
-        if (mod === 0) {
+        if (mod === 0 || mod === 6) {
           badge = "Keluarga";
           category = "keluarga";
-          text = familyLines[counter % familyLines.length];
-        } else if (mod === 1 || mod === 3) {
-          badge = "Becanda & Wanti-wanti";
-          category = "becanda";
-          text = funnyLines[counter % funnyLines.length];
-        } else {
+          text = fayFamilyLines[counter % fayFamilyLines.length];
+        } else if (mod === 11) {
+          badge = "Keluarga";
+          category = "keluarga";
+          text = royFamilyLines[counter % royFamilyLines.length];
+        } else if (mod === 1 || mod === 5 || mod === 9) {
           badge = "Haru & Doa";
           category = "haru";
-          text = heartfeltLines[counter % heartfeltLines.length];
+          const prayer = variedArabicPrayers[counter % variedArabicPrayers.length];
+          arabic = prayer.arabic;
+          const communityTag = counter % 2 === 0 ? " • Surabaya Mengaji" : " • Malang Mengaji";
+          if (counter % 3 === 0) {
+            sender = `${sender}${communityTag}`;
+          }
+          text = prayer.text;
+        } else if (mod === 3 || mod === 8) {
+          badge = "Haru & Doa";
+          category = "haru";
+          sender = `Adik-adik Asuhan (${fn})`;
+          text = kidsThankYouLines[counter % kidsThankYouLines.length];
+        } else {
+          badge = "Becanda & Wanti-wanti";
+          category = "becanda";
+          text = banterLines[counter % banterLines.length];
         }
 
-        result.push({ name: sender, badge, category, text });
+        result.push({ name: sender, badge, category, text, arabic });
         counter++;
       }
 
@@ -1058,7 +1120,11 @@
       return wishesData.filter((item) => {
         const matchCat = currentFilter === "all" || item.category === currentFilter;
         const q = currentSearch.trim().toLowerCase();
-        const matchText = !q || item.name.toLowerCase().includes(q) || item.text.toLowerCase().includes(q);
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.text.toLowerCase().includes(q) ||
+          (item.arabic && item.arabic.includes(q));
         return matchCat && matchText;
       });
     }
@@ -1094,6 +1160,7 @@
               <span class="wish-author">${escapeHtml(w.name)}</span>
               <span class="wish-badge">${escapeHtml(w.badge)}</span>
             </div>
+            ${w.arabic ? `<span class="wish-arabic" dir="rtl">${escapeHtml(w.arabic)}</span>` : ""}
             <div class="wish-text">${escapeHtml(w.text)}</div>
           </div>`)
         .join("");
@@ -1146,19 +1213,31 @@
     (function startRandomWishesStream() {
       const intervalsMs = [3000, 4500, 7000, 5600, 8000, 3000];
       const streamSenders = [
-        "Kevin Pratama", "Anisa Kusuma", "Rafi Wijaya", "Wulan Hidayat", "Farhan Saputra",
-        "Sari Lestari", "Rizal Maulana", "Rahma Rahmawati", "Agung Hakim", "Shelly Permata",
-        "Hafiz Firdaus", "Kirana Kurniawan", "Yoga Utami", "Novi Syahputra", "Dion Anggraini",
-        "Indah Nugroho", "Adrian Ramadhan", "Laras Safitri", "Satria Wibowo", "Fitri Puspita",
-        "Rendra Gunawan", "Ocha Mardiana", "Candra Halim", "Tiara Azizah", "Hafidz Haryanto",
-        "Yuni Salsabila", "Angga Firmansyah", "Mega Maharani", "Ferry Ananda", "Silvi Zulfa"
+        "Surabaya Mengaji", "Malang Mengaji", "Adik-adik Asuhan (Raka)", "Keluarga Fay (Nadia)",
+        "Rafi Wijaya", "Wulan Hidayat", "Farhan Saputra", "Sari Lestari", "Rizal Maulana",
+        "Rahma Rahmawati", "Agung Hakim", "Shelly Permata", "Hafiz Firdaus", "Kirana Kurniawan",
+        "Yoga Utami", "Novi Syahputra", "Dion Anggraini", "Indah Nugroho", "Adrian Ramadhan",
+        "Laras Safitri", "Satria Wibowo", "Fitri Puspita", "Rendra Gunawan", "Ocha Mardiana",
+        "Candra Halim", "Tiara Azizah", "Hafidz Haryanto", "Yuni Salsabila", "Angga Firmansyah"
       ];
 
       const streamTemplates = [
         {
           badge: "Haru & Doa",
           category: "haru",
-          text: "Ikut terharu lihat perjalanan Royhan dan Fairuz menuju 20 Desember 2026, semoga rumah tangganya selalu penuh ketenangan dan saling menguatkan."
+          arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+          text: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair — doa terbaik dari Surabaya Mengaji untuk Royhan & Fairuz menuju 20 Desember 2026."
+        },
+        {
+          badge: "Haru & Doa",
+          category: "haru",
+          arabic: "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِهِمَا وَأَصْلِحْ ذَاتَ بَيْنِهِمَا",
+          text: "Allahumma allif baina qulubihima wa ashlih dzata bainihima — salam hangat dari Malang Mengaji, semoga rumah tangga Roy & Fay penuh sakinah, mawaddah, warahmah."
+        },
+        {
+          badge: "Haru & Doa",
+          category: "haru",
+          text: "Kak Roy, makasih ya dulu pernah bantuin kita pas susah dan ngajarin banyak hal. Huhuu 😭❤️ semoga Kak Roy & Kak Fairuz selalu bahagia dan dalam lindungan Allah!"
         },
         {
           badge: "Becanda & Wanti-wanti",
@@ -1168,17 +1247,7 @@
         {
           badge: "Keluarga",
           category: "keluarga",
-          text: "Barakallahu lakuma untuk Royhan Althaf Omar dan Fairuz Aulia Humaira, semoga sakinah mawaddah warahmah selalu menyertai langkah kalian."
-        },
-        {
-          badge: "Becanda & Wanti-wanti",
-          category: "becanda",
-          text: "Jangan lupa sisain jatah foto bareng sirkel sama prasmanan yang aman ya Roy dan Fay, rombongan udah siap otw ke Malang!"
-        },
-        {
-          badge: "Haru & Doa",
-          category: "haru",
-          text: "Doa terbaik untuk Roy dan Fay—semoga akad nikah serta resepsinya berjalan lancar, penuh berkah, dan menjadi awal kisah yang indah selamanya."
+          text: "Dari keluarga Fairuz: akhirnya ya Dek Fay, semoga Royhan bisa jadi suami yang sabar, hangat, dan selalu menjaga kalian berdua."
         }
       ];
 
@@ -1205,7 +1274,8 @@
               name: sender,
               badge: tpl.badge,
               category: tpl.category,
-              text: tpl.text
+              text: tpl.text,
+              arabic: tpl.arabic
             });
             renderWishes();
 
