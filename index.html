@@ -15,11 +15,13 @@
       --emerald-mid: #174639;
       --emerald-dark: #09211a;
       --gold: #c6973f;
-      --gold-light: #f0d28a;
-      --gold-yellow: #ffe284;
-      --gold-yellow-deep: #dda734;
-      --rosegold: #d18672;
-      --rosegold-light: #f6c2b4;
+      --gold-light: #f5db96;
+      --gold-yellow: #ffe98a;
+      --gold-yellow-bright: #fffbe0;
+      --gold-yellow-mid: #f5c94c;
+      --rosegold: #e89b87;
+      --rosegold-light: #ffd2c6;
+      --rosegold-bright: #fff1ed;
       --text-main: #1f2522;
       --text-muted: #5b6460;
       --shadow-soft: 0 16px 38px rgba(5, 20, 16, 0.34);
@@ -50,8 +52,8 @@
       inset: 0;
       z-index: 100;
       background:
-        radial-gradient(circle at 50% 22%, rgba(255, 226, 132, 0.14), transparent 58%),
-        radial-gradient(circle at 50% 88%, rgba(246, 194, 180, 0.1), transparent 52%),
+        radial-gradient(circle at 50% 22%, rgba(255, 233, 138, 0.15), transparent 58%),
+        radial-gradient(circle at 50% 88%, rgba(255, 210, 198, 0.1), transparent 52%),
         linear-gradient(175deg, #051c15 0%, #09281f 50%, #04140f 100%);
       color: #fdfbf7;
       display: flex;
@@ -76,7 +78,7 @@
       width: 100%;
       padding: 52px 42px 52px;
       border-radius: 16px;
-      border: 2px solid rgba(255, 226, 132, 0.65);
+      border: 2px solid rgba(255, 233, 138, 0.72);
       box-shadow:
         inset 0 0 0 6px rgba(5, 24, 18, 0.9),
         0 28px 70px rgba(0, 0, 0, 0.72);
@@ -131,10 +133,10 @@
 
     .cover-bismillah-line1 {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.5rem, 4vw, 1.98rem);
+      font-size: clamp(1.52rem, 4vw, 2rem);
       font-weight: 700;
-      line-height: 1.04;
-      background: linear-gradient(180deg, #fff8dc 0%, var(--gold-yellow) 62%, var(--gold-yellow-deep) 100%);
+      line-height: 1.05;
+      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 65%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
@@ -142,11 +144,11 @@
 
     .cover-bismillah-line2 {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.3rem, 3.5vw, 1.72rem);
+      font-size: clamp(1.32rem, 3.5vw, 1.75rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
       margin-top: -2px;
-      background: linear-gradient(180deg, #fff2c6 0%, var(--gold-yellow) 65%, var(--gold-yellow-deep) 100%);
+      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 65%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
@@ -157,7 +159,7 @@
       font-size: clamp(1.9rem, 5vw, 2.55rem);
       font-weight: 700;
       line-height: 1.35;
-      background: linear-gradient(135deg, #fff2cc 0%, var(--gold-light) 48%, var(--rosegold-light) 100%);
+      background: linear-gradient(135deg, #fffdf0 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
@@ -174,14 +176,14 @@
 
     .cover-names {
       font-family: 'Great Vibes', cursive;
-      line-height: 1.14;
+      line-height: 1.16;
       margin: 2px 0 12px;
     }
 
     .name-royhan {
       display: block;
-      font-size: clamp(2.3rem, 6.2vw, 3.35rem);
-      background: linear-gradient(180deg, #fff6cf 0%, var(--gold-yellow) 58%, var(--gold-yellow-deep) 100%);
+      font-size: clamp(2.35rem, 6.3vw, 3.4rem);
+      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
@@ -189,8 +191,8 @@
 
     .name-fairuz {
       display: block;
-      font-size: clamp(2.3rem, 6.2vw, 3.35rem);
-      background: linear-gradient(180deg, #ffe7e0 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
+      font-size: clamp(2.35rem, 6.3vw, 3.4rem);
+      background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
@@ -207,7 +209,7 @@
       font-family: 'Great Vibes', cursive;
       font-size: 1.65rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--gold-yellow) 0%, #f7cf9c 48%, var(--rosegold-light) 100%);
+      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
@@ -229,7 +231,7 @@
 
     .guest-box {
       background: rgba(5, 22, 16, 0.84);
-      border: 1px solid rgba(255, 226, 132, 0.45);
+      border: 1px solid rgba(255, 233, 138, 0.5);
       border-radius: 16px;
       padding: 13px 18px;
       margin: 12px auto 18px;
@@ -246,7 +248,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--gold-yellow) 0%, var(--gold) 62%, var(--rosegold) 100%);
+      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
       color: #112620;
       font-weight: 700;
       font-size: 0.95rem;
@@ -259,14 +261,14 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 226, 132, 0.35); }
+    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 233, 138, 0.35); }
     .cover-doa {
       margin-top: 14px;
       padding: 0 12px;
       font-size: 0.8rem;
       font-style: italic;
-      color: #e6dfd1;
-      opacity: 0.94;
+      color: #ece6d9;
+      opacity: 0.95;
     }
 
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
@@ -294,14 +296,14 @@
 
     .hero-names {
       font-family: 'Great Vibes', cursive;
-      line-height: 1.15;
+      line-height: 1.16;
       margin: 4px 0 12px;
     }
 
     .hero-royhan {
       display: block;
       font-size: clamp(2.8rem, 7.4vw, 4.35rem);
-      background: linear-gradient(180deg, #fff7d6 0%, var(--gold-yellow) 58%, var(--gold-yellow-deep) 100%);
+      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
@@ -310,7 +312,7 @@
     .hero-fairuz {
       display: block;
       font-size: clamp(2.8rem, 7.4vw, 4.35rem);
-      background: linear-gradient(180deg, #ffe9e3 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
+      background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
@@ -327,7 +329,7 @@
       font-family: 'Great Vibes', cursive;
       font-size: 1.9rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--gold-yellow) 0%, #f7cf9c 48%, var(--rosegold-light) 100%);
+      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
@@ -550,19 +552,19 @@
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
       <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe284" />
-        <stop offset="55%" stop-color="#c6973f" />
-        <stop offset="100%" stop-color="#f6c2b4" />
+        <stop offset="0%" stop-color="#ffe98a" />
+        <stop offset="55%" stop-color="#d8a84a" />
+        <stop offset="100%" stop-color="#ffd2c6" />
       </linearGradient>
       <linearGradient id="classicGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff4c4" />
-        <stop offset="52%" stop-color="#e5b443" />
-        <stop offset="100%" stop-color="#b88424" />
+        <stop offset="0%" stop-color="#fffbe0" />
+        <stop offset="52%" stop-color="#f2c44d" />
+        <stop offset="100%" stop-color="#c9932c" />
       </linearGradient>
       <linearGradient id="blendLoveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe284" />
-        <stop offset="50%" stop-color="#f6c2b4" />
-        <stop offset="100%" stop-color="#d88570" />
+        <stop offset="0%" stop-color="#fffbe0" />
+        <stop offset="50%" stop-color="#ffe98a" />
+        <stop offset="100%" stop-color="#ffd2c6" />
       </linearGradient>
       <g id="royalScrollCorner">
         <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#f0d28a" stroke-width="1.35" />
@@ -573,31 +575,27 @@
         <circle cx="15" cy="15" r="1.6" fill="#f5bfb0" />
       </g>
       <g id="royalDivider">
-        <path d="M10 15 C45 6 75 24 105 15" fill="none" stroke="#ffe284" stroke-width="1.2" stroke-opacity="0.85" />
-        <path d="M145 15 C175 6 205 24 240 15" fill="none" stroke="#ffe284" stroke-width="1.2" stroke-opacity="0.85" />
-        <polygon points="125,5 137,15 125,25 113,15" fill="none" stroke="#ffe284" stroke-width="1.35" />
-        <circle cx="125" cy="15" r="4" fill="#f6c2b4" fill-opacity="0.92" />
+        <path d="M10 15 C45 6 75 24 105 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.88" />
+        <path d="M145 15 C175 6 205 24 240 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.88" />
+        <polygon points="125,5 137,15 125,25 113,15" fill="none" stroke="#ffe98a" stroke-width="1.35" />
+        <circle cx="125" cy="15" r="4" fill="#ffd2c6" fill-opacity="0.95" />
       </g>
       <g id="loveAmpFrame">
-        <path d="M34 40 C16 28 6 18 12 10 C17 4 27 6 34 14 C41 6 51 4 56 10 C62 18 52 28 34 40 Z" fill="none" stroke="url(#blendLoveGrad)" stroke-width="1.6" stroke-opacity="0.82" />
+        <path d="M34 40 C16 28 6 18 12 10 C17 4 27 6 34 14 C41 6 51 4 56 10 C62 18 52 28 34 40 Z" fill="none" stroke="url(#blendLoveGrad)" stroke-width="1.65" stroke-opacity="0.9" />
       </g>
     </defs>
   </svg>
 
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <!-- Bingkai berundak + lengkungan kubah + ornamen mawar/sulur gold -->
       <svg class="cover-ornate-svg" viewBox="0 0 540 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="url(#classicGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Garis bingkai luar & berundak (stepped border) -->
           <path d="M14 14 H526 V746 H14 Z" stroke-width="2" stroke-opacity="0.88" />
           <path d="M26 26 H125 L142 46 H398 L415 26 H514 V240 L494 257 V503 L514 520 V734 H415 L398 714 H142 L125 734 H26 V520 L46 503 V257 L26 240 Z" stroke-width="1.65" stroke-opacity="0.86" />
 
-          <!-- Lengkungan kubah/oval di tengah -->
           <path d="M112 714 C72 620 68 380 86 225 C102 108 178 64 270 64 C362 64 438 108 454 225 C472 380 468 620 428 714" stroke-width="2.1" stroke-opacity="0.9" />
           <path d="M122 714 C84 622 80 384 97 232 C112 120 184 76 270 76 C356 76 428 120 443 232 C460 384 456 622 418 714" stroke-width="1.15" stroke-opacity="0.6" />
 
-          <!-- Sulur & mawar pojok atas kiri -->
           <path d="M34 34 C72 36 102 58 118 94" stroke-width="1.65" />
           <path d="M34 34 C36 72 58 102 94 118" stroke-width="1.65" />
           <circle cx="96" cy="78" r="9" stroke-width="1.4" />
@@ -605,7 +603,6 @@
           <path d="M84 64 C76 52 62 50 54 58" stroke-width="1.35" />
           <path d="M108 90 C122 96 130 110 124 122" stroke-width="1.35" />
 
-          <!-- Sulur & mawar pojok atas kanan -->
           <path d="M506 34 C468 36 438 58 422 94" stroke-width="1.65" />
           <path d="M506 34 C504 72 482 102 446 118" stroke-width="1.65" />
           <circle cx="444" cy="78" r="9" stroke-width="1.4" />
@@ -613,26 +610,23 @@
           <path d="M456 64 C464 52 478 50 486 58" stroke-width="1.35" />
           <path d="M432 90 C418 96 410 110 416 122" stroke-width="1.35" />
 
-          <!-- Ornamen daun & kuncup di sisi kiri & kanan -->
           <path d="M62 290 C46 278 44 260 56 248" stroke-width="1.35" />
           <path d="M62 470 C46 482 44 500 56 512" stroke-width="1.35" />
           <path d="M478 290 C494 278 496 260 484 248" stroke-width="1.35" />
           <path d="M478 470 C494 482 496 500 484 512" stroke-width="1.35" />
 
-          <!-- Sulur & mawar pojok bawah kiri -->
           <path d="M34 726 C72 724 102 702 118 666" stroke-width="1.65" />
           <path d="M34 726 C36 688 58 658 94 642" stroke-width="1.65" />
           <circle cx="96" cy="682" r="9" stroke-width="1.4" />
           <circle cx="96" cy="682" r="4" stroke-width="1.2" />
 
-          <!-- Sulur & mawar pojok bawah kanan -->
           <path d="M506 726 C468 724 438 702 422 666" stroke-width="1.65" />
           <path d="M506 726 C504 688 482 658 446 642" stroke-width="1.65" />
           <circle cx="444" cy="682" r="9" stroke-width="1.4" />
           <circle cx="444" cy="682" r="4" stroke-width="1.2" />
         </g>
 
-        <g fill="url(#classicGoldGrad)" fill-opacity="0.86">
+        <g fill="url(#classicGoldGrad)" fill-opacity="0.88">
           <circle cx="96" cy="78" r="1.8" />
           <circle cx="444" cy="78" r="1.8" />
           <circle cx="96" cy="682" r="1.8" />
@@ -661,7 +655,7 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.86rem; color: #e8e1d3;">
+        <p style="font-size: 0.86rem; color: #ece6d9;">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
