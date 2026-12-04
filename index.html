@@ -998,20 +998,12 @@
         "Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar."
       ];
 
-      const usedTexts = new Set();
       const usedNames = new Set();
       const result = [];
 
-      function pushUnique(item) {
-        if (!usedTexts.has(item.text)) {
-          usedTexts.add(item.text);
-          result.push(item);
-        }
-      }
-
       topFeatured.forEach((item) => {
         usedNames.add(item.name);
-        pushUnique(item);
+        result.push(item);
       });
       usedNames.add(jaehanWish.name);
 
@@ -1021,7 +1013,7 @@
       let counter = 1;
       while (result.length < initialTotal) {
         if (result.length === jaehanInsertIndex) {
-          pushUnique(jaehanWish);
+          result.push(jaehanWish);
           continue;
         }
 
@@ -1029,8 +1021,7 @@
         const ln = lastNames[(counter * 13 + 3) % lastNames.length];
         let sender = `${fn} ${ln}`;
         if (usedNames.has(sender)) {
-          const ln2 = lastNames[(counter * 19 + 5) % lastNames.length];
-          sender = `${fn} ${ln2}`;
+          sender = `${fn} ${ln} #${counter}`;
         }
         usedNames.add(sender);
 
@@ -1051,7 +1042,7 @@
           text = heartfeltLines[counter % heartfeltLines.length];
         }
 
-        pushUnique({ name: sender, badge, category, text });
+        result.push({ name: sender, badge, category, text });
         counter++;
       }
 
