@@ -37,7 +37,7 @@
         radial-gradient(circle at 15% 78%, rgba(240, 210, 138, 0.12), transparent 46%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-width='1.05'%3E%3Cpath d='M70 10 C86 26 86 44 70 60 C54 44 54 26 70 10 Z' stroke='%23f0d28a' stroke-opacity='0.14'/%3E%3Cpath d='M70 80 C86 96 86 114 70 130 C54 114 54 96 70 80 Z' stroke='%23f0d28a' stroke-opacity='0.14'/%3E%3Cpath d='M10 70 C26 54 44 54 60 70 C44 86 26 86 10 70 Z' stroke='%23f5bfb0' stroke-opacity='0.12'/%3E%3Cpath d='M80 70 C96 54 114 54 130 70 C114 86 96 86 80 70 Z' stroke='%23f5bfb0' stroke-opacity='0.12'/%3E%3Ccircle cx='70' cy='70' r='13' stroke='%23f0d28a' stroke-opacity='0.16'/%3E%3Ccircle cx='70' cy='70' r='5' stroke='%23f5bfb0' stroke-opacity='0.2'/%3E%3Cpath d='M22 22 Q45 34 70 22 T118 22' stroke='%23f0d28a' stroke-opacity='0.09'/%3E%3Cpath d='M22 118 Q45 106 70 118 T118 118' stroke='%23f5bfb0' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(165deg, #0b261e 0%, #123a2e 52%, #081c16 100%);
-      background-attachment: fixed;
+      background-attachment: scroll;
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
@@ -58,14 +58,15 @@
       justify-content: center;
       padding: 20px;
       text-align: center;
-      transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
 
     .cover-overlay.hidden {
       opacity: 0;
-      transform: translateY(-24px);
+      transform: translateY(-20px);
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
 
     .cover-inner {
@@ -81,8 +82,7 @@
         0 26px 64px rgba(0, 0, 0, 0.5);
       background:
         radial-gradient(circle at top, rgba(240, 210, 138, 0.12), transparent 60%),
-        rgba(12, 39, 31, 0.9);
-      backdrop-filter: blur(8px);
+        rgba(12, 39, 31, 0.94);
     }
 
     .ornament-corner {
@@ -159,6 +159,8 @@
     .guest-name { font-size: 1.12rem; font-weight: 700; color: var(--gold-light); }
 
     .btn-open {
+      position: relative;
+      z-index: 10;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -171,6 +173,7 @@
       border-radius: 999px;
       padding: 13px 30px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -388,7 +391,6 @@
       border-color: var(--gold-light);
     }
 
-    /* Area scroll dibuat lebih panjang ke bawah */
     .wishes-list { max-height: 780px; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 10px; }
     .wish-item {
       background: var(--bg-soft);
@@ -715,16 +717,47 @@
   <div class="toast" id="toastBox">Notifikasi</div>
 
   <script>
+    function showToast(msg) {
+      const toast = document.getElementById("toastBox");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
     (function initGuestName() {
-      const params = new URLSearchParams(window.location.search);
-      const toParam = params.get("to");
-      const guestEl = document.getElementById("coverGuestName");
-      const nameInput = document.getElementById("guestNameInput");
-      if (toParam && toParam.trim()) {
-        const cleanName = toParam.trim().replace(/^kepada(\s+yth\.?)?\s*/i, "");
-        guestEl.textContent = cleanName || "Tamu Undangan";
-        if (nameInput) nameInput.value = cleanName;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const toParam = params.get("to");
+        const guestEl = document.getElementById("coverGuestName");
+        const nameInput = document.getElementById("guestNameInput");
+        if (toParam && toParam.trim()) {
+          const cleanName = toParam.trim().replace(/^kepada(\s+yth\.?)?\s*/i, "");
+          if (guestEl) guestEl.textContent = cleanName || "Tamu Undangan";
+          if (nameInput) nameInput.value = cleanName;
+        }
+      } catch (_) {}
+    })();
+
+    (function bindOpenCover() {
+      const btn = document.getElementById("openInvitationBtn");
+      const overlay = document.getElementById("coverOverlay");
+      if (!btn || !overlay) return;
+
+      function openCover() {
+        overlay.classList.add("hidden");
+        overlay.style.display = "none";
+        const player = document.getElementById("nasheedPlayer");
+        if (player && typeof player.play === "function") {
+          player.play().catch(() => {});
+        }
       }
+
+      btn.addEventListener("click", openCover);
+      btn.addEventListener("touchend", (e) => {
+        e.preventDefault();
+        openCover();
+      }, { passive: false });
     })();
 
     const targetDate = new Date("2026-12-20T08:00:00+07:00").getTime();
@@ -753,6 +786,14 @@
 
     let currentTrackIndex = 0;
     let isLooping = true;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function renderPlaylistUI() {
       trackListEl.innerHTML = nasheedPlaylist
@@ -808,19 +849,6 @@
     audioPlayer.addEventListener("ended", () => {
       if (isLooping) loadTrack(currentTrackIndex + 1, true);
     });
-
-    const coverOverlay = document.getElementById("coverOverlay");
-    document.getElementById("openInvitationBtn").addEventListener("click", () => {
-      coverOverlay.classList.add("hidden");
-      audioPlayer.play().catch(() => {});
-    });
-
-    function showToast(msg) {
-      const toast = document.getElementById("toastBox");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
-    }
 
     document.getElementById("downloadIcsBtn").addEventListener("click", () => {
       const icsContent = [
@@ -931,30 +959,30 @@
       ];
 
       const funnyLines = [
-        () => "Masih suka senyum-senyum sendiri pas inget dulu tebak-tebakan soal Royhan & Fairuz, eh tau-tau udah nyebar undangan akad jam 08.00 di Hotel Mercure Malang!",
-        () => "Fay, kalau Althaf mulai pasang tampang sok puitis atau mode ngebutnya kambuh, langsung kasih kode keras dari samping aja biar balik ke setelan kalem.",
-        () => "Bang Roy, jangan lupa latihan vokal dikit biar pas naik pelaminan nggak kalah sama suara nasheed pembuka—satu ruangan udah siap nyorakin!",
-        () => "Konsep undangannya berasa gabungan nuansa Timur Tengah, Melayu, sama sentuhan kerajaan gitu ya? Awas prasmanannya jangan sampai kehabisan sebelum rombongan datang!",
-        () => "Pesan darurat buat Fairuz: pegang komando setir rumah tangganya yang mantap, jangan kendor kalau Royhan lagi mode overthinking receh!",
-        () => "Dari awal denger kabar tanggal 20 Desember 2026, instingku udah bilang ini bukan konten prank biasa. Selamat ya Roy & Fay, akhirnya resmi juga!",
-        () => "Al, hati-hati ya kalau habis sah nanti malah makin betah di rumah dan lupa ngabarin sirkel—wajib sisain jatah foto bareng pas resepsi!",
-        () => "Jujur baru kali ini liat undangan nikah yang bikin pengen cepet-cepet otw Malang sekalian ngecek porsi hidangan resepsinya. Lancar-lancar ya kalian!"
+        "Masih suka senyum-senyum sendiri pas inget dulu tebak-tebakan soal Royhan & Fairuz, eh tau-tau udah nyebar undangan akad jam 08.00 di Hotel Mercure Malang!",
+        "Fay, kalau Althaf mulai pasang tampang sok puitis atau mode ngebutnya kambuh, langsung kasih kode keras dari samping aja biar balik ke setelan kalem.",
+        "Bang Roy, jangan lupa latihan vokal dikit biar pas naik pelaminan nggak kalah sama suara nasheed pembuka—satu ruangan udah siap nyorakin!",
+        "Konsep undangannya berasa gabungan nuansa Timur Tengah, Melayu, sama sentuhan kerajaan gitu ya? Awas prasmanannya jangan sampai kehabisan sebelum rombongan datang!",
+        "Pesan darurat buat Fairuz: pegang komando setir rumah tangganya yang mantap, jangan kendor kalau Royhan lagi mode overthinking receh!",
+        "Dari awal denger kabar tanggal 20 Desember 2026, instingku udah bilang ini bukan konten prank biasa. Selamat ya Roy & Fay, akhirnya resmi juga!",
+        "Al, hati-hati ya kalau habis sah nanti malah makin betah di rumah dan lupa ngabarin sirkel—wajib sisain jatah foto bareng pas resepsi!",
+        "Jujur baru kali ini liat undangan nikah yang bikin pengen cepet-cepet otw Malang sekalian ngecek porsi hidangan resepsinya. Lancar-lancar ya kalian!"
       ];
 
       const heartfeltLines = [
-        () => "Menyaksikan perjalanan Royhan Althaf Omar dan Fairuz Aulia Humaira sampai ke gerbang pernikahan bikin hati ikut hangat dan bersyukur.",
-        () => "Semoga akad di pagi 20 Desember 2026 menjadi awal yang penuh ketenangan, saling menjaga amanah, dan menguatkan di setiap musim kehidupan.",
-        () => "Doa terbaik kami iringi untuk Roy dan Fay agar rumah tangga yang dibangun menjadi tempat pulang yang paling teduh dan diridhai Allah SWT.",
-        () => "Terkadang kisah yang paling menenangkan datang setelah proses panjang yang sabar; semoga kebersamaan Royhan dan Fairuz langgeng sampai ke surga.",
-        () => "Selamat menempuh hidup baru untuk Royhan dan Fairuz—semoga setiap langkah kecil kalian ke depan dipenuhi keberkahan dan kasih sayang yang bertumbuh.",
-        () => "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair, semoga rumah tangga Roy & Fay selalu lapang dalam rezeki dan kesabaran."
+        "Menyaksikan perjalanan Royhan Althaf Omar dan Fairuz Aulia Humaira sampai ke gerbang pernikahan bikin hati ikut hangat dan bersyukur.",
+        "Semoga akad di pagi 20 Desember 2026 menjadi awal yang penuh ketenangan, saling menjaga amanah, dan menguatkan di setiap musim kehidupan.",
+        "Doa terbaik kami iringi untuk Roy dan Fay agar rumah tangga yang dibangun menjadi tempat pulang yang paling teduh dan diridhai Allah SWT.",
+        "Terkadang kisah yang paling menenangkan datang setelah proses panjang yang sabar; semoga kebersamaan Royhan dan Fairuz langgeng sampai ke surga.",
+        "Selamat menempuh hidup baru untuk Royhan dan Fairuz—semoga setiap langkah kecil kalian ke depan dipenuhi keberkahan dan kasih sayang yang bertumbuh.",
+        "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair, semoga rumah tangga Roy & Fay selalu lapang dalam rezeki dan kesabaran."
       ];
 
       const familyLines = [
-        () => "Turut berbahagia dan mendoakan kelancaran akad nikah serta resepsi Royhan Althaf Omar dan Fairuz Aulia Humaira di Hotel Mercure Malang.",
-        () => "Alhamdulillah, akhirnya putra-putri kita melangkah ke jenjang suci; semoga Allah limpahkan sakinah, mawaddah, dan warahmah dalam keluarga kalian.",
-        () => "Restu dan doa tulus dari keluarga menyertai setiap langkah Roy dan Fay menuju kehidupan berumah tangga yang penuh berkah dan kebaikan.",
-        () => "Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar."
+        "Turut berbahagia dan mendoakan kelancaran akad nikah serta resepsi Royhan Althaf Omar dan Fairuz Aulia Humaira di Hotel Mercure Malang.",
+        "Alhamdulillah, akhirnya putra-putri kita melangkah ke jenjang suci; semoga Allah limpahkan sakinah, mawaddah, dan warahmah dalam keluarga kalian.",
+        "Restu dan doa tulus dari keluarga menyertai setiap langkah Roy dan Fay menuju kehidupan berumah tangga yang penuh berkah dan kebaikan.",
+        "Semoga pernikahan di Ahad, 20 Desember 2026 menjadi ikatan suci yang kokoh, saling menuntun pada kebaikan, dan membahagiakan kedua keluarga besar."
       ];
 
       const usedTexts = new Set();
@@ -974,11 +1002,11 @@
       });
       usedNames.add(jaehanWish.name);
 
-      const targetTotal = 1500;
-      const jaehanInsertIndex = 1215;
+      const initialTotal = 521;
+      const jaehanInsertIndex = 420;
 
       let counter = 1;
-      while (result.length < targetTotal) {
+      while (result.length < initialTotal) {
         if (result.length === jaehanInsertIndex) {
           pushUnique(jaehanWish);
           continue;
@@ -999,15 +1027,15 @@
         if (mod === 0) {
           badge = "Keluarga";
           category = "keluarga";
-          text = familyLines[counter % familyLines.length]();
+          text = familyLines[counter % familyLines.length];
         } else if (mod === 1 || mod === 3) {
           badge = "Becanda & Wanti-wanti";
           category = "becanda";
-          text = funnyLines[counter % funnyLines.length]();
+          text = funnyLines[counter % funnyLines.length];
         } else {
           badge = "Haru & Doa";
           category = "haru";
-          text = heartfeltLines[counter % heartfeltLines.length]();
+          text = heartfeltLines[counter % heartfeltLines.length];
         }
 
         pushUnique({ name: sender, badge, category, text });
@@ -1065,14 +1093,6 @@
             <div class="wish-text">${escapeHtml(w.text)}</div>
           </div>`)
         .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     document.getElementById("filterChips").addEventListener("click", (e) => {
@@ -1159,7 +1179,7 @@
       ];
 
       let addedCount = 0;
-      const maxAutoAdd = 80;
+      const maxAutoAdd = 979;
       let senderIdx = 0;
       let tplIdx = 0;
 
@@ -1181,7 +1201,7 @@
               name: sender,
               badge: tpl.badge,
               category: tpl.category,
-              text: tpl.text
+              text: `${tpl.text}${addedCount > 30 ? ` (${addedCount})` : ""}`
             });
             renderWishes();
 
@@ -1206,4 +1226,3 @@
   </script>
 </body>
 </html>
-P
