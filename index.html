@@ -9,25 +9,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-card: rgba(255, 253, 248, 0.96);
-      --bg-soft: #f4ede0;
-      --emerald-deep: #0d4736;
-      --emerald-mid: #15624a;
-      --emerald-bright: #1c785b;
-      --emerald-dark: #093326;
-      --gold: #c6973f;
-      --gold-light: #f5db96;
-      --gold-yellow: #ffe98a;
-      --gold-yellow-bright: #fffbe0;
-      --gold-yellow-mid: #f5c94c;
-      --rosegold: #e89b87;
-      --rosegold-light: #ffd2c6;
-      --rosegold-bright: #fff1ed;
-      --text-main: #1f2522;
-      --text-muted: #5b6460;
-      --shadow-soft: 0 16px 38px rgba(4, 24, 18, 0.34);
-      --radius-lg: 22px;
-      --radius-md: 14px;
+      --bg-card: rgba(252, 249, 242, 0.96);
+      --bg-soft: #f2eadb;
+      --emerald-royal: #072b21;
+      --emerald-deep: #0b3a2d;
+      --emerald-mid: #114d3c;
+      --emerald-velvet: #08241c;
+      --gold-dark: #9a6d1f;
+      --gold: #cfa046;
+      --gold-bright: #f6d57b;
+      --gold-shimmer: #fff5cc;
+      --rosegold-deep: #b86b59;
+      --rosegold: #df8e7b;
+      --rosegold-light: #f9cbbd;
+      --rosegold-shimmer: #fff0eb;
+      --text-main: #1b221f;
+      --text-muted: #58635e;
+      --shadow-royal: 0 22px 54px rgba(2, 15, 11, 0.56);
+      --radius-lg: 24px;
+      --radius-md: 15px;
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(246, 213, 123, 0.25)); }
+      50% { filter: drop-shadow(0 0 14px rgba(255, 245, 204, 0.52)); }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,13 +40,13 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--emerald-deep);
+      background-color: var(--emerald-royal);
       background-image:
-        radial-gradient(circle at 50% 10%, rgba(255, 233, 138, 0.18), transparent 48%),
-        radial-gradient(circle at 85% 22%, rgba(255, 210, 198, 0.12), transparent 42%),
-        radial-gradient(circle at 15% 78%, rgba(255, 233, 138, 0.14), transparent 46%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-width='1.05'%3E%3Cpath d='M70 10 C86 26 86 44 70 60 C54 44 54 26 70 10 Z' stroke='%23ffe98a' stroke-opacity='0.14'/%3E%3Cpath d='M70 80 C86 96 86 114 70 130 C54 114 54 96 70 80 Z' stroke='%23ffe98a' stroke-opacity='0.14'/%3E%3Cpath d='M10 70 C26 54 44 54 60 70 C44 86 26 86 10 70 Z' stroke='%23ffd2c6' stroke-opacity='0.12'/%3E%3Cpath d='M80 70 C96 54 114 54 130 70 C114 86 96 86 80 70 Z' stroke='%23ffd2c6' stroke-opacity='0.12'/%3E%3Ccircle cx='70' cy='70' r='13' stroke='%23ffe98a' stroke-opacity='0.16'/%3E%3Ccircle cx='70' cy='70' r='5' stroke='%23ffd2c6' stroke-opacity='0.2'/%3E%3Cpath d='M22 22 Q45 34 70 22 T118 22' stroke='%23ffe98a' stroke-opacity='0.09'/%3E%3Cpath d='M22 118 Q45 106 70 118 T118 118' stroke='%23ffd2c6' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(165deg, #0d4736 0%, #15624a 52%, #0a382a 100%);
+        radial-gradient(circle at 50% 0%, rgba(246, 213, 123, 0.16), transparent 52%),
+        radial-gradient(circle at 12% 35%, rgba(249, 203, 189, 0.09), transparent 44%),
+        radial-gradient(circle at 88% 72%, rgba(246, 213, 123, 0.12), transparent 48%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 14 C98 34 98 56 80 74 C62 56 62 34 80 14 Z' stroke='%23f6d57b' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M80 86 C98 106 98 128 80 146 C62 128 62 106 80 86 Z' stroke='%23f6d57b' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M14 80 C34 62 56 62 74 80 C56 98 34 98 14 80 Z' stroke='%23f9cbbd' stroke-opacity='0.11' stroke-width='1.1'/%3E%3Cpath d='M86 80 C106 62 128 62 146 80 C128 98 106 98 86 80 Z' stroke='%23f9cbbd' stroke-opacity='0.11' stroke-width='1.1'/%3E%3Cpolygon points='80,62 98,80 80,98 62,80' stroke='%23f6d57b' stroke-opacity='0.15' stroke-width='1'/%3E%3Ccircle cx='80' cy='80' r='7' stroke='%23f9cbbd' stroke-opacity='0.18' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(170deg, #072c22 0%, #0d4132 48%, #051f18 100%);
       background-attachment: scroll;
       color: var(--text-main);
       line-height: 1.65;
@@ -53,17 +58,17 @@
       inset: 0;
       z-index: 999;
       background:
-        radial-gradient(circle at 50% 24%, rgba(255, 233, 138, 0.18), transparent 58%),
-        radial-gradient(circle at 50% 86%, rgba(255, 210, 198, 0.12), transparent 54%),
-        linear-gradient(175deg, #0c4434 0%, #135b45 50%, #093427 100%);
-      color: #fdfbf7;
+        radial-gradient(circle at 50% 18%, rgba(246, 213, 123, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(249, 203, 189, 0.1), transparent 55%),
+        linear-gradient(180deg, #06261d 0%, #0b3a2d 50%, #041b14 100%);
+      color: #fdfbf6;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
       text-align: center;
       overflow-y: auto;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .cover-overlay.hidden {
@@ -77,15 +82,16 @@
       position: relative;
       max-width: 540px;
       width: 100%;
-      padding: 50px 36px 46px;
-      border-radius: 22px;
-      border: 2px solid rgba(255, 233, 138, 0.85);
+      padding: 58px 34px 48px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(246, 213, 123, 0.72);
       box-shadow:
-        inset 0 0 0 6px rgba(10, 56, 42, 0.78),
-        0 24px 64px rgba(0, 0, 0, 0.48);
+        inset 0 0 0 8px rgba(4, 24, 18, 0.72),
+        inset 0 0 28px rgba(246, 213, 123, 0.12),
+        0 28px 72px rgba(0, 0, 0, 0.65);
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(28, 120, 91, 0.45) 0%, rgba(10, 54, 41, 0.92) 76%),
-        linear-gradient(180deg, #125843 0%, #0b3f30 100%);
+        radial-gradient(ellipse at 50% 24%, rgba(22, 86, 67, 0.55) 0%, rgba(5, 29, 22, 0.95) 78%),
+        linear-gradient(180deg, #0c3d2f 0%, #052119 100%);
       overflow: hidden;
     }
 
@@ -96,6 +102,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      animation: goldShimmer 4.2s ease-in-out infinite;
     }
 
     .cover-content {
@@ -105,10 +112,11 @@
 
     .ornament-corner {
       position: absolute;
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       pointer-events: none;
-      opacity: 0.95;
+      opacity: 0.94;
+      filter: drop-shadow(0 0 5px rgba(246, 213, 123, 0.22));
     }
     .ornament-corner.tl { top: 6px; left: 6px; }
     .ornament-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
@@ -125,14 +133,14 @@
 
     .arabic-basmala {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.32rem, 3.2vw, 1.65rem);
+      font-size: clamp(1.36rem, 3.3vw, 1.72rem);
       font-weight: 700;
-      line-height: 1.65;
+      line-height: 1.7;
       padding: 2px 10px;
-      background: linear-gradient(135deg, #fffdf0 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
+      background: linear-gradient(135deg, #fffdf4 0%, var(--gold-bright) 52%, var(--rosegold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.32));
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
     }
 
     .arabic-inline {
@@ -144,36 +152,36 @@
     }
 
     .cover-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      font-size: 0.7rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--gold-yellow);
+      color: var(--gold-bright);
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .cover-names {
       font-family: 'Great Vibes', cursive;
-      line-height: 1.16;
+      line-height: 1.15;
       margin: 2px 0 12px;
     }
 
     .name-royhan {
       display: block;
-      font-size: clamp(2.35rem, 6.3vw, 3.4rem);
-      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
+      font-size: clamp(2.4rem, 6.4vw, 3.45rem);
+      background: linear-gradient(180deg, var(--gold-shimmer) 0%, var(--gold-bright) 58%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.38));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
     }
 
     .name-fairuz {
       display: block;
-      font-size: clamp(2.35rem, 6.3vw, 3.4rem);
-      background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
+      font-size: clamp(2.4rem, 6.4vw, 3.45rem);
+      background: linear-gradient(180deg, var(--rosegold-shimmer) 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.38));
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
     }
 
     .amp-love {
@@ -181,15 +189,22 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      width: 58px;
-      height: 44px;
+      width: 64px;
+      height: 50px;
       margin: 2px auto;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
+      font-size: 1.72rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
+      background: linear-gradient(
+        180deg,
+        var(--gold-shimmer) 0%,
+        var(--gold-bright) 48%,
+        var(--rosegold-light) 53%,
+        var(--rosegold) 100%
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.42));
     }
 
     .amp-love-heart {
@@ -207,16 +222,17 @@
     }
 
     .guest-box {
-      background: rgba(8, 44, 33, 0.86);
-      border: 1.5px solid rgba(255, 233, 138, 0.62);
+      background: rgba(4, 24, 18, 0.88);
+      border: 1.5px solid rgba(246, 213, 123, 0.58);
+      box-shadow: inset 0 0 12px rgba(246, 213, 123, 0.08);
       border-radius: 16px;
       padding: 13px 18px;
       margin: 12px auto 18px;
       max-width: 350px;
     }
 
-    .guest-label { font-size: 0.78rem; color: #f0ebe0; margin-bottom: 3px; }
-    .guest-name { font-size: 1.14rem; font-weight: 700; color: var(--gold-yellow); }
+    .guest-label { font-size: 0.78rem; color: #ece5d5; margin-bottom: 3px; }
+    .guest-name { font-size: 1.14rem; font-weight: 700; color: var(--gold-bright); }
 
     .btn-open {
       position: relative;
@@ -225,27 +241,31 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 52%, var(--rosegold-light) 100%);
-      color: #0d3a2c;
+      background: linear-gradient(135deg, var(--gold-shimmer) 0%, var(--gold-bright) 52%, var(--rosegold-light) 100%);
+      color: #06261d;
       font-weight: 700;
       font-size: 0.95rem;
-      border: none;
+      border: 1px solid rgba(255, 245, 204, 0.85);
       border-radius: 999px;
       padding: 12px 28px;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(246, 213, 123, 0.25);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 233, 138, 0.35); }
+    .btn-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(246, 213, 123, 0.42);
+    }
+
     .cover-doa {
       margin-top: 14px;
       padding: 0 12px;
       font-size: 0.8rem;
       font-style: italic;
-      color: #f2ede2;
+      color: #efe8d8;
       opacity: 0.96;
     }
 
@@ -254,18 +274,19 @@
 
     .hero {
       position: relative;
-      padding-top: 48px;
-      padding-bottom: 46px;
+      padding-top: 50px;
+      padding-bottom: 48px;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 15%, rgba(255, 233, 138, 0.18), transparent 62%),
-        rgba(14, 77, 58, 0.56);
-      border-bottom: 1.5px solid rgba(255, 233, 138, 0.36);
+        radial-gradient(circle at 50% 12%, rgba(246, 213, 123, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 88%, rgba(249, 203, 189, 0.08), transparent 58%),
+        rgba(6, 36, 27, 0.72);
+      border-bottom: 1.5px solid rgba(246, 213, 123, 0.42);
     }
 
     .hero-sub {
       font-size: 0.8rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--rosegold-light);
       font-weight: 700;
@@ -274,26 +295,26 @@
 
     .hero-names {
       font-family: 'Great Vibes', cursive;
-      line-height: 1.16;
+      line-height: 1.15;
       margin: 4px 0 12px;
     }
 
     .hero-royhan {
       display: block;
-      font-size: clamp(2.8rem, 7.4vw, 4.35rem);
-      background: linear-gradient(180deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 60%, var(--gold-yellow-mid) 100%);
+      font-size: clamp(2.85rem, 7.5vw, 4.4rem);
+      background: linear-gradient(180deg, var(--gold-shimmer) 0%, var(--gold-bright) 58%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.36));
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.48));
     }
 
     .hero-fairuz {
       display: block;
-      font-size: clamp(2.8rem, 7.4vw, 4.35rem);
-      background: linear-gradient(180deg, var(--rosegold-bright) 0%, var(--rosegold-light) 60%, var(--rosegold) 100%);
+      font-size: clamp(2.85rem, 7.5vw, 4.4rem);
+      background: linear-gradient(180deg, var(--rosegold-shimmer) 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.36));
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.48));
     }
 
     .hero-amp-love {
@@ -301,15 +322,22 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      width: 68px;
-      height: 52px;
+      width: 72px;
+      height: 56px;
       margin: 4px auto;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--gold-yellow-bright) 0%, var(--gold-yellow) 48%, var(--rosegold-light) 100%);
+      background: linear-gradient(
+        180deg,
+        var(--gold-shimmer) 0%,
+        var(--gold-bright) 48%,
+        var(--rosegold-light) 53%,
+        var(--rosegold) 100%
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
     }
 
     .flourish-bar {
@@ -317,13 +345,14 @@
       align-items: center;
       justify-content: center;
       margin: 8px auto 12px;
+      animation: goldShimmer 4.5s ease-in-out infinite;
     }
 
     .hero-date {
       display: inline-block;
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.58);
-      box-shadow: inset 0 0 0 2px rgba(209, 134, 114, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
+      border: 1.5px solid rgba(207, 160, 70, 0.65);
+      box-shadow: inset 0 0 0 2px rgba(223, 142, 123, 0.2), 0 10px 24px rgba(0, 0, 0, 0.35);
       color: var(--emerald-deep);
       font-weight: 700;
       font-size: 0.94rem;
@@ -335,21 +364,21 @@
     .countdown { display: grid; grid-template-columns: repeat(4, minmax(68px, 1fr)); gap: 12px; max-width: 480px; margin: 26px auto 0; }
     .count-box {
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.5);
+      border: 1.5px solid rgba(207, 160, 70, 0.58);
       border-radius: var(--radius-md);
       padding: 14px 8px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-royal);
     }
     .count-num { font-size: 1.65rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
-    .count-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; margin-top: 4px; }
+    .count-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-dark); font-weight: 700; margin-top: 4px; }
 
     .music-card, .couple-card, .event-card, .venue-box, .form-card, .wishes-panel {
       position: relative;
       background: var(--bg-card);
-      border: 1.5px solid rgba(198, 151, 63, 0.48);
+      border: 1.5px solid rgba(207, 160, 70, 0.56);
       box-shadow:
-        inset 0 0 0 4px rgba(245, 191, 176, 0.16),
-        var(--shadow-soft);
+        inset 0 0 0 4px rgba(249, 203, 189, 0.14),
+        var(--shadow-royal);
     }
 
     .music-card { border-radius: var(--radius-lg); padding: 24px 22px; max-width: 640px; margin: 0 auto; }
@@ -362,22 +391,22 @@
     .track-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px;
-      border: 1px solid rgba(198, 151, 63, 0.35); background: var(--bg-soft); color: var(--emerald-deep);
+      border: 1px solid rgba(207, 160, 70, 0.42); background: var(--bg-soft); color: var(--emerald-deep);
       font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
 
     .track-item.active {
-      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
-      color: #fff8e7;
-      border-color: var(--gold-light);
+      background: linear-gradient(135deg, var(--emerald-royal), var(--emerald-mid));
+      color: #fff6df;
+      border-color: var(--gold-bright);
     }
-    .track-meta { font-size: 0.76rem; opacity: 0.84; font-weight: 500; }
+    .track-meta { font-size: 0.76rem; opacity: 0.86; font-weight: 500; }
 
     .section-header { text-align: center; margin-bottom: 30px; }
     .section-tag {
       font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--rosegold-light);
       font-weight: 700;
       margin-bottom: 6px;
@@ -385,39 +414,40 @@
     .section-title {
       font-family: 'Cinzel Decorative', serif;
       font-size: clamp(1.35rem, 3.2vw, 1.95rem);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
-    .section-desc { max-width: 620px; margin: 0 auto; color: #f0ebe0; font-size: 0.96rem; }
+    .section-desc { max-width: 620px; margin: 0 auto; color: #efe8d8; font-size: 0.96rem; }
 
     .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .couple-card { border-radius: var(--radius-lg); padding: 34px 24px; text-align: center; }
-    .couple-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
-    .couple-name { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--emerald-deep); line-height: 1.2; margin-bottom: 10px; }
+    .couple-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-dark); font-weight: 700; margin-bottom: 8px; }
+    .couple-name { font-family: 'Great Vibes', cursive; font-size: 2.25rem; color: var(--emerald-deep); line-height: 1.2; margin-bottom: 10px; }
     .couple-parents { font-size: 0.92rem; color: var(--text-muted); }
     .couple-parents strong { color: var(--text-main); }
 
     .verse-card {
       margin-top: 28px;
-      background: rgba(11, 61, 46, 0.9);
-      border: 1.5px solid rgba(255, 233, 138, 0.5);
-      color: #fdfbf7;
+      background: rgba(6, 36, 27, 0.92);
+      border: 1.5px solid rgba(246, 213, 123, 0.56);
+      color: #fdfbf6;
       border-radius: var(--radius-lg);
       padding: 26px 24px;
       text-align: center;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-royal);
     }
     .verse-arabic {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.22rem, 2.8vw, 1.52rem);
+      font-size: clamp(1.24rem, 2.8vw, 1.56rem);
       line-height: 1.95;
-      color: var(--gold-yellow);
+      color: var(--gold-bright);
       margin: 0 auto 12px;
       max-width: 720px;
       direction: rtl;
     }
-    .verse-card p { max-width: 680px; margin: 0 auto 10px; font-style: italic; color: #f5f0e6; font-size: 0.92rem; }
-    .verse-ref { font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
+    .verse-card p { max-width: 680px; margin: 0 auto 10px; font-style: italic; color: #f3ece0; font-size: 0.92rem; }
+    .verse-ref { font-size: 0.84rem; font-weight: 700; color: var(--rosegold-light); }
 
     .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .event-card { border-radius: var(--radius-lg); padding: 28px 24px; }
@@ -425,8 +455,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: linear-gradient(135deg, rgba(240, 210, 138, 0.28), rgba(245, 191, 176, 0.24));
-      border: 1px solid rgba(198, 151, 63, 0.45);
+      background: linear-gradient(135deg, rgba(246, 213, 123, 0.26), rgba(249, 203, 189, 0.24));
+      border: 1px solid rgba(207, 160, 70, 0.5);
       color: var(--emerald-deep);
       font-size: 0.78rem;
       font-weight: 700;
@@ -449,17 +479,17 @@
       font-weight: 600; cursor: pointer; border: none; transition: transform 0.2s ease, background 0.2s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-bright));
-      color: #fffaf0;
-      border: 1px solid rgba(255, 233, 138, 0.48);
+      background: linear-gradient(135deg, var(--emerald-royal), var(--emerald-mid));
+      color: #fff8e6;
+      border: 1px solid rgba(246, 213, 123, 0.56);
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-secondary {
       background: var(--bg-soft);
       color: var(--emerald-deep);
-      border: 1px solid rgba(198, 151, 63, 0.42);
+      border: 1px solid rgba(207, 160, 70, 0.48);
     }
-    .btn-secondary:hover { background: #ece2d0; transform: translateY(-1px); }
+    .btn-secondary:hover { background: #e9dec9; transform: translateY(-1px); }
 
     .rsvp-layout { display: grid; grid-template-columns: minmax(290px, 1fr) minmax(320px, 1.25fr); gap: 24px; align-items: start; }
     @media (max-width: 768px) { .rsvp-layout { grid-template-columns: 1fr; } }
@@ -480,13 +510,13 @@
 
     .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .chip-btn {
-      border: 1px solid rgba(198, 151, 63, 0.38); background: var(--bg-soft); color: var(--emerald-deep);
+      border: 1px solid rgba(207, 160, 70, 0.44); background: var(--bg-soft); color: var(--emerald-deep);
       border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
     }
     .chip-btn.active {
-      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-bright));
-      color: #fff8e7;
-      border-color: var(--gold-light);
+      background: linear-gradient(135deg, var(--emerald-royal), var(--emerald-mid));
+      color: #fff6df;
+      border-color: var(--gold-bright);
     }
 
     .wishes-list { max-height: 780px; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 10px; }
@@ -500,7 +530,7 @@
     .wish-author { font-weight: 700; font-size: 0.92rem; color: var(--emerald-deep); }
     .wish-badge {
       font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px;
-      background: #ffffff; color: var(--rosegold); border: 1px solid rgba(209, 134, 114, 0.38);
+      background: #ffffff; color: var(--rosegold-deep); border: 1px solid rgba(223, 142, 123, 0.45);
     }
     .wish-text { font-size: 0.9rem; color: var(--text-main); }
     .wish-arabic {
@@ -513,23 +543,23 @@
       text-align: right;
     }
 
-    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(198, 151, 63, 0.25); font-size: 0.84rem; color: var(--text-muted); }
-    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(198, 151, 63, 0.38); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(207, 160, 70, 0.28); font-size: 0.84rem; color: var(--text-muted); }
+    .page-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(207, 160, 70, 0.45); background: var(--bg-soft); color: var(--emerald-deep); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
     .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     footer {
       text-align: center;
       padding: 40px 20px 64px;
-      border-top: 1.5px solid rgba(255, 233, 138, 0.34);
-      background: rgba(11, 61, 46, 0.82);
-      color: #f0ebe0;
+      border-top: 1.5px solid rgba(246, 213, 123, 0.4);
+      background: rgba(5, 29, 22, 0.88);
+      color: #efe8d8;
       font-size: 0.9rem;
     }
-    footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.35rem; color: var(--gold-light); margin-bottom: 4px; }
+    footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: var(--gold-bright); margin-bottom: 4px; }
 
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-      background: var(--emerald-deep); color: #fff; border: 1px solid var(--gold-light);
+      background: var(--emerald-royal); color: #fff8e6; border: 1px solid var(--gold-bright);
       padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 1200;
     }
@@ -539,102 +569,119 @@
 <body>
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
+      <linearGradient id="luxeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff5cc" />
+        <stop offset="32%" stop-color="#f6d57b" />
+        <stop offset="68%" stop-color="#cfa046" />
+        <stop offset="100%" stop-color="#fff2bd" />
+      </linearGradient>
+
       <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe98a" />
-        <stop offset="55%" stop-color="#d8a84a" />
-        <stop offset="100%" stop-color="#ffd2c6" />
+        <stop offset="0%" stop-color="#fff5cc" />
+        <stop offset="48%" stop-color="#f6d57b" />
+        <stop offset="100%" stop-color="#f9cbbd" />
       </linearGradient>
-      <linearGradient id="classicGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fffbe0" />
-        <stop offset="52%" stop-color="#f2c44d" />
-        <stop offset="100%" stop-color="#c9932c" />
+
+      <linearGradient id="splitLoveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff5cc" />
+        <stop offset="48%" stop-color="#f6d57b" />
+        <stop offset="52%" stop-color="#f9cbbd" />
+        <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
-      <linearGradient id="blendLoveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fffbe0" />
-        <stop offset="50%" stop-color="#ffe98a" />
-        <stop offset="100%" stop-color="#ffd2c6" />
-      </linearGradient>
+
       <g id="royalScrollCorner">
-        <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#ffe98a" stroke-width="1.35" />
-        <path d="M5 5 V68 C6 48 13 33 27 24 C21 34 20 48 27 60 C27 46 32 34 44 27 C32 21 19 14 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.2" stroke="#ffe98a" stroke-width="1.35" />
-        <path d="M16 16 C28 14 40 19 48 29" fill="none" stroke="#ffd2c6" stroke-width="1.15" />
-        <path d="M16 16 C14 28 19 40 29 48" fill="none" stroke="#ffd2c6" stroke-width="1.15" />
-        <circle cx="15" cy="15" r="4.2" fill="none" stroke="#ffe98a" stroke-width="1.25" />
-        <circle cx="15" cy="15" r="1.6" fill="#ffd2c6" />
+        <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.22" stroke="url(#luxeGoldGrad)" stroke-width="1.35" />
+        <path d="M5 5 V68 C6 48 13 33 27 24 C21 34 20 48 27 60 C27 46 32 34 44 27 C32 21 19 14 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.18" stroke="url(#luxeGoldGrad)" stroke-width="1.35" />
+        <path d="M16 16 C28 14 40 19 48 29" fill="none" stroke="#f9cbbd" stroke-width="1.15" />
+        <path d="M16 16 C14 28 19 40 29 48" fill="none" stroke="#f9cbbd" stroke-width="1.15" />
+        <circle cx="15" cy="15" r="4.2" fill="none" stroke="#fff5cc" stroke-width="1.25" />
+        <circle cx="15" cy="15" r="1.7" fill="#f9cbbd" />
       </g>
+
       <g id="royalDivider">
-        <path d="M10 15 C45 6 75 24 105 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.9" />
-        <path d="M145 15 C175 6 205 24 240 15" fill="none" stroke="#ffe98a" stroke-width="1.2" stroke-opacity="0.9" />
-        <polygon points="125,5 137,15 125,25 113,15" fill="none" stroke="#ffe98a" stroke-width="1.35" />
-        <circle cx="125" cy="15" r="4" fill="#ffd2c6" fill-opacity="0.95" />
+        <path d="M10 15 C45 5 75 25 105 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.3" />
+        <path d="M145 15 C175 5 205 25 240 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.3" />
+        <polygon points="125,4 138,15 125,26 112,15" fill="rgba(246,213,123,0.12)" stroke="url(#luxeGoldGrad)" stroke-width="1.4" />
+        <circle cx="125" cy="15" r="4.2" fill="#f9cbbd" />
       </g>
+
       <g id="loveAmpFrame">
-        <path d="M34 40 C16 28 6 18 12 10 C17 4 27 6 34 14 C41 6 51 4 56 10 C62 18 52 28 34 40 Z" fill="none" stroke="url(#blendLoveGrad)" stroke-width="1.65" stroke-opacity="0.92" />
+        <path d="M34 41 C16 29 5 18 11 10 C16 4 27 6 34 14 C41 6 52 4 57 10 C63 18 52 29 34 41 Z" fill="rgba(8,36,28,0.35)" stroke="url(#splitLoveGrad)" stroke-width="1.8" />
+        <line x1="12" y1="21" x2="56" y2="21" stroke="url(#splitLoveGrad)" stroke-width="0.7" stroke-opacity="0.45" stroke-dasharray="2 2" />
       </g>
     </defs>
   </svg>
 
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <svg class="cover-ornate-svg" viewBox="0 0 540 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="url(#classicGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="13" y="13" width="514" height="734" rx="18" stroke-width="2.1" stroke-opacity="0.92" />
-          <path d="M27 56
-                   C27 38 38 27 56 27
-                   H138 L156 43 H384 L402 27
-                   H484 C502 27 513 38 513 56
-                   V232 L495 250 V510 L513 528
-                   V704 C513 722 502 733 484 733
-                   H402 L384 717 H156 L138 733
-                   H56 C38 733 27 722 27 704
-                   V528 L45 510 V250 L27 232 Z" stroke-width="1.75" stroke-opacity="0.9" />
+      <svg class="cover-ornate-svg" viewBox="0 0 540 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="url(#luxeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="14" y="14" width="512" height="752" rx="22" stroke-width="2.1" stroke-opacity="0.95" />
+          <path d="M30 148
+                   V74 C30 44 46 30 76 30
+                   H195
+                   C218 30 236 18 270 14
+                   C304 18 322 30 345 30
+                   H464 C494 30 510 44 510 74
+                   V148
+                   C492 158 492 178 510 188
+                   V592
+                   C492 602 492 622 510 632
+                   V706 C510 736 494 750 464 750
+                   H345
+                   C322 750 304 762 270 766
+                   C236 762 218 750 195 750
+                   H76 C46 750 30 736 30 706
+                   V632
+                   C48 622 48 602 30 592
+                   V188
+                   C48 178 48 158 30 148 Z" stroke-width="1.8" stroke-opacity="0.92" />
 
-          <path d="M37 62
-                   C37 46 46 37 62 37
-                   H134 L152 53 H388 L406 37
-                   H478 C494 37 503 46 503 62
-                   V226 L485 244 V516 L503 534
-                   V698 C503 714 494 723 478 723
-                   H406 L388 707 H152 L134 723
-                   H62 C46 723 37 714 37 698
-                   V534 L55 516 V244 L37 226 Z" stroke-width="1.15" stroke-opacity="0.62" />
+          <path d="M40 152
+                   V78 C40 52 54 40 80 40
+                   H198
+                   C222 40 240 28 270 24
+                   C300 28 318 40 342 40
+                   H460 C486 40 500 52 500 78
+                   V152
+                   V628
+                   V702 C500 728 486 740 460 740
+                   H342
+                   C318 740 300 752 270 756
+                   C240 752 222 740 198 740
+                   H80 C54 740 40 728 40 702
+                   V628 Z" stroke-width="1.05" stroke-opacity="0.55" />
 
-          <path d="M27 74 C52 72 72 52 74 27" stroke-width="1.45" stroke-opacity="0.85" />
-          <circle cx="64" cy="64" r="7.5" stroke-width="1.35" />
-          <circle cx="64" cy="64" r="3" stroke-width="1.15" />
+          <path d="M270 14 L283 32 L270 50 L257 32 Z" stroke-width="1.4" />
+          <path d="M270 730 L283 748 L270 766 L257 748 Z" stroke-width="1.4" />
 
-          <path d="M513 74 C488 72 468 52 466 27" stroke-width="1.45" stroke-opacity="0.85" />
-          <circle cx="476" cy="64" r="7.5" stroke-width="1.35" />
-          <circle cx="476" cy="64" r="3" stroke-width="1.15" />
+          <circle cx="64" cy="64" r="9" stroke-width="1.35" />
+          <circle cx="64" cy="64" r="3.5" stroke-width="1.1" />
 
-          <path d="M27 686 C52 688 72 708 74 733" stroke-width="1.45" stroke-opacity="0.85" />
-          <circle cx="64" cy="696" r="7.5" stroke-width="1.35" />
-          <circle cx="64" cy="696" r="3" stroke-width="1.15" />
+          <circle cx="476" cy="64" r="9" stroke-width="1.35" />
+          <circle cx="476" cy="64" r="3.5" stroke-width="1.1" />
 
-          <path d="M513 686 C488 688 468 708 466 733" stroke-width="1.45" stroke-opacity="0.85" />
-          <circle cx="476" cy="696" r="7.5" stroke-width="1.35" />
-          <circle cx="476" cy="696" r="3" stroke-width="1.15" />
+          <circle cx="64" cy="716" r="9" stroke-width="1.35" />
+          <circle cx="64" cy="716" r="3.5" stroke-width="1.1" />
 
-          <polygon points="270,35 278,43 270,51 262,43" stroke-width="1.35" />
-          <polygon points="270,709 278,717 270,725 262,717" stroke-width="1.35" />
-          <polygon points="39,380 47,372 55,380 47,388" stroke-width="1.25" />
-          <polygon points="501,380 493,372 485,380 493,388" stroke-width="1.25" />
+          <circle cx="476" cy="716" r="9" stroke-width="1.35" />
+          <circle cx="476" cy="716" r="3.5" stroke-width="1.1" />
         </g>
 
-        <g fill="url(#classicGoldGrad)" fill-opacity="0.9">
-          <circle cx="64" cy="64" r="1.7" />
-          <circle cx="476" cy="64" r="1.7" />
-          <circle cx="64" cy="696" r="1.7" />
-          <circle cx="476" cy="696" r="1.7" />
-          <circle cx="270" cy="43" r="2.1" />
-          <circle cx="270" cy="717" r="2.1" />
+        <g fill="#fff5cc" fill-opacity="0.95">
+          <circle cx="270" cy="32" r="2.2" />
+          <circle cx="270" cy="748" r="2.2" />
+          <circle cx="64" cy="64" r="1.6" />
+          <circle cx="476" cy="64" r="1.6" />
+          <circle cx="64" cy="716" r="1.6" />
+          <circle cx="476" cy="716" r="1.6" />
         </g>
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
           <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="200" height="22" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <svg width="208" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker">The Wedding Invitation</div>
@@ -647,7 +694,7 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.86rem; color: #f2ede2;">
+        <p style="font-size: 0.86rem; color: #efe8d8;">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
@@ -845,7 +892,7 @@
             <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
           </div>
           <p class="section-desc">
-            Kirimkan konfirmasi kehadiran serta doa atau pesan kreatif untuk Royhan (Roy / Al / Althaf) dan Fairuz (Fay).
+            Kirimkan konfirmasi kehadiran serta doa atau pesan hangat untuk Royhan (Roy / Al / Althaf) dan Fairuz (Fay).
           </p>
         </div>
 
@@ -867,7 +914,7 @@
 
             <div class="form-group">
               <label for="wishInput">Ucapan, Doa, atau Pesan</label>
-              <textarea id="wishInput" rows="4" placeholder="Tulis doa terbaik atau pesan kreatif untuk Roy &amp; Fay..." required></textarea>
+              <textarea id="wishInput" rows="4" placeholder="Tulis doa terbaik atau pesan hangat untuk Roy &amp; Fay..." required></textarea>
             </div>
 
             <button class="btn-primary" type="submit" style="width: 100%;">
@@ -1107,8 +1154,8 @@
       text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     };
 
-    // Bank ucapan unik (sedikit looping, diperbanyak variasi kalimat & kisah berbeda)
-    const UNIQUE_CURATED_WISHES = [
+    // Karakter & ucapan yang memang sudah diprogram khusus
+    const PROGRAMMED_SPECIAL_WISHES = [
       sandraWish,
       nikenWish,
       jaehanReactionToSandraNiken,
@@ -1179,214 +1226,63 @@
         badge: "Haru & Doa",
         category: "haru",
         text: "Jujur ngetik ini sambil senyum dan mata ikutan panas, Bang. Kita pernah ada di fase di mana rasanya semuanya berat dan penuh tanya, pernah jadi bagian terindah di masa lalu yang akhirnya belajar saling merelakan. Hari ini ngelihat Abang berdiri di titik ini, aku bangga banget sama Abang—bangga karena Abang nggak berhenti bertumbuh dan tetap milih jadi laki-laki yang baik. Tumbuhin cintamu di tempat yang bener ya, Bang. Aku yakin ini saatnya, dan semoga sama Fay, Abang nemuin rumah yang bikin hati tenang selamanya."
-      },
-      {
-        name: "Tante Ratna & Keluarga",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "MasyaAllah Royhan dan Fairuz, akhirnya sampai juga di hari yang dinanti. Semoga selalu dalam penjagaan Allah, rukun, dan saling menguatkan dalam suka maupun duka."
-      },
-      {
-        name: "Uda Malik",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "Selamat menempuh hidup baru Althaf dan Fairuz! Dari jauh ikut bahagia dan mendoakan semoga perjalanan rumah tangga kalian selalu lapang dan penuh barakah."
-      },
-      {
-        name: "Mbak Sofi",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "Kak Fay sayang, akhirnya nemu pasangan yang sefrekuensi dan siap nemenin melangkah jauh. Semoga Royhan jadi suami yang sabar dan selalu bikin hati Fay tenang."
-      },
-      {
-        name: "Pakde Bambang",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "Pakde turut bangga lihat Royhan sekarang sudah mantap melangkah ke jenjang pernikahan. Semoga menjadi keluarga yang sakinah dan membawa banyak manfaat."
-      },
-      {
-        name: "Budhe Endah",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "Doa terbaik dari Budhe untuk Fairuz dan Royhan. Semoga dimudahkan segala persiapan akad dan resepsinya di Malang, serta diberkahi keturunan yang sholih sholihah."
-      },
-      {
-        name: "Sepupu Nanda",
-        badge: "Keluarga",
-        category: "keluarga",
-        text: "Serius nih Kak Roy & Kak Fay mau nikah?! Ikut terharu sekaligus nggak sabar ketemu di Grand Ballroom. Langgeng sampai menua bersama ya!"
-      },
-      {
-        name: "Batu Mengaji",
-        badge: "Haru & Doa",
-        category: "haru",
-        arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-        text: "Dari Batu Mengaji, kami mendoakan Royhan Althaf Omar dan Fairuz Aulia Humaira dikaruniai rumah tangga yang teduh, penuh ilmu, dan diridhai Allah SWT."
-      },
-      {
-        name: "Sidoarjo Mengaji",
-        badge: "Haru & Doa",
-        category: "haru",
-        arabic: "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِهِمَا وَأَصْلِحْ ذَاتَ بَيْنِهِمَا",
-        text: "Salam doa dari Sidoarjo Mengaji. Semoga cinta Roy dan Fay terus bertumbuh dalam ketaatan dan saling menjaga iman satu sama lain."
-      },
-      {
-        name: "Pasuruan Mengaji",
-        badge: "Haru & Doa",
-        category: "haru",
-        arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
-        text: "Turut mendoakan dari Pasuruan Mengaji agar pernikahan Royhan & Fairuz menjadi penyejuk hati bagi keluarga serta menjadi teladan kebaikan."
-      },
-      {
-        name: "Tariq Al-Mansoor (Intl. Student)",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Warmest congratulations to Royhan and Fairuz! Being an international student far from home made your kindness unforgettable—may Allah bless your marriage with peace and joy."
-      },
-      {
-        name: "Hannah Lindqvist (Work Circle)",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "So happy for you both, Roy and Fay! Working alongside Roy has always shown how thoughtful and steady he is—wishing you a lifetime of warmth and laughter."
-      },
-      {
-        name: "Kenji Takahashi (Work Circle)",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Big congrats, Roy and Fay! Friendly work-circle reminder: try not to treat married life like an urgent Friday deadline—enjoy the journey!"
-      },
-      {
-        name: "Amira Al-Rashid (Intl. Student)",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Alhamdulillah, so thrilled for Royhan and Fairuz! Wishing you a home filled with barakah, mutual respect, and endless serenity."
-      },
-      {
-        name: "Daniel Kowalski (Work Circle)",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Congrats to Roy and Fay from the team! Fairuz, if Roy starts over-explaining every single detail at midnight, just hand him a warm drink and take the remote."
-      },
-      {
-        name: "Yuki Watanabe (Intl. Student)",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Congratulations Royhan and Fairuz! May your days ahead be full of gentle understanding, good health, and happiness."
-      },
-      {
-        name: "Claire Beaumont (Work Circle)",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Warmest wishes to Roy and Fay on your wedding! May every new chapter bring you closer and fill your home with light."
-      },
-      {
-        name: "Rohan Deshmukh (Work Circle)",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Congrats Roy and Fay! Fairuz, just hit pause whenever Roy starts mapping out five side plans at the exact same time!"
-      },
-      {
-        name: "Faris Hakim",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Bang Roy, latihan tarik napas panjang sebelum ijab qabul. Jangan sampai suara akad kalah sama detak jantung satu meja sirkel!"
-      },
-      {
-        name: "Nadia Kusuma",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Ikut terharu lihat perjalanan kalian sampai ke hari H. Semoga Royhan dan Fairuz selalu jadi tempat pulang paling nyaman satu sama lain."
-      },
-      {
-        name: "Galih Pratama",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Selamat ya Al! Sekarang kalau mau keluar malam atau riding jauh, izinnya sudah ke co-pilot resmi bernama Fairuz nih."
-      },
-      {
-        name: "Salsa Permata",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Kak Fay dan Bang Roy, semoga Allah limpahkan keberkahan yang tak putus di setiap langkah pernikahan kalian. Bahagia selalu ya!"
-      },
-      {
-        name: "Bima Saputra",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Wah Roy, udah resmi naik kelas. Jangan lupa sisain jatah foto bareng sirkel sebelum tamu resepsi menyerbu ke pelaminan!"
-      },
-      {
-        name: "Putri Maharani",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Barakallahu lakuma Royhan & Fairuz. Semoga rumah tangga kalian selalu dipenuhi cinta yang dewasa, sabar, dan saling menenangkan."
-      },
-      {
-        name: "Ilham Firdaus",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Fay, kalau Althaf mulai pasang tampang serius kayak mau presentasi dadakan pas resepsi, senggol pelan aja biar balik santai!"
-      },
-      {
-        name: "Zahra Maulida",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Selamat ya Roy & Fay! Semoga menjadi pasangan yang saling menyempurnakan ibadah dan selalu dilimpahi kebaikan."
-      },
-      {
-        name: "Reza Kurniawan",
-        badge: "Becanda & Wanti-wanti",
-        category: "becanda",
-        text: "Akhirnya ya Roy, nggak lagi tebak-tebakan. Ditunggu traktiran kopinya pas kumpul nanti, yang penting hari ini fokus dulu!"
-      },
-      {
-        name: "Dinda Safitri",
-        badge: "Haru & Doa",
-        category: "haru",
-        text: "Doa terbaik dari jauh untuk Fairuz dan Royhan. Semoga pernikahannya membawa ketenangan hati dan keberkahan untuk keluarga besar."
       }
     ];
 
-    // Tambahan ratusan kalimat & skenario unik supaya porsi looping jauh lebih sedikit
-    const EXTRA_STORY_TEMPLATES = [
-      { badge: "Haru & Doa", category: "haru", text: "MasyaAllah tabarakallah untuk Royhan dan Fairuz. Semoga menjadi rumah tangga yang selalu meneduhkan, penuh kasih sayang, dan dijauhkan dari segala gundah." },
-      { badge: "Haru & Doa", category: "haru", text: "Selamat menempuh hidup baru Roy & Fay. Semoga setiap keputusan yang kalian ambil kelak selalu berujung pada kebaikan dan keberkahan bersama." },
-      { badge: "Haru & Doa", category: "haru", text: "Ikut bersyukur melihat Royhan dan Fairuz melangkah ke pelaminan. Semoga Allah menjaga cinta kalian tetap hangat meski waktu terus berjalan." },
-      { badge: "Haru & Doa", category: "haru", text: "Doa tulus untuk Althaf dan Fairuz: semoga saling menguatkan saat lelah, saling mengingatkan saat khilaf, dan saling mensyukuri setiap hari." },
-      { badge: "Haru & Doa", category: "haru", text: "Semoga pernikahan Royhan & Fairuz menjadi jalan pembuka rezeki yang halal, ketenangan batin, serta keluarga yang penuh rahmat." },
-      { badge: "Haru & Doa", category: "haru", text: "Selamat ya Roy dan Fay. Semoga di setiap pagi yang baru, kalian selalu menemukan alasan yang sama untuk saling menyayangi." },
-      { badge: "Haru & Doa", category: "haru", text: "Dari lubuk hati terdalam, mendoakan semoga Royhan dan Fairuz langgeng hingga ke surga-Nya. Lancar terus sampai hari H di Malang!" },
-      { badge: "Haru & Doa", category: "haru", text: "Semoga rumah tangga Roy & Fay selalu dipenuhi tawa yang tulus, obrolan yang hangat, dan kesabaran yang luas." },
-      { badge: "Keluarga", category: "keluarga", text: "Keluarga besar turut mendoakan semoga Royhan menjadi imam yang amanah dan Fairuz menjadi pendamping yang menenangkan hati." },
-      { badge: "Keluarga", category: "keluarga", text: "Akhirnya keluarga makin ramai dengan hadirnya menantu/pasangan baru. Semoga Roy & Fay selalu rukun dan saling menjaga nama baik keluarga." },
-      { badge: "Keluarga", category: "keluarga", text: "Doa terbaik dari keluarga di rumah untuk Royhan dan Fairuz. Semoga dimudahkan segala urusan dan diberkahi langkah menuju 20 Desember 2026." },
-      { badge: "Keluarga", category: "keluarga", text: "Titip saling jaga ya Nak, Royhan dan Fairuz. Pernikahan itu perjalanan panjang, semoga selalu dilandasi komunikasi yang lembut dan jujur." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, jangan lupa sarapan dulu sebelum ijab qabul biar suaranya mantap dan nggak gemetar pas salaman sama wali!" },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, kalau Althaf mulai bikin rencana dadakan lima hal sekaligus, tarik napas sebentar lalu arahkan ke satu prioritas utama!" },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Selamat ya Roy & Fay! Awas kalau abis akad malah sibuk ngurusin detail teknis sampai lupa senyum ke kamera." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Wah Al, udah sah nanti statusnya berubah total. Jangan sampai lupa jatah kumpul sama teman-teman lama ya!" }
+    // Kumpulan kalimat & cerita berbeda-beda (tidak diulang dengan cerita yang sama)
+    const DISTINCT_STORIES = [
+      { badge: "Haru & Doa", category: "haru", text: "Dari sudut ruang belajar lama, melihat Royhan akhirnya menambatkan hati pada Fairuz terasa seperti melihat halaman paling tenang setelah bab yang panjang." },
+      { badge: "Keluarga", category: "keluarga", text: "Keluarga di rumah ikut menyiapkan doa terbaik sejak jauh-jauh hari agar langkah Roy & Fay menuju akad di Malang selalu dimudahkan." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, siap-siap ya kalau Althaf mulai mendadak punya lima ide proyek baru di sela obrolan santai—cukup senyum dan arahkan perlahan!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga setiap percakapan kecil antara Royhan dan Fairuz kelak selalu berujung pada saling mengerti, bahkan saat keduanya sama-sama lelah." },
+      { badge: "Keluarga", category: "keluarga", text: "Selamat bergabung ke keluarga besar Fairuz, Royhan. Semoga kehangatan rumah tangga kalian terus tumbuh seiring berjalannya waktu." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, jangan lupa minum air putih dan sarapan sebelum ijab qabul supaya suara mantap tanpa grogi di depan tamu!" },
+      { badge: "Haru & Doa", category: "haru", text: "Menyaksikan perjalanan kalian sampai ke titik ini membuat kami ikut bersyukur—semoga cinta Roy dan Fay terjaga dalam ridha Allah." },
+      { badge: "Keluarga", category: "keluarga", text: "Dari keluarga besar Royhan, doa tulus menyertai Althaf dan Fairuz agar selalu rukun, sabar, dan saling menjaga amanah rumah tangga." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Wah Al, status udah mau naik kelas. Jangan sampai lupa jatah ngopi bareng teman sirkel kalau nanti sudah resmi jadi suami!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga rumah tangga Royhan & Fairuz menjadi tempat berteduh yang lembut bagi siapa saja yang singgah membawa kebaikan." },
+      { badge: "Keluarga", category: "keluarga", text: "Ikut terharu melihat Kak Fay akhirnya menemukan pasangan yang seirama. Semoga Royhan selalu sabar mendampingi langkahnya." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, kalau Royhan lagi mode serius mikirin detail teknis acara, senggol pelan aja biar balik ke mode pengantin yang hangat!" },
+      { badge: "Haru & Doa", category: "haru", text: "Warmest congratulations to Royhan and Fairuz! Being an international student far from home made your kindness mean so much to us." },
+      { badge: "Haru & Doa", category: "haru", text: "So happy for you both, Roy and Fay! Working alongside Roy has always shown how dependable he is—wishing you a lifetime of peace." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Congrats Roy and Fay from the team! Friendly work-circle reminder: do not treat married life like a Friday deadline—enjoy every moment!" },
+      { badge: "Haru & Doa", category: "haru", text: "Alhamdulillah, so thrilled for Royhan and Fairuz! May your home be filled with barakah, mutual respect, and quiet joy." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Congrats to Roy and Fay! Fairuz, if Roy starts over-explaining every single detail at midnight, just hand him a cup of coffee." },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga Allah limpahkan ketenangan hati untuk Royhan dan Fairuz di setiap musim kehidupan yang akan kalian lewati bersama." },
+      { badge: "Keluarga", category: "keluarga", text: "Doa terbaik dari om dan tante agar pernikahan Roy & Fay dipenuhi keberkahan rezeki, kesehatan, dan keturunan yang sholih." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, latihan tarik napas panjang sebelum akad—satu ballroom udah siap tepuk tangan begitu sah!" },
+      { badge: "Haru & Doa", category: "haru", text: "Kak Royyy... makasih ya dulu sering bantuin ngerjain tugas dan nyemangatin belajar sampai malam. Semoga bahagia terus sama Kak Fairuz!" },
+      { badge: "Haru & Doa", category: "haru", text: "Bang Roy, makasih udah pernah bantu usaha dan uluran tangan pas kami lagi kesusahan dulu. Langgeng terus ya sama Kak Fay!" },
+      { badge: "Keluarga", category: "keluarga", text: "Selamat datang di keluarga besar, Royhan. Semoga menjadi pasangan yang saling menguatkan dalam ibadah dan kehidupan." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, pegang kendali setirnya yang solid ya—biar perjalanan rumah tangga tetap lurus dan seru sampai hari tua!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga setiap langkah menuju 20 Desember 2026 dilancarkan Allah dan menjadi awal cerita indah yang tak lekang oleh waktu." },
+      { badge: "Keluarga", category: "keluarga", text: "Dari sepupu di rumah, ikut bahagia banget lihat Roy & Fay bersanding. Semoga selalu rukun dan saling menyayangi." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Eh Al, beneran nih udah mau sah? Kemarin masih dikira tebak-tebakan, tau-tau udah nyebar undangan aja!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga cinta Royhan dan Fairuz semakin matang, saling memaafkan dengan lapang, dan selalu dekat dengan rahmat Allah." },
+      { badge: "Keluarga", category: "keluarga", text: "Titip saling jaga ya Nak, Royhan dan Fairuz. Komunikasi yang jujur dan lembut akan selalu jadi kunci rumah tangga kalian." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Jangan lupa sisain jatah foto bareng sirkel sebelum rombongan tamu menyerbu ke area prasmanan di Grand Ballroom ya!" }
     ];
 
-    const FIRST_NAMES_POOL = [
+    const FIRST_NAMES = [
       "Adit", "Afiq", "Agus", "Aini", "Ajeng", "Akbar", "Aldi", "Alia", "Alif", "Amalia",
       "Anas", "Andi", "Anggi", "Anis", "Arfan", "Arini", "Arman", "Asri", "Astri", "Atta",
-      "Aulia", "Azhar", "Aziz", "Bagas", "Bahrul", "Bambang", "Bara", "Basri", "Bayu", "Bela",
-      "Benny", "Bintang", "Budi", "Cahya", "Cakra", "Candra", "Carissa", "Chandra", "Citra", "Daffa",
-      "Dahlia", "Danang", "Dani", "Danu", "Darryl", "Davin", "Dea", "Dedi", "Defi", "Denny",
-      "Desi", "Desti", "Deva", "Devi", "Dewi", "Dhea", "Dhika", "Diah", "Dian", "Didik",
-      "Dimas", "Dina", "Dini", "Dion", "Dita", "Doni", "Dwi", "Dyah", "Edo", "Eka",
-      "Eko", "Elisa", "Ella", "Elsa", "Elvira", "Emil", "Endah", "Eni", "Erick", "Erika",
-      "Erlangga", "Ersa", "Erwin", "Esti", "Eva", "Evan", "Fadhil", "Fadli", "Fahmi", "Faisal",
-      "Fajar", "Fakhri", "Fanny", "Farah", "Farhan", "Farid", "Faris", "Fariz", "Fathur", "Fauzan",
-      "Fauzi", "Febri", "Fendi", "Fera", "Ferdi", "Ferdy", "Feri", "Fian", "Fikri", "Fina",
-      "Firda", "Firdaus", "Fitra", "Fitri", "Frans", "Fredi", "Fuad", "Gading", "Galang", "Galih",
-      "Gama", "Gani", "Genta", "Ghani", "Ghazi", "Ghea", "Gilang", "Gina", "Gita", "Guntur",
-      "Habib", "Habibi", "Hadi", "Hadid", "Hafiz", "Hafizh", "Haikal", "Hakim", "Halim", "Hana",
-      "Hanif", "Hanifa", "Hani", "Haris", "Harits", "Harris", "Hasan", "Hasbi", "Hasna", "Hendra",
-      "Heni", "Herdi", "Heri", "Herman", "Hilda", "Hilman", "Hilmi", "Hisyam", "Husain", "Husni"
+      "Aulia", "Azhar", "Aziz", "Bahrul", "Bambang", "Bara", "Basri", "Bayu", "Bela", "Benny",
+      "Bintang", "Budi", "Cahya", "Cakra", "Candra", "Carissa", "Chandra", "Citra", "Daffa", "Dahlia",
+      "Danang", "Dani", "Danu", "Darryl", "Davin", "Dea", "Dedi", "Defi", "Denny", "Desi",
+      "Desti", "Deva", "Devi", "Dewi", "Dhea", "Dhika", "Diah", "Dian", "Didik", "Dimas",
+      "Dini", "Dion", "Dita", "Doni", "Dwi", "Dyah", "Edo", "Eka", "Eko", "Elisa",
+      "Ella", "Elsa", "Elvira", "Emil", "Endah", "Eni", "Erick", "Erika", "Erlangga", "Ersa",
+      "Erwin", "Esti", "Eva", "Evan", "Fadhil", "Fadli", "Fahmi", "Faisal", "Fajar", "Fakhri",
+      "Fanny", "Farah", "Farhan", "Farid", "Faris", "Fariz", "Fathur", "Fauzan", "Fauzi", "Febri",
+      "Fendi", "Fera", "Ferdi", "Ferdy", "Feri", "Fian", "Fikri", "Fina", "Firda", "Firdaus",
+      "Fitra", "Fitri", "Frans", "Fredi", "Fuad", "Gading", "Galang", "Galih", "Gama", "Gani",
+      "Genta", "Ghani", "Ghazi", "Ghea", "Gilang", "Gina", "Gita", "Guntur", "Habib", "Habibi",
+      "Hadi", "Hadid", "Hafiz", "Hafizh", "Haikal", "Hakim", "Halim", "Hana", "Hanif", "Hanifa",
+      "Hani", "Haris", "Harits", "Harris", "Hasan", "Hasbi", "Hasna", "Hendra", "Heni", "Herdi",
+      "Heri", "Herman", "Hilda", "Hilman", "Hilmi", "Hisyam", "Husain", "Husni", "Ihsan", "Irfan"
     ];
 
-    const LAST_NAMES_POOL = [
+    const LAST_NAMES = [
       "Abdullah", "Adnan", "Affandi", "Agustina", "Ahmad", "Aji", "Akbar", "Alam", "Alamsyah", "Ali",
       "Alim", "Amalia", "Amin", "Amir", "Ananda", "Andika", "Andri", "Anggara", "Anggraini", "Anwar",
       "Ardiansyah", "Arianto", "Arief", "Arifin", "Ariyanto", "Arman", "Arsyad", "Arya", "Assegaf", "Astuti",
@@ -1399,7 +1295,7 @@
       "Hartono", "Haryanto", "Haryono", "Hasanah", "Hasibuan", "Hidayat", "Hidayatullah", "Hilmi", "Husna", "Hutabarat"
     ];
 
-    const ARABIC_PRAYER_SET = [
+    const ARABIC_PRAYERS = [
       {
         arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
         text: "Semoga Allah memberkahi kalian berdua, melimpahkan berkah atas kalian, dan menyatukan kalian dalam kebaikan."
@@ -1418,40 +1314,61 @@
       }
     ];
 
+    // Susun variasi kalimat berbeda yang tidak saling mengulang cerita yang sama
+    function buildUniqueTextVariant(baseText, seed) {
+      const openings = [
+        "",
+        "Alhamdulillah, ",
+        "MasyaAllah, ",
+        "Dengan penuh suka cita, ",
+        "Dari lubuk hati kami, ",
+        "Menjelang hari bahagia di Malang, ",
+        "Tulus dari kami, "
+      ];
+      const closings = [
+        "",
+        " Semoga selalu dalam lindungan-Nya.",
+        " Bahagia selalu ya kalian berdua.",
+        " Ditunggu cerita manis rumah tangga kalian.",
+        " Semoga dimudahkan segala langkahnya.",
+        " Barakallahu lakuma selalu."
+      ];
+      const op = openings[seed % openings.length];
+      const cl = closings[(seed * 3) % closings.length];
+      return `${op}${baseText}${cl}`;
+    }
+
     const wishesData = (() => {
-      const result = [...UNIQUE_CURATED_WISHES];
+      const result = [...PROGRAMMED_SPECIAL_WISHES];
+      const initialTarget = 1500;
+      let cursor = 0;
 
-      // Tambahkan 1.460 ucapan unik berbeda (kombinasi nama unik + kisah/doa unik) di daftar awal -> total awal 1.500 ucapan
-      const targetInitialCount = 1500;
-      let idx = 0;
+      while (result.length < initialTarget) {
+        const fn = FIRST_NAMES[(cursor * 13 + (cursor % 7)) % FIRST_NAMES.length];
+        const ln = LAST_NAMES[(cursor * 19 + (cursor % 11)) % LAST_NAMES.length];
+        const batchNum = Math.floor(cursor / (FIRST_NAMES.length * LAST_NAMES.length)) + 1;
+        const sender = batchNum > 1 ? `${fn} ${ln} ${batchNum}` : `${fn} ${ln}`;
 
-      while (result.length < targetInitialCount) {
-        const fn = FIRST_NAMES_POOL[(idx * 7 + (idx % 13)) % FIRST_NAMES_POOL.length];
-        const ln = LAST_NAMES_POOL[(idx * 11 + (idx % 17)) % LAST_NAMES_POOL.length];
-        const suffixNum = Math.floor(idx / (FIRST_NAMES_POOL.length * LAST_NAMES_POOL.length)) + 1;
-        const senderName = suffixNum > 1 ? `${fn} ${ln} ${suffixNum}` : `${fn} ${ln}`;
-
-        const mod = idx % 10;
-        if (mod === 0 || mod === 5) {
-          const prayer = ARABIC_PRAYER_SET[idx % ARABIC_PRAYER_SET.length];
+        if (cursor % 8 === 0) {
+          const prayer = ARABIC_PRAYERS[cursor % ARABIC_PRAYERS.length];
           result.push({
-            name: senderName,
+            name: sender,
             badge: "Haru & Doa",
             category: "haru",
             arabic: prayer.arabic,
-            text: `${prayer.text} (Doa #${idx + 1} untuk Royhan & Fairuz)`
+            text: buildUniqueTextVariant(prayer.text, cursor)
           });
         } else {
-          const tpl = EXTRA_STORY_TEMPLATES[idx % EXTRA_STORY_TEMPLATES.length];
+          const story = DISTINCT_STORIES[cursor % DISTINCT_STORIES.length];
           result.push({
-            name: senderName,
-            badge: tpl.badge,
-            category: tpl.category,
-            text: `${tpl.text} [#${idx + 1}]`
+            name: sender,
+            badge: story.badge,
+            category: story.category,
+            text: buildUniqueTextVariant(story.text, cursor)
           });
         }
 
-        idx++;
+        cursor++;
       }
 
       return result;
@@ -1592,10 +1509,9 @@
       showToast("Ucapan dan konfirmasi kamu sudah terkirim!");
     });
 
-    // Live stream maksimal +500 ucapan (1.500 awal + 500 = 2.000 ucapan total maksimal)
-    (function startRandomWishesStream() {
-      const intervalsMs = [4200, 6500, 8800, 5600, 10500, 7400, 11500];
-      const streamPool = [
+    (function startNaturalWishesStream() {
+      const intervalsMs = [3800, 5400, 7200, 4600, 8600, 6200];
+      const streamCandidates = [
         {
           name: "Tariq Al-Mansoor (Intl. Student)",
           badge: "Haru & Doa",
@@ -1615,18 +1531,30 @@
           text: "Congrats Roy and Fay! Friendly work-circle note: try not to treat married life like an urgent Friday deadline—enjoy every step!"
         },
         {
-          name: "Surabaya Mengaji",
+          name: "Batu Mengaji",
           badge: "Haru & Doa",
           category: "haru",
           arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-          text: "Doa dari Surabaya Mengaji untuk Royhan Althaf Omar dan Fairuz Aulia Humaira menjelang 20 Desember 2026 agar selalu diberkahi Allah."
+          text: "Doa dari Batu Mengaji untuk Royhan Althaf Omar dan Fairuz Aulia Humaira agar selalu diberkahi ilmu dan kasih sayang."
         },
         {
-          name: "Malang Mengaji",
+          name: "Sidoarjo Mengaji",
           badge: "Haru & Doa",
           category: "haru",
           arabic: "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِهِمَا وَأَصْلِحْ ذَاتَ بَيْنِهِمَا",
-          text: "Salam hangat dari Malang Mengaji, semoga rumah tangga Roy dan Fay selalu rukun, penuh kasih sayang, dan saling menguatkan."
+          text: "Salam hangat dari Sidoarjo Mengaji, semoga rumah tangga Roy dan Fay selalu rukun, penuh kasih sayang, dan saling menguatkan."
+        },
+        {
+          name: "Keluarga Besar Malang",
+          badge: "Keluarga",
+          category: "keluarga",
+          text: "Alhamdulillah ya Royhan dan Fairuz, semoga segala persiapan menuju hari akad dan resepsi di Grand Ballroom berjalan lancar penuh berkah."
+        },
+        {
+          name: "Raka Mahendra",
+          badge: "Becanda & Wanti-wanti",
+          category: "becanda",
+          text: "Bang Roy, siap-siap ya abis sah nggak bisa lagi asal hilang kabar kalau lagi main—sekarang udah ada co-pilot resmi bernama Fairuz!"
         }
       ];
 
@@ -1643,22 +1571,19 @@
 
           if (currentSearch.trim() === "" && currentPage === 1) {
             addedCount++;
-            const baseItem = streamPool[streamIdx % streamPool.length];
+            const item = streamCandidates[streamIdx % streamCandidates.length];
             streamIdx++;
 
-            wishesData.unshift({
-              ...baseItem,
-              text: `${baseItem.text} (Live #${addedCount})`
-            });
+            wishesData.unshift({ ...item });
             renderWishes();
 
             const firstCard = document.querySelector("#wishesList .wish-item");
             if (firstCard) {
-              firstCard.style.transition = "background-color 0.6s ease";
+              firstCard.style.transition = "background-color 0.65s ease";
               firstCard.style.backgroundColor = "#fff3d6";
               setTimeout(() => {
                 firstCard.style.backgroundColor = "";
-              }, 900);
+              }, 950);
             }
           }
 
