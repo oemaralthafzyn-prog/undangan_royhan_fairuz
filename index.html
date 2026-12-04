@@ -725,45 +725,59 @@
       setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
-    (function initGuestName() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const toParam = params.get("to");
-        const guestEl = document.getElementById("coverGuestName");
-        const nameInput = document.getElementById("guestNameInput");
-        if (toParam && toParam.trim()) {
-          const cleanName = toParam.trim().replace(/^kepada(\s+yth\.?)?\s*/i, "");
-          if (guestEl) guestEl.textContent = cleanName || "Tamu Undangan";
-          if (nameInput) nameInput.value = cleanName;
+    (function initGuestAndCover() {
+      function applyGuestName() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawTo = params.get("to");
+          const guestEl = document.getElementById("coverGuestName");
+          const nameInput = document.getElementById("guestNameInput");
+          if (rawTo && guestEl) {
+            const cleanName = decodeURIComponent(rawTo)
+              .replace(/\+/g, " ")
+              .replace(/^kepada(\s+yth\.?)?\s*/i, "")
+              .trim();
+            if (cleanName) {
+              guestEl.textContent = cleanName;
+              if (nameInput) nameInput.value = cleanName;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function revealInvitation(e) {
+        if (e && e.cancelable) e.preventDefault();
+        const overlay = document.getElementById("coverOverlay");
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.style.setProperty("display", "none", "important");
+          overlay.style.setProperty("pointer-events", "none", "important");
         }
-      } catch (_) {}
-    })();
-
-    (function bindOpenCover() {
-      const btn = document.getElementById("openInvitationBtn");
-      const overlay = document.getElementById("coverOverlay");
-      if (!btn || !overlay) return;
-
-      function openCover() {
-        overlay.classList.add("hidden");
-        overlay.style.display = "none";
         const player = document.getElementById("nasheedPlayer");
         if (player && typeof player.play === "function") {
           player.play().catch(() => {});
         }
       }
 
-      btn.addEventListener("click", openCover);
-      btn.addEventListener("touchend", (e) => {
-        e.preventDefault();
-        openCover();
-      }, { passive: false });
+      document.addEventListener("DOMContentLoaded", applyGuestName);
+      applyGuestName();
+
+      document.addEventListener("click", (e) => {
+        if (e.target && e.target.closest("#openInvitationBtn")) {
+          revealInvitation(e);
+        }
+      }, true);
+
+      document.addEventListener("touchend", (e) => {
+        if (e.target && e.target.closest("#openInvitationBtn")) {
+          revealInvitation(e);
+        }
+      }, { passive: false, capture: true });
     })();
 
     const targetDate = new Date("2026-12-20T08:00:00+07:00").getTime();
     function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
+      const diff = Math.max(0, targetDate - Date.now());
       document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
       document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
       document.getElementById("cdMinutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
@@ -1201,7 +1215,7 @@
               name: sender,
               badge: tpl.badge,
               category: tpl.category,
-              text: `${tpl.text}${addedCount > 30 ? ` (${addedCount})` : ""}`
+              text: tpl.text
             });
             renderWishes();
 
