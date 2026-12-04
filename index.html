@@ -11,9 +11,9 @@
     :root {
       --bg-card: rgba(251, 248, 241, 0.97);
       --bg-soft: #f3ece0;
-      --emerald-royal: #05231b;
-      --emerald-deep: #093327;
-      --emerald-mid: #0f4636;
+      --emerald-royal: #052219;
+      --emerald-deep: #072e22;
+      --emerald-mid: #0d4232;
       --gold-dark: #966819;
       --gold: #cfa046;
       --gold-bright: #f7d882;
@@ -30,8 +30,8 @@
     }
 
     @keyframes subtleGlow {
-      0%, 100% { filter: drop-shadow(0 0 6px rgba(247, 216, 130, 0.22)); }
-      50% { filter: drop-shadow(0 0 15px rgba(255, 247, 214, 0.48)); }
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(247, 216, 130, 0.24)); }
+      50% { filter: drop-shadow(0 0 16px rgba(255, 247, 214, 0.52)); }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,14 +44,13 @@
         radial-gradient(ellipse at 50% 0%, rgba(247, 216, 130, 0.14), transparent 55%),
         radial-gradient(ellipse at 15% 40%, rgba(250, 208, 195, 0.08), transparent 48%),
         radial-gradient(ellipse at 85% 75%, rgba(247, 216, 130, 0.1), transparent 52%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M90 18 C108 42 108 66 90 86 C72 66 72 42 90 18 Z' stroke='%23f7d882' stroke-opacity='0.11' stroke-width='0.95'/%3E%3Cpath d='M90 94 C108 114 108 138 90 162 C72 138 72 114 90 94 Z' stroke='%23f7d882' stroke-opacity='0.11' stroke-width='0.95'/%3E%3Cpath d='M18 90 C42 72 66 72 86 90 C66 108 42 108 18 90 Z' stroke='%23fad0c3' stroke-opacity='0.09' stroke-width='0.95'/%3E%3Cpath d='M94 90 C114 72 138 72 162 90 C138 108 114 108 94 90 Z' stroke='%23fad0c3' stroke-opacity='0.09' stroke-width='0.95'/%3E%3Ccircle cx='90' cy='90' r='10' stroke='%23f7d882' stroke-opacity='0.12' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(175deg, #05241b 0%, #0a382b 50%, #041b14 100%);
+        linear-gradient(175deg, #05241b 0%, #093528 50%, #031912 100%);
       color: var(--text-main);
       line-height: 1.68;
       overflow-x: hidden;
     }
 
-    /* ================= COVER ANGGUN ALA PAKISTANI / MUGHAL ================= */
+    /* ================= COVER ================= */
     .cover-overlay {
       position: fixed;
       inset: 0;
@@ -82,15 +81,11 @@
       max-width: 520px;
       width: 100%;
       padding: 62px 34px 50px;
-      border-radius: 30px;
-      border: 1.25px solid rgba(247, 216, 130, 0.65);
-      box-shadow:
-        inset 0 0 0 9px rgba(4, 22, 16, 0.78),
-        inset 0 0 36px rgba(247, 216, 130, 0.1),
-        0 30px 76px rgba(0, 0, 0, 0.68);
+      border-radius: 26px;
+      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
       background:
-        radial-gradient(ellipse at 50% 22%, rgba(19, 77, 60, 0.45) 0%, rgba(4, 24, 18, 0.96) 78%),
-        linear-gradient(180deg, #0a3528 0%, #041c15 100%);
+        radial-gradient(ellipse at 50% 24%, rgba(16, 66, 51, 0.42) 0%, rgba(4, 24, 18, 0.96) 78%),
+        linear-gradient(180deg, #083024 0%, #041b14 100%);
       overflow: hidden;
     }
 
@@ -131,7 +126,7 @@
 
     .arabic-basmala {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.38rem, 3.3vw, 1.74rem);
+      font-size: clamp(1.52rem, 3.8vw, 2.05rem);
       font-weight: 700;
       line-height: 1.72;
       padding: 2px 10px;
@@ -150,13 +145,13 @@
     }
 
     .cover-kicker {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.28em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold-bright);
+      color: #f4ebd9;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .cover-names {
@@ -183,7 +178,6 @@
       filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
     }
 
-    /* & dalam hati: emas di atas sampai tengah, rosegold di bawah */
     .amp-love {
       display: inline-flex;
       align-items: center;
@@ -269,30 +263,82 @@
       opacity: 0.95;
     }
 
-    /* ================= HALAMAN UTAMA ================= */
+    /* ================= HALAMAN UTAMA (ALA FOTO REFERENSI) ================= */
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
     section { padding: 54px 0; }
 
     .hero {
       position: relative;
-      padding-top: 52px;
-      padding-bottom: 50px;
+      padding-top: 64px;
+      padding-bottom: 58px;
       text-align: center;
       background:
-        radial-gradient(ellipse at 50% 10%, rgba(247, 216, 130, 0.14), transparent 62%),
-        radial-gradient(ellipse at 50% 90%, rgba(250, 208, 195, 0.07), transparent 58%),
-        rgba(5, 31, 23, 0.76);
+        radial-gradient(ellipse at 50% 18%, rgba(247, 216, 130, 0.12), transparent 60%),
+        radial-gradient(ellipse at 12% 88%, rgba(247, 216, 130, 0.08), transparent 45%),
+        radial-gradient(ellipse at 88% 15%, rgba(247, 216, 130, 0.08), transparent 45%),
+        linear-gradient(180deg, #06281e 0%, #083226 52%, #041d15 100%);
       border-bottom: 1.25px solid rgba(247, 216, 130, 0.36);
+      overflow: hidden;
+    }
+
+    .hero-frame-wrap {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 38px 24px 24px;
+    }
+
+    .hero-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      animation: subtleGlow 4.8s ease-in-out infinite;
+    }
+
+    .hero-inner-content {
+      position: relative;
+      z-index: 4;
+    }
+
+    .lang-switch-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 216, 130, 0.72);
+      background: rgba(4, 23, 17, 0.88);
+      color: var(--gold-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-switch-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--gold-shimmer), var(--gold-bright));
+      color: #052219;
     }
 
     .hero-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.2em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--rosegold-light);
+      color: #f4ebd9;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .hero-names {
@@ -340,6 +386,17 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-honour {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: #f4ebd9;
+      font-weight: 600;
+      margin: 6px auto 14px;
+      max-width: 560px;
     }
 
     .flourish-bar {
@@ -592,13 +649,28 @@
         <stop offset="100%" stop-color="#fad0c3" />
       </linearGradient>
 
-      <!-- & dalam hati: gold dari atas sampai tengah, rosegold di bawah -->
       <linearGradient id="splitLoveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff7d6" />
         <stop offset="48%" stop-color="#f7d882" />
         <stop offset="52%" stop-color="#fad0c3" />
         <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
+
+      <g id="leafScrollCluster">
+        <path d="M18 110 C22 72 48 44 96 24 C74 44 62 64 56 88 C74 68 96 58 124 52 C98 68 80 86 70 112 C56 96 38 98 18 110 Z"
+              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.9" />
+        <path d="M88 26 C112 16 138 14 166 18 C144 26 126 36 112 50 C104 38 96 31 88 26 Z"
+              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.85" />
+        <path d="M22 108 C14 134 14 160 22 184 C30 162 40 142 54 126 C42 118 32 112 22 108 Z"
+              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.85" />
+        <path d="M56 76 C68 62 84 60 92 70 C98 78 90 90 78 90 C68 90 62 82 68 74"
+              fill="none" stroke="#fff7d6" stroke-width="1.35" stroke-linecap="round" />
+        <circle cx="80" cy="76" r="5" fill="url(#luxeGoldGrad)" stroke="#8b5e14" stroke-width="0.8" />
+        <path d="M128 32 C142 22 158 24 164 34 C154 38 140 38 128 32 Z"
+              fill="url(#goldRoseGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <path d="M34 144 C24 158 26 174 36 180 C40 170 40 156 34 144 Z"
+              fill="url(#goldRoseGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+      </g>
 
       <g id="royalScrollCorner">
         <path d="M6 6 C26 6 44 14 54 28 C40 24 28 28 22 40 C18 28 13 17 6 6 Z" fill="url(#goldRoseGrad)" fill-opacity="0.16" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
@@ -620,62 +692,24 @@
     </defs>
   </svg>
 
-  <!-- ================= COVER ANGGUN (ARCH TIPIS & HALUS) ================= -->
+  <!-- ================= COVER ================= -->
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
       <svg class="cover-ornate-svg" viewBox="0 0 520 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="url(#luxeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Bingkai luar halus bergaya kubah lembut -->
-          <path d="M24 128
-                   V72 C24 40 40 24 72 24
-                   H192
-                   C222 24 242 14 260 12
-                   C278 14 298 24 328 24
-                   H448 C480 24 496 40 496 72
-                   V128
-                   V632
-                   V688 C496 720 480 736 448 736
-                   H328
-                   C298 736 278 746 260 748
-                   C242 746 222 736 192 736
-                   H72 C40 736 24 720 24 688
-                   V632 Z" stroke-width="1.45" stroke-opacity="0.88" />
+          <path d="M24 38 H345" stroke-width="1.5" />
+          <path d="M24 38 V565" stroke-width="1.5" />
+          <path d="M175 722 H496" stroke-width="1.5" />
+          <path d="M496 195 V722" stroke-width="1.5" />
 
-          <!-- Garis kedua tipis & anggun -->
-          <path d="M34 132
-                   V76 C34 48 48 34 76 34
-                   H195
-                   C224 34 244 24 260 22
-                   C276 24 296 34 325 34
-                   H444 C472 34 486 48 486 76
-                   V132
-                   V628
-                   V684 C486 712 472 726 444 726
-                   H325
-                   C296 726 276 736 260 738
-                   C244 736 224 726 195 726
-                   H76 C48 726 34 712 34 684
-                   V628 Z" stroke-width="0.85" stroke-opacity="0.48" />
-
-          <!-- Mahkota / motif kubah minimalis di puncak & dasar -->
-          <path d="M260 12 L269 25 L260 38 L251 25 Z" stroke-width="1.15" />
-          <path d="M260 722 L269 735 L260 748 L251 735 Z" stroke-width="1.15" />
-
-          <!-- Aksen sudut halus -->
-          <circle cx="58" cy="58" r="6.5" stroke-width="1.05" />
-          <circle cx="462" cy="58" r="6.5" stroke-width="1.05" />
-          <circle cx="58" cy="702" r="6.5" stroke-width="1.05" />
-          <circle cx="462" cy="702" r="6.5" stroke-width="1.05" />
+          <path d="M33 47 H338" stroke-width="0.8" stroke-opacity="0.52" />
+          <path d="M33 47 V558" stroke-width="0.8" stroke-opacity="0.52" />
+          <path d="M182 713 H487" stroke-width="0.8" stroke-opacity="0.52" />
+          <path d="M487 202 V713" stroke-width="0.8" stroke-opacity="0.52" />
         </g>
 
-        <g fill="#fff7d6" fill-opacity="0.9">
-          <circle cx="260" cy="25" r="1.7" />
-          <circle cx="260" cy="735" r="1.7" />
-          <circle cx="58" cy="58" r="1.4" />
-          <circle cx="462" cy="58" r="1.4" />
-          <circle cx="58" cy="702" r="1.4" />
-          <circle cx="462" cy="702" r="1.4" />
-        </g>
+        <g transform="translate(310, 4) scale(1.05)"><use href="#leafScrollCluster" /></g>
+        <g transform="translate(208, 756) scale(-1.05, -1.05)"><use href="#leafScrollCluster" /></g>
       </svg>
 
       <div class="cover-content">
@@ -684,7 +718,7 @@
           <svg width="204" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
-        <div class="cover-kicker">The Wedding Invitation</div>
+        <div class="cover-kicker" data-i18n="coverKicker">Undangan Pernikahan</div>
         <div class="cover-names">
           <span class="name-royhan">Royhan Althaf Omar</span>
           <span class="amp-love" aria-label="and">
@@ -694,17 +728,17 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.86rem; color: #f2ece0;">
+        <p style="font-size: 0.86rem; color: #f2ece0;" data-i18n="eventShortMeta">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
         <div class="guest-box">
-          <div class="guest-label">Kepada Yth.</div>
-          <div class="guest-name" id="coverGuestName">Tamu Undangan</div>
+          <div class="guest-label" data-i18n="guestLabel">Kepada Yth.</div>
+          <div class="guest-name" id="coverGuestName" data-i18n="guestDefault">Tamu Undangan</div>
         </div>
 
         <button class="btn-open" id="openInvitationBtn" type="button" onclick="window.__openWeddingInvitation && window.__openWeddingInvitation(event)">
-          <span>&#9993;</span> Buka Undangan
+          <span>&#9993;</span> <span data-i18n="openBtn">Buka Undangan</span>
         </button>
 
         <div class="cover-doa">
@@ -714,34 +748,63 @@
     </div>
   </div>
 
-  <!-- ================= MAIN CONTENT ================= -->
+  <!-- ================= HALAMAN UTAMA ================= -->
   <main id="mainContent">
     <header class="hero">
+      <button class="lang-switch-btn" id="langToggleBtn" type="button" aria-label="Ganti Bahasa">
+        ID | EN
+      </button>
+
       <div class="container">
-        <div class="calligraphy-top">
-          <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
-        </div>
+        <div class="hero-frame-wrap">
+          <svg class="hero-border-svg" viewBox="0 0 760 540" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="url(#luxeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 24 H545" stroke-width="1.45" />
+              <path d="M22 24 V385" stroke-width="1.45" />
+              <path d="M215 516 H738" stroke-width="1.45" />
+              <path d="M738 155 V516" stroke-width="1.45" />
 
-        <div class="hero-sub">Walimatul &lsquo;Ursy <span class="arabic-inline" dir="rtl">&#1608;&#1648;&#1604;&#1616;&#1610;&#1618;&#1605;&#1614;&#1577;&#1615; &#1575;&#1604;&#1618;&#1593;&#1615;&#1585;&#1618;&#1587;&#1616;</span></div>
-        <h1 class="hero-names">
-          <span class="hero-royhan">Royhan Althaf Omar</span>
-          <span class="hero-amp-love" aria-label="and">
-            <svg class="amp-love-heart" viewBox="0 0 68 48"><use href="#loveAmpFrame" /></svg>
-            <span class="amp-love-text">&amp;</span>
-          </span>
-          <span class="hero-fairuz">Fairuz Aulia Humaira</span>
-        </h1>
-        <div class="flourish-bar">
-          <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
-        </div>
-        <div class="hero-date">Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang</div>
+              <path d="M31 33 H538" stroke-width="0.8" stroke-opacity="0.52" />
+              <path d="M31 33 V378" stroke-width="0.8" stroke-opacity="0.52" />
+              <path d="M222 507 H729" stroke-width="0.8" stroke-opacity="0.52" />
+              <path d="M729 162 V507" stroke-width="0.8" stroke-opacity="0.52" />
+            </g>
 
-        <div class="countdown" aria-label="Hitung mundur acara">
-          <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label">Hari</div></div>
-          <div class="count-box"><div class="count-num" id="cdHours">00</div><div class="count-label">Jam</div></div>
-          <div class="count-box"><div class="count-num" id="cdMinutes">00</div><div class="count-label">Menit</div></div>
-          <div class="count-box"><div class="count-num" id="cdSeconds">00</div><div class="count-label">Detik</div></div>
+            <g transform="translate(530, 0) scale(1.15)"><use href="#leafScrollCluster" /></g>
+            <g transform="translate(230, 540) scale(-1.15, -1.15)"><use href="#leafScrollCluster" /></g>
+          </svg>
+
+          <div class="hero-inner-content">
+            <div class="calligraphy-top">
+              <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+              <svg width="240" height="28" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+            </div>
+
+            <div class="hero-sub" data-i18n="heroTogether">Bersama Keluarga Besar</div>
+            <h1 class="hero-names">
+              <span class="hero-royhan">Royhan Althaf Omar</span>
+              <span class="hero-amp-love" aria-label="and">
+                <svg class="amp-love-heart" viewBox="0 0 68 48"><use href="#loveAmpFrame" /></svg>
+                <span class="amp-love-text">&amp;</span>
+              </span>
+              <span class="hero-fairuz">Fairuz Aulia Humaira</span>
+            </h1>
+
+            <div class="hero-honour" data-i18n="heroHonour">
+              Memohon Kehadiran &amp; Doa Restu Anda Pada Acara Pernikahan Kami
+            </div>
+
+            <div class="hero-date" data-i18n="eventShortMeta">
+              Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
+            </div>
+
+            <div class="countdown" aria-label="Hitung mundur acara">
+              <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label" data-i18n="cdDays">Hari</div></div>
+              <div class="count-box"><div class="count-num" id="cdHours">00</div><div class="count-label" data-i18n="cdHours">Jam</div></div>
+              <div class="count-box"><div class="count-num" id="cdMinutes">00</div><div class="count-label" data-i18n="cdMinutes">Menit</div></div>
+              <div class="count-box"><div class="count-num" id="cdSeconds">00</div><div class="count-label" data-i18n="cdSeconds">Detik</div></div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -754,7 +817,7 @@
 
           <div class="music-header">
             <div>
-              <div class="music-sub-now">Sedang Dipilih</div>
+              <div class="music-sub-now" data-i18n="nowSelected">Sedang Dipilih</div>
               <div class="music-title-now" id="currentTrackTitle">I Rise — Muhammad al Muqit</div>
             </div>
             <div class="music-sub-now" id="loopStatusLabel">Mode: Putar Terus (Loop)</div>
@@ -763,14 +826,14 @@
           <audio id="nasheedPlayer" controls preload="metadata" style="width: 100%;"></audio>
 
           <div class="music-controls">
-            <button class="btn-secondary" id="prevTrackBtn" type="button">&laquo; Sebelumnya</button>
-            <button class="btn-primary" id="togglePlayBtn" type="button">Putar / Jeda</button>
-            <button class="btn-secondary" id="nextTrackBtn" type="button">Berikutnya &raquo;</button>
-            <button class="btn-secondary" id="toggleLoopBtn" type="button">Loop: Aktif</button>
+            <button class="btn-secondary" id="prevTrackBtn" type="button" data-i18n="prevTrack">&laquo; Sebelumnya</button>
+            <button class="btn-primary" id="togglePlayBtn" type="button" data-i18n="playPause">Putar / Jeda</button>
+            <button class="btn-secondary" id="nextTrackBtn" type="button" data-i18n="nextTrack">Berikutnya &raquo;</button>
+            <button class="btn-secondary" id="toggleLoopBtn" type="button" data-i18n="loopActive">Loop: Aktif</button>
           </div>
 
           <div style="margin-top: 10px;">
-            <label for="localAudioPicker" class="btn-secondary" style="width: 100%; cursor: pointer;">
+            <label for="localAudioPicker" class="btn-secondary" style="width: 100%; cursor: pointer;" data-i18n="pickLocalAudio">
               Pilih File MP3 dari HP (Bisa Pilih Sekaligus)
             </label>
             <input id="localAudioPicker" type="file" accept="audio/*" multiple style="display: none;" />
@@ -784,12 +847,12 @@
     <section id="mempelai">
       <div class="container">
         <div class="section-header">
-          <div class="section-tag">Calon Pengantin</div>
-          <h2 class="section-title">Dua Hati Disatukan</h2>
+          <div class="section-tag" data-i18n="coupleTag">Calon Pengantin</div>
+          <h2 class="section-title" data-i18n="coupleTitle">Dua Hati Disatukan</h2>
           <div class="flourish-bar">
             <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="coupleDesc">
             Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan akad nikah dan resepsi pernikahan putra-putri kami.
           </p>
         </div>
@@ -798,17 +861,17 @@
           <div class="couple-card">
             <svg class="ornament-corner tl" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
             <svg class="ornament-corner br" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-            <div class="couple-role">Mempelai Pria</div>
+            <div class="couple-role" data-i18n="groomRole">Mempelai Pria</div>
             <div class="couple-name">Royhan Althaf Omar</div>
-            <p class="couple-parents">Putra dari<br /><strong>Bpk. Alm. Omar Farooq Hashmi</strong></p>
+            <p class="couple-parents"><span data-i18n="sonOf">Putra dari</span><br /><strong>Bpk. Alm. Omar Farooq Hashmi</strong></p>
           </div>
 
           <div class="couple-card">
             <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
             <svg class="ornament-corner bl" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-            <div class="couple-role">Mempelai Wanita</div>
+            <div class="couple-role" data-i18n="brideRole">Mempelai Wanita</div>
             <div class="couple-name">Fairuz Aulia Humaira</div>
-            <p class="couple-parents">Putri dari<br /><strong>Bpk. M. Agung Nugroho</strong></p>
+            <p class="couple-parents"><span data-i18n="daughterOf">Putri dari</span><br /><strong>Bpk. M. Agung Nugroho</strong></p>
           </div>
         </div>
 
@@ -816,7 +879,7 @@
           <div class="verse-arabic" dir="rtl">
             &#1608;&#1614;&#1605;&#1616;&#1606;&#1618; &#1570;&#1610;&#1614;&#1575;&#1578;&#1616;&#1607;&#1616; &#1571;&#1614;&#1606;&#1618; &#1582;&#1614;&#1604;&#1614;&#1602;&#1614; &#1604;&#1614;&#1603;&#1615;&#1605;&#1618; &#1605;&#1616;&#1606;&#1618; &#1571;&#1614;&#1606;&#1618;&#1601;&#1615;&#1587;&#1616;&#1603;&#1615;&#1605;&#1618; &#1571;&#1614;&#1586;&#1618;&#1608;&#1614;&#1575;&#1580;&#1611;&#1575; &#1604;&#1616;&#1578;&#1614;&#1587;&#1618;&#1603;&#1615;&#1606;&#1615;&#1608;&#1575; &#1573;&#1616;&#1604;&#1614;&#1610;&#1618;&#1607;&#1614;&#1575; &#1608;&#1614;&#1580;&#1614;&#1593;&#1614;&#1604;&#1614; &#1576;&#1614;&#1610;&#1618;&#1606;&#1614;&#1603;&#1615;&#1605;&#1618; &#1605;&#1614;&#1608;&#1614;&#1583;&#1617;&#1614;&#1577;&#1611; &#1608;&#1614;&#1585;&#1614;&#1581;&#1618;&#1605;&#1614;&#1577;&#1611;
           </div>
-          <p>
+          <p data-i18n="verseText">
             &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;
           </p>
           <div class="verse-ref">QS. Ar-Rum: 21</div>
@@ -827,12 +890,12 @@
     <section id="acara" style="padding-top: 12px;">
       <div class="container">
         <div class="section-header">
-          <div class="section-tag">Rangkaian Acara</div>
-          <h2 class="section-title">Waktu &amp; Tempat</h2>
+          <div class="section-tag" data-i18n="eventTag">Rangkaian Acara</div>
+          <h2 class="section-title" data-i18n="eventTitle">Waktu &amp; Tempat</h2>
           <div class="flourish-bar">
             <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="eventDesc">
             Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan tersendiri bagi keluarga besar kedua mempelai.
           </p>
         </div>
@@ -840,13 +903,13 @@
         <div class="event-grid">
           <div class="event-card">
             <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-            <div class="event-badge">Prosesi Sakral</div>
-            <h3>Akad Nikah</h3>
-            <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
-            <div class="event-detail"><span>Waktu</span> <strong>08.00 WIB &ndash; Selesai</strong></div>
-            <div class="event-detail"><span>Ruangan</span> <strong>Grand Ballroom</strong></div>
+            <div class="event-badge" data-i18n="akadBadge">Prosesi Sakral</div>
+            <h3 data-i18n="akadTitle">Akad Nikah</h3>
+            <div class="event-detail"><span data-i18n="lblDate">Hari/Tgl</span> <strong data-i18n="dateFull">Ahad, 20 Desember 2026</strong></div>
+            <div class="event-detail"><span data-i18n="lblTime">Waktu</span> <strong data-i18n="akadTime">08.00 WIB &ndash; Selesai</strong></div>
+            <div class="event-detail"><span data-i18n="lblHall">Ruangan</span> <strong>Grand Ballroom</strong></div>
             <div class="event-detail">
-              <span>Tempat</span>
+              <span data-i18n="lblVenue">Tempat</span>
               <strong>Hotel Grand Mercure Malang Mirama</strong><br />
               Jl. Raden Panji Suroso No. 07, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126
             </div>
@@ -855,12 +918,12 @@
           <div class="event-card">
             <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
             <div class="event-badge">Walimatul &lsquo;Ursy <span class="arabic-inline" dir="rtl">&#1608;&#1648;&#1604;&#1616;&#1610;&#1618;&#1605;&#1614;&#1577;&#1615; &#1575;&#1604;&#1618;&#1593;&#1615;&#1585;&#1618;&#1587;&#1616;</span></div>
-            <h3>Resepsi Pernikahan</h3>
-            <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
-            <div class="event-detail"><span>Waktu</span> <strong>10.00 &ndash; 12.00 WIB</strong></div>
-            <div class="event-detail"><span>Ruangan</span> <strong>Grand Ballroom</strong></div>
+            <h3 data-i18n="receptionTitle">Resepsi Pernikahan</h3>
+            <div class="event-detail"><span data-i18n="lblDate">Hari/Tgl</span> <strong data-i18n="dateFull">Ahad, 20 Desember 2026</strong></div>
+            <div class="event-detail"><span data-i18n="lblTime">Waktu</span> <strong data-i18n="receptionTime">10.00 &ndash; 12.00 WIB</strong></div>
+            <div class="event-detail"><span data-i18n="lblHall">Ruangan</span> <strong>Grand Ballroom</strong></div>
             <div class="event-detail">
-              <span>Tempat</span>
+              <span data-i18n="lblVenue">Tempat</span>
               <strong>Hotel Grand Mercure Malang Mirama</strong><br />
               Jl. Raden Panji Suroso No. 07, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126
             </div>
@@ -870,13 +933,13 @@
         <div class="venue-box">
           <div class="venue-info">
             <h4>Hotel Grand Mercure Mirama Malang</h4>
-            <p>Ahad, 20 Desember 2026 &bull; Grand Ballroom</p>
+            <p data-i18n="venueSub">Ahad, 20 Desember 2026 &bull; Grand Ballroom</p>
           </div>
           <div class="btn-group">
-            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Mercure+Mirama+Malang" target="_blank" rel="noopener noreferrer">
+            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Mercure+Mirama+Malang" target="_blank" rel="noopener noreferrer" data-i18n="openMaps">
               Buka Google Maps
             </a>
-            <button class="btn-secondary" id="downloadIcsBtn" type="button">
+            <button class="btn-secondary" id="downloadIcsBtn" type="button" data-i18n="saveCalendar">
               Simpan ke Kalender (.ics)
             </button>
           </div>
@@ -887,12 +950,12 @@
     <section id="ucapan" style="padding-bottom: 72px;">
       <div class="container">
         <div class="section-header">
-          <div class="section-tag">Doa &amp; Konfirmasi</div>
-          <h2 class="section-title">RSVP &amp; Ucapan Sahabat</h2>
+          <div class="section-tag" data-i18n="rsvpTag">Doa &amp; Konfirmasi</div>
+          <h2 class="section-title" data-i18n="rsvpTitle">RSVP &amp; Ucapan Sahabat</h2>
           <div class="flourish-bar">
             <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="rsvpDesc">
             Kirimkan konfirmasi kehadiran serta doa atau pesan hangat untuk Royhan (Roy / Al / Althaf) dan Fairuz (Fay).
           </p>
         </div>
@@ -900,25 +963,25 @@
         <div class="rsvp-layout">
           <form class="form-card" id="rsvpForm">
             <div class="form-group">
-              <label for="guestNameInput">Nama Lengkap / Panggilan</label>
+              <label for="guestNameInput" data-i18n="inputNameLbl">Nama Lengkap / Panggilan</label>
               <input id="guestNameInput" type="text" placeholder="Contoh: Raka Pratama" required />
             </div>
 
             <div class="form-group">
-              <label for="attendanceSelect">Konfirmasi Kehadiran</label>
+              <label for="attendanceSelect" data-i18n="inputAttLbl">Konfirmasi Kehadiran</label>
               <select id="attendanceSelect">
-                <option value="Hadir">Insya Allah Hadir</option>
-                <option value="Ragu-ragu">Masih Menyesuaikan Jadwal</option>
-                <option value="Berhalangan">Berhalangan Hadir (Kirim Doa)</option>
+                <option value="Hadir" data-i18n="attYes">Insya Allah Hadir</option>
+                <option value="Ragu-ragu" data-i18n="attMaybe">Masih Menyesuaikan Jadwal</option>
+                <option value="Berhalangan" data-i18n="attNo">Berhalangan Hadir (Kirim Doa)</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="wishInput">Ucapan, Doa, atau Pesan</label>
+              <label for="wishInput" data-i18n="inputWishLbl">Ucapan, Doa, atau Pesan</label>
               <textarea id="wishInput" rows="4" placeholder="Tulis doa terbaik atau pesan hangat untuk Roy &amp; Fay..." required></textarea>
             </div>
 
-            <button class="btn-primary" type="submit" style="width: 100%;">
+            <button class="btn-primary" type="submit" style="width: 100%;" data-i18n="submitRsvp">
               Kirim Ucapan &amp; Konfirmasi
             </button>
           </form>
@@ -930,18 +993,18 @@
             </div>
 
             <div class="filter-chips" id="filterChips">
-              <button class="chip-btn active" type="button" data-filter="all">Semua</button>
-              <button class="chip-btn" type="button" data-filter="haru">Haru &amp; Doa</button>
-              <button class="chip-btn" type="button" data-filter="becanda">Becanda &amp; Wanti-wanti</button>
-              <button class="chip-btn" type="button" data-filter="keluarga">Keluarga</button>
+              <button class="chip-btn active" type="button" data-filter="all" data-i18n="filterAll">Semua</button>
+              <button class="chip-btn" type="button" data-filter="haru" data-i18n="filterHaru">Haru &amp; Doa</button>
+              <button class="chip-btn" type="button" data-filter="becanda" data-i18n="filterBecanda">Becanda &amp; Wanti-wanti</button>
+              <button class="chip-btn" type="button" data-filter="keluarga" data-i18n="filterKeluarga">Keluarga</button>
             </div>
 
             <div class="wishes-list" id="wishesList"></div>
 
             <div class="pagination-bar">
-              <button class="page-btn" id="prevPageBtn" type="button">&laquo; Sebelumnya</button>
+              <button class="page-btn" id="prevPageBtn" type="button" data-i18n="prevPage">&laquo; Sebelumnya</button>
               <span id="pageInfo">Halaman 1</span>
-              <button class="page-btn" id="nextPageBtn" type="button">Berikutnya &raquo;</button>
+              <button class="page-btn" id="nextPageBtn" type="button" data-i18n="nextPage">Berikutnya &raquo;</button>
             </div>
           </div>
         </div>
@@ -951,18 +1014,195 @@
 
   <footer>
     <div class="footer-names">Royhan &amp; Fairuz</div>
-    <p>Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah lebih dari cukup bagi kami. Sampai jumpa di Hotel Grand Mercure Mirama Malang.</p>
+    <p data-i18n="footerNote">Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah lebih dari cukup bagi kami. Sampai jumpa di Hotel Grand Mercure Mirama Malang.</p>
   </footer>
 
   <div class="toast" id="toastBox">Notifikasi</div>
 
   <script>
+    const UI_TEXT = {
+      id: {
+        coverKicker: "Undangan Pernikahan",
+        eventShortMeta: "Ahad, 20 Desember 2026 • Hotel Grand Mercure Mirama Malang",
+        guestLabel: "Kepada Yth.",
+        guestDefault: "Tamu Undangan",
+        openBtn: "Buka Undangan",
+        heroTogether: "Bersama Keluarga Besar",
+        heroHonour: "Memohon Kehadiran & Doa Restu Anda Pada Acara Pernikahan Kami",
+        cdDays: "Hari",
+        cdHours: "Jam",
+        cdMinutes: "Menit",
+        cdSeconds: "Detik",
+        nowSelected: "Sedang Dipilih",
+        loopActiveText: "Mode: Putar Terus (Loop)",
+        loopOnceText: "Mode: Sekali Putar",
+        prevTrack: "« Sebelumnya",
+        playPause: "Putar / Jeda",
+        nextTrack: "Berikutnya »",
+        loopActive: "Loop: Aktif",
+        loopInactive: "Loop: Nonaktif",
+        pickLocalAudio: "Pilih File MP3 dari HP (Bisa Pilih Sekaligus)",
+        coupleTag: "Calon Pengantin",
+        coupleTitle: "Dua Hati Disatukan",
+        coupleDesc: "Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan akad nikah dan resepsi pernikahan putra-putri kami.",
+        groomRole: "Mempelai Pria",
+        brideRole: "Mempelai Wanita",
+        sonOf: "Putra dari",
+        daughterOf: "Putri dari",
+        verseText: "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”",
+        eventTag: "Rangkaian Acara",
+        eventTitle: "Waktu & Tempat",
+        eventDesc: "Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan tersendiri bagi keluarga besar kedua mempelai.",
+        akadBadge: "Prosesi Sakral",
+        akadTitle: "Akad Nikah",
+        receptionTitle: "Resepsi Pernikahan",
+        lblDate: "Hari/Tgl",
+        lblTime: "Waktu",
+        lblHall: "Ruangan",
+        lblVenue: "Tempat",
+        dateFull: "Ahad, 20 Desember 2026",
+        akadTime: "08.00 WIB – Selesai",
+        receptionTime: "10.00 – 12.00 WIB",
+        venueSub: "Ahad, 20 Desember 2026 • Grand Ballroom",
+        openMaps: "Buka Google Maps",
+        saveCalendar: "Simpan ke Kalender (.ics)",
+        rsvpTag: "Doa & Konfirmasi",
+        rsvpTitle: "RSVP & Ucapan Sahabat",
+        rsvpDesc: "Kirimkan konfirmasi kehadiran serta doa atau pesan hangat untuk Royhan (Roy / Al / Althaf) dan Fairuz (Fay).",
+        inputNameLbl: "Nama Lengkap / Panggilan",
+        inputNamePh: "Contoh: Raka Pratama",
+        inputAttLbl: "Konfirmasi Kehadiran",
+        attYes: "Insya Allah Hadir",
+        attMaybe: "Masih Menyesuaikan Jadwal",
+        attNo: "Berhalangan Hadir (Kirim Doa)",
+        inputWishLbl: "Ucapan, Doa, atau Pesan",
+        inputWishPh: "Tulis doa terbaik atau pesan hangat untuk Roy & Fay...",
+        submitRsvp: "Kirim Ucapan & Konfirmasi",
+        searchPh: "Cari nama, Roy, Al, Althaf, Fay, Surabaya Mengaji, Malang Mengaji...",
+        filterAll: "Semua",
+        filterHaru: "Haru & Doa",
+        filterBecanda: "Becanda & Wanti-wanti",
+        filterKeluarga: "Keluarga",
+        prevPage: "« Sebelumnya",
+        nextPage: "Berikutnya »",
+        wishesSuffix: "Ucapan",
+        pageOf: (p, t) => `Halaman ${p} dari ${t}`,
+        footerNote: "Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah lebih dari cukup bagi kami. Sampai jumpa di Hotel Grand Mercure Mirama Malang.",
+        icsToast: "Jadwal acara berhasil diunduh (.ics)",
+        rsvpToast: "Ucapan dan konfirmasi kamu sudah terkirim!"
+      },
+      en: {
+        coverKicker: "The Wedding Invitation",
+        eventShortMeta: "Sunday, December 20, 2026 • Hotel Grand Mercure Mirama Malang",
+        guestLabel: "Dear",
+        guestDefault: "Honored Guest",
+        openBtn: "Open Invitation",
+        heroTogether: "Together With Their Families",
+        heroHonour: "Request The Honour Of Your Presence At Their Wedding",
+        cdDays: "Days",
+        cdHours: "Hours",
+        cdMinutes: "Minutes",
+        cdSeconds: "Seconds",
+        nowSelected: "Now Selected",
+        loopActiveText: "Mode: Continuous Loop",
+        loopOnceText: "Mode: Play Once",
+        prevTrack: "« Previous",
+        playPause: "Play / Pause",
+        nextTrack: "Next »",
+        loopActive: "Loop: On",
+        loopInactive: "Loop: Off",
+        pickLocalAudio: "Choose MP3 Files From Device (Multiple Allowed)",
+        coupleTag: "Bride & Groom",
+        coupleTitle: "Two Hearts United",
+        coupleDesc: "Seeking the grace and pleasure of Allah SWT, we warmly invite you to share in the wedding ceremony and reception.",
+        groomRole: "The Groom",
+        brideRole: "The Bride",
+        sonOf: "Son of",
+        daughterOf: "Daughter of",
+        verseText: "“And among His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy.”",
+        eventTag: "Wedding Schedule",
+        eventTitle: "Time & Venue",
+        eventDesc: "Your presence and prayers are a cherished blessing for both of our families.",
+        akadBadge: "Sacred Ceremony",
+        akadTitle: "Nikah Contract",
+        receptionTitle: "Wedding Reception",
+        lblDate: "Date",
+        lblTime: "Time",
+        lblHall: "Hall",
+        lblVenue: "Venue",
+        dateFull: "Sunday, December 20, 2026",
+        akadTime: "08:00 AM WIB – Finish",
+        receptionTime: "10:00 AM – 12:00 PM WIB",
+        venueSub: "Sunday, December 20, 2026 • Grand Ballroom",
+        openMaps: "Open Google Maps",
+        saveCalendar: "Save to Calendar (.ics)",
+        rsvpTag: "Prayers & RSVP",
+        rsvpTitle: "RSVP & Guest Wishes",
+        rsvpDesc: "Send your attendance confirmation along with warm wishes or prayers for Royhan (Roy / Al / Althaf) and Fairuz (Fay).",
+        inputNameLbl: "Full Name / Nickname",
+        inputNamePh: "Example: Raka Pratama",
+        inputAttLbl: "Attendance Confirmation",
+        attYes: "Insya Allah Attending",
+        attMaybe: "Confirming Schedule",
+        attNo: "Unable to Attend (Sending Prayers)",
+        inputWishLbl: "Wishes, Prayers, or Message",
+        inputWishPh: "Write your heartfelt wishes or message for Roy & Fay...",
+        submitRsvp: "Send Wish & RSVP",
+        searchPh: "Search name, Roy, Al, Althaf, Fay, Surabaya Mengaji, Malang Mengaji...",
+        filterAll: "All",
+        filterHaru: "Heartfelt & Prayers",
+        filterBecanda: "Playful & Friendly Notes",
+        filterKeluarga: "Family",
+        prevPage: "« Previous",
+        nextPage: "Next »",
+        wishesSuffix: "Wishes",
+        pageOf: (p, t) => `Page ${p} of ${t}`,
+        footerNote: "Your presence and prayers already mean the world to us. We look forward to welcoming you at Hotel Grand Mercure Mirama Malang.",
+        icsToast: "Calendar event downloaded (.ics)",
+        rsvpToast: "Your wish and RSVP have been submitted!"
+      }
+    };
+
+    let currentLang = "id";
+    let hasUrlGuestName = false;
+
     function showToast(msg) {
       const toast = document.getElementById("toastBox");
       if (!toast) return;
       toast.textContent = msg;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "id";
+      document.documentElement.lang = currentLang;
+      const dict = UI_TEXT[currentLang];
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "guestDefault" && hasUrlGuestName) return;
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const nameInput = document.getElementById("guestNameInput");
+      const wishInput = document.getElementById("wishInput");
+      const searchInput = document.getElementById("wishSearchInput");
+      if (nameInput) nameInput.placeholder = dict.inputNamePh;
+      if (wishInput) wishInput.placeholder = dict.inputWishPh;
+      if (searchInput) searchInput.placeholder = dict.searchPh;
+
+      toggleLoopBtn.textContent = isLooping ? dict.loopActive : dict.loopInactive;
+      loopStatusLabel.textContent = isLooping ? dict.loopActiveText : dict.loopOnceText;
+
+      const langBtn = document.getElementById("langToggleBtn");
+      if (langBtn) {
+        langBtn.textContent = currentLang === "id" ? "ID | EN" : "EN | ID";
+      }
+
+      renderWishes();
     }
 
     (function initGuestAndCover() {
@@ -986,6 +1226,7 @@
         const guestEl = document.getElementById("coverGuestName");
         const nameInput = document.getElementById("guestNameInput");
         if (cleanName && guestEl) {
+          hasUrlGuestName = true;
           guestEl.textContent = cleanName;
           if (nameInput && !nameInput.value) {
             nameInput.value = cleanName;
@@ -1021,6 +1262,10 @@
         }, { passive: false, capture: true });
       });
     })();
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      applyLanguage(currentLang === "id" ? "en" : "id");
+    });
 
     const targetDate = new Date("2026-12-20T08:00:00+07:00").getTime();
     function updateCountdown() {
@@ -1104,8 +1349,9 @@
     });
     toggleLoopBtn.addEventListener("click", () => {
       isLooping = !isLooping;
-      toggleLoopBtn.textContent = isLooping ? "Loop: Aktif" : "Loop: Nonaktif";
-      loopStatusLabel.textContent = isLooping ? "Mode: Putar Terus (Loop)" : "Mode: Sekali Putar";
+      const dict = UI_TEXT[currentLang];
+      toggleLoopBtn.textContent = isLooping ? dict.loopActive : dict.loopInactive;
+      loopStatusLabel.textContent = isLooping ? dict.loopActiveText : dict.loopOnceText;
     });
     audioPlayer.addEventListener("ended", () => {
       if (isLooping) loadTrack(currentTrackIndex + 1, true);
@@ -1128,7 +1374,7 @@
       a.download = "Pernikahan-Royhan-Fairuz.ics";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Jadwal acara berhasil diunduh (.ics)");
+      showToast(UI_TEXT[currentLang].icsToast);
     });
 
     const sandraWish = {
@@ -1155,7 +1401,184 @@
       text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     };
 
-    // Tokoh & ucapan yang memang sudah diprogram khusus
+    // Anak kantor & supervisor (termasuk saksi & penasaran nuansa pernikahan orang Pakistan)
+    const OFFICE_AND_SUPERVISOR_WISHES = [
+      {
+        name: "Rizky Pratama",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Boskuuu akhirnya sah juga! Di kantor biasanya ngebut ngejar jadwal, nah sekarang ngebut ke pelaminan bareng Fairuz. Sehat dan langgeng terus ya Bos!"
+      },
+      {
+        name: "Bpk. Hendra Wijaya (Supervisor)",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Wah akhirnya jadi saksi juga nih! Jujur ikutan penasaran pernikahan orang Pakistan gimana nih nuansanya—pasti meriah dan hangat. Selamat ya Royhan dan Fairuz, semoga sakinah mawaddah warahmah."
+      },
+      {
+        name: "Siti Rahmawati",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Ikut terharu ngelihat Royhan melangkah ke jenjang pernikahan. Tim kantor ikut mendoakan semoga rumah tangga Roy dan Fairuz selalu penuh keberkahan dan saling menguatkan."
+      },
+      {
+        name: "Dimas Anggara",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Boskuuu, besok-besok kalau lagi bahas rencana kerja jangan lupa izin dulu ke istri ya Bos, hehe. Lancar sampai hari H di Malang!"
+      },
+      {
+        name: "Ibu Ratna Sari (Supervisor)",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Akhirnya jadi saksi nikah anak buah sendiri juga nih! Sambil penasaran pernikahan orang Pakistan gimana sih adat dan suasananya—semoga acaranya lancar dan rumahnya adem ayem ya Roy & Fay."
+      }
+    ];
+
+    // Gaya lu-gue teman kantor cabang Jakarta & circle Jakarta
+    const JAKARTA_LU_GUE_WISHES = [
+      {
+        name: "Kevin Saputra",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Gokil sih lu Roy, tau-tau udah mau akad aja! Anak cabang Jakarta ikut ngerayain dari jauh, awas lu lupa ngabarin pas main ke JKT lagi."
+      },
+      {
+        name: "Nadya Putri",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Ikut seneng banget liat lu akhirnya nemu yang pas, Roy. Semoga lu sama Fairuz makin solid, saling jaga, dan selalu dikasih rezeki yang berkah."
+      },
+      {
+        name: "Bimo Aditya",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Congrats ya bro! Gue sama anak-anak Jakarta udah siap gas doa bareng, pokoknya lu jangan tegang pas ijab, tarik napas aja dulu."
+      },
+      {
+        name: "Tari Kusuma",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Turut bahagia banget buat lu dan Fairuz! Semoga rumah tangga kalian isinya adem, ngobrolnya nyambung terus, dan nggak kehabisan alasan buat saling sayang."
+      },
+      {
+        name: "Aldo Ramadhan",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Wihh akhirnya gue keduluan juga sama lu Roy! Sukses terus buat acara di Malang, ditunggu cerita seru lu sama Fairuz pas ketemu di kantor Jakarta."
+      }
+    ];
+
+    // Campuran bahasa & logat Jawa (Surabaya–Malang)
+    const JAVANESE_DIALECT_WISHES = [
+      {
+        name: "Cak Yanto",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Mugi-mugi diparingi lancar kabeh tekan dina H, Royhan lan Fairuz. Sing rukun, ayem tentrem, lan saling njaga nganti tuwek yo rek."
+      },
+      {
+        name: "Mbak Luluk",
+        badge: "Keluarga",
+        category: "keluarga",
+        text: "Alhamdulillah wis gathuk tenan iki, mugi-mugi dadi keluarga sakinah mawaddah warahmah. Sing sabar lan ngemong yo mas, mugi tansah pinaringan berkah."
+      },
+      {
+        name: "Mas Bayu",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Waduh manteb tenan iki, nang Malang pisan acarane! Ojo lali mangan sek sadurunge akad ben ora ndredeg, mugi lancar pol yo!"
+      },
+      {
+        name: "Bu Endang",
+        badge: "Keluarga",
+        category: "keluarga",
+        text: "Nderek bungah sanget nggih Nak Royhan lan Fairuz. Mugi Gusti Allah paring kabagyan, kesehatan, lan rezeki sing barokah kangge bebrayan anyar."
+      },
+      {
+        name: "Ari Wibowo",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Suwun wis dadi kanca sing apik selama iki, Roy. Mugi-mugi omah-omahmu karo Fairuz tansah tentrem lan adoh saking rubeda."
+      }
+    ];
+
+    // Nama asing berbahasa Inggris: kenal Roy dari pekerjaan travel luar negeri, masing-masing muncul sekali
+    const OVERSEAS_TRAVEL_ENGLISH_WISHES = [
+      {
+        name: "Liam Bennett",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "I am so grateful to have met Roy through our overseas travel work—his calm coordination and genuine kindness made every trip smoother. Wishing Royhan and Fairuz a lifetime of peace and happiness."
+      },
+      {
+        name: "Noah Miller",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "So grateful to know Roy from our international travel projects! Always steady under pressure and generous with help. Warmest blessings to Royhan and Fairuz."
+      },
+      {
+        name: "Oliver Hayes",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Grateful to have worked with Roy on foreign travel routes—Fairuz, if Roy starts checking itineraries and schedules in his sleep, just tell him the flight is already on time!"
+      },
+      {
+        name: "Ethan Brooks",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Knowing Roy through overseas travel work has truly been a blessing. May Allah fill Royhan and Fairuz's home with barakah, harmony, and lasting joy."
+      },
+      {
+        name: "Sophia Carter",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "I feel deeply grateful to know Roy from our overseas travel collaborations. Wishing Royhan and Fairuz endless warmth, mutual respect, and grace in every season."
+      },
+      {
+        name: "Chloe Foster",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Grateful for every overseas travel coordination with Roy! Just a friendly reminder to Roy and Fay: married life is a journey to enjoy, not a tight transfer window."
+      },
+      {
+        name: "Hannah Reid",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "So grateful to have crossed paths with Roy through international travel work—such a thoughtful colleague. Sending heartfelt prayers for Royhan and Fairuz."
+      },
+      {
+        name: "Lucas Morgan",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Grateful for all the overseas travel teamwork with Roy! Wishing you both smooth sailing ahead with plenty of laughs along the way."
+      },
+      {
+        name: "Maya Patel",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Truly grateful to know Roy through our foreign travel connections. May Royhan and Fairuz be blessed with serenity, wisdom, and deep affection."
+      },
+      {
+        name: "Daniel Vance",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Grateful to know Roy from our international travel work—cheers to Royhan and Fairuz on this big day, wishing you comfort and joy wherever life takes you!"
+      },
+      {
+        name: "Grace Mitchell",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "I'm so grateful to know Roy through our overseas travel work—his patience and care stood out every single time. Wishing Royhan and Fairuz a truly blessed marriage."
+      },
+      {
+        name: "Caleb Turner",
+        badge: "Becanda & Wanti-wanti",
+        category: "becanda",
+        text: "Grateful for working with Roy on overseas travel—now Roy has a lifelong co-pilot in Fairuz. Congratulations to you both!"
+      }
+    ];
+
     const PROGRAMMED_WISHES = [
       sandraWish,
       nikenWish,
@@ -1227,31 +1650,39 @@
         badge: "Haru & Doa",
         category: "haru",
         text: "Jujur ngetik ini sambil senyum dan mata ikutan panas, Bang. Kita pernah ada di fase di mana rasanya semuanya berat dan penuh tanya, pernah jadi bagian terindah di masa lalu yang akhirnya belajar saling merelakan. Hari ini ngelihat Abang berdiri di titik ini, aku bangga banget sama Abang—bangga karena Abang nggak berhenti bertumbuh dan tetap milih jadi laki-laki yang baik. Tumbuhin cintamu di tempat yang bener ya, Bang. Aku yakin ini saatnya, dan semoga sama Fay, Abang nemuin rumah yang bikin hati tenang selamanya."
-      }
+      },
+      ...OFFICE_AND_SUPERVISOR_WISHES,
+      ...JAKARTA_LU_GUE_WISHES,
+      ...JAVANESE_DIALECT_WISHES,
+      ...OVERSEAS_TRAVEL_ENGLISH_WISHES
     ];
 
-    // Bank kalimat & cerita berbeda yang masing-masing hanya dipakai 1 kali (zero repeat)
-    const SINGLE_USE_LINES = [
-      { badge: "Haru & Doa", category: "haru", text: "Menatap perjalanan Royhan sampai akhirnya melabuhkan pilihan pada Fairuz membuat hati ikut merasa lega dan hangat." },
-      { badge: "Keluarga", category: "keluarga", text: "Doa tulus menyertai Royhan dan Fairuz agar setiap langkah menuju akad nikah diberikan ketenangan serta kemudahan." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, siap-siap ya kalau Althaf mendadak punya ide rencana cadangan di sela obrolan—senyumin saja dulu!" },
-      { badge: "Haru & Doa", category: "haru", text: "Semoga cinta Royhan dan Fairuz tumbuh menjadi tempat pulang yang paling menenangkan di tengah kesibukan hari." },
-      { badge: "Keluarga", category: "keluarga", text: "Keluarga besar berharap rumah tangga Roy & Fay selalu dipenuhi rasa hormat, kelembutan, dan saling menjaga." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, jangan lupa sarapan dan minum air sebelum ijab qabul supaya suara tetap mantap tanpa gugup." },
-      { badge: "Haru & Doa", category: "haru", text: "Selamat menempuh hidup baru Royhan dan Fairuz, semoga ikatan suci ini membawa keberkahan yang terus mengalir." },
-      { badge: "Keluarga", category: "keluarga", text: "Titip saling menguatkan ya Nak, Royhan dan Fairuz, dalam setiap musim kehidupan yang akan dilalui bersama." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Wah Al, status udah mau naik tingkat—jangan lupa sisain waktu buat ngobrol santai bareng teman lama." },
-      { badge: "Haru & Doa", category: "haru", text: "Semoga Allah menghiasi rumah tangga Roy & Fay dengan kasih sayang yang dewasa dan saling memahami." },
-      { badge: "Keluarga", category: "keluarga", text: "Dari keluarga di rumah, doa terbaik kami panjatkan untuk kelancaran acara di Hotel Grand Mercure Mirama Malang." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, kalau Royhan mulai terlalu serius menghitung detail teknis, ingatkan pelan-pelan biar tetap menikmati momen." },
-      { badge: "Haru & Doa", category: "haru", text: "Warmest congratulations to Royhan and Fairuz—being an international student made your warmth truly memorable." },
-      { badge: "Haru & Doa", category: "haru", text: "So happy for Roy and Fay from our work circle; wishing you both steady joy and quiet peace at home." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Congrats Roy and Fay! Friendly work-circle note: treat married life gently, not like a Friday deadline." },
-      { badge: "Haru & Doa", category: "haru", text: "Alhamdulillah, thrilled for Royhan and Fairuz—may your home always hold warmth, grace, and barakah." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fairuz, if Roy starts explaining five side ideas late at night, just hand him a warm drink and take the remote." },
-      { badge: "Haru & Doa", category: "haru", text: "Semoga setiap doa baik yang hadir untuk Royhan dan Fairuz kembali menjadi ketentraman bagi kalian berdua." },
-      { badge: "Keluarga", category: "keluarga", text: "Selamat datang di keluarga besar, Royhan, semoga menjadi pasangan yang rukun dan saling menopang." },
-      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, pegang kemudi arahannya yang luwes ya supaya perjalanan rumah tangga melaju mulus." }
+    const INDIVIDUAL_STORIES = [
+      { badge: "Haru & Doa", category: "haru", text: "Dari sudut ruang belajar lama, melihat Royhan akhirnya menambatkan hati pada Fairuz terasa seperti melihat halaman paling tenang." },
+      { badge: "Keluarga", category: "keluarga", text: "Keluarga di rumah ikut menyiapkan doa sejak jauh-jauh hari agar langkah Roy & Fay menuju akad di Malang dimudahkan." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, siap-siap ya kalau Althaf mendadak punya lima ide proyek baru di sela obrolan santai—cukup senyum dan arahkan perlahan!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga setiap percakapan kecil antara Royhan dan Fairuz kelak selalu berujung pada saling mengerti walau sama-sama lelah." },
+      { badge: "Keluarga", category: "keluarga", text: "Selamat bergabung ke keluarga besar Fairuz, Royhan; semoga kehangatan rumah tangga kalian terus tumbuh seiring waktu." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, jangan lupa minum air putih dan sarapan sebelum ijab qabul supaya suara mantap tanpa grogi di depan tamu!" },
+      { badge: "Haru & Doa", category: "haru", text: "Menyaksikan perjalanan kalian sampai ke titik ini membuat kami ikut bersyukur—semoga cinta Roy dan Fay terjaga dalam ridha-Nya." },
+      { badge: "Keluarga", category: "keluarga", text: "Dari keluarga besar Royhan, doa tulus menyertai Althaf dan Fairuz agar selalu rukun, sabar, dan saling menjaga amanah." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Wah Al, status udah mau naik kelas—jangan sampai lupa jatah ngopi santai bareng teman sirkel kalau sudah resmi bersuami!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga rumah tangga Royhan & Fairuz menjadi tempat berteduh yang lembut bagi siapa saja yang singgah membawa kebaikan." },
+      { badge: "Keluarga", category: "keluarga", text: "Ikut terharu melihat Kak Fay akhirnya menemukan pasangan yang seirama; semoga Royhan selalu sabar mendampingi langkahnya." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, kalau Royhan lagi mode serius mikirin detail teknis acara, senggol pelan aja biar balik ke mode pengantin yang hangat!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga Allah limpahkan ketenangan hati untuk Royhan dan Fairuz di setiap musim kehidupan yang akan dilalui bersama." },
+      { badge: "Keluarga", category: "keluarga", text: "Doa terbaik dari om dan tante agar pernikahan Roy & Fay dipenuhi keberkahan rezeki, kesehatan, dan keturunan sholih." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Bang Roy, latihan tarik napas panjang sebelum akad—satu ballroom udah siap tepuk tangan begitu sah!" },
+      { badge: "Haru & Doa", category: "haru", text: "Kak Royyy... makasih ya dulu sering bantuin ngerjain tugas dan nyemangatin belajar sampai malam; semoga bahagia sama Kak Fay!" },
+      { badge: "Haru & Doa", category: "haru", text: "Bang Roy, makasih udah pernah bantu usaha dan uluran tangan pas kami lagi kesusahan dulu; langgeng terus ya sama Kak Fay!" },
+      { badge: "Keluarga", category: "keluarga", text: "Selamat datang di keluarga besar, Royhan, semoga menjadi pasangan yang saling menguatkan dalam ibadah dan kehidupan." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Fay, pegang kendali setirnya yang solid ya biar perjalanan rumah tangga tetap lurus dan seru sampai hari tua!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga setiap langkah menuju 20 Desember 2026 dilancarkan Allah dan menjadi awal cerita indah yang tak lekang waktu." },
+      { badge: "Keluarga", category: "keluarga", text: "Dari sepupu di rumah, ikut bahagia banget lihat Roy & Fay bersanding; semoga selalu rukun dan saling menyayangi." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Eh Al, beneran nih udah mau sah? Kemarin masih dikira tebak-tebakan, tau-tau udah nyebar undangan aja ke mana-mana!" },
+      { badge: "Haru & Doa", category: "haru", text: "Semoga cinta Royhan dan Fairuz semakin matang, saling memaafkan dengan lapang, dan selalu dekat dengan rahmat Allah." },
+      { badge: "Keluarga", category: "keluarga", text: "Titip saling jaga ya Nak, Royhan dan Fairuz; komunikasi yang jujur dan lembut akan selalu jadi kunci rumah tangga." },
+      { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Jangan lupa sisain jatah foto bareng sirkel sebelum rombongan tamu menyerbu ke area prasmanan di Grand Ballroom ya!" }
     ];
 
     const FIRST_NAMES = [
@@ -1270,7 +1701,16 @@
       "Genta", "Ghani", "Ghazi", "Ghea", "Gilang", "Gina", "Gita", "Guntur", "Habib", "Habibi",
       "Hadi", "Hadid", "Hafiz", "Hafizh", "Haikal", "Hakim", "Halim", "Hana", "Hanif", "Hanifa",
       "Hani", "Haris", "Harits", "Harris", "Hasan", "Hasbi", "Hasna", "Hendra", "Heni", "Herdi",
-      "Heri", "Herman", "Hilda", "Hilman", "Hilmi", "Hisyam", "Husain", "Husni", "Ihsan", "Irfan"
+      "Heri", "Herman", "Hilda", "Hilman", "Hilmi", "Hisyam", "Husain", "Husni", "Ihsan", "Irfan",
+      "Ismail", "Ivan", "Iwan", "Jaka", "Jamal", "Jasmin", "Jihan", "Joko", "Julian", "Kamal",
+      "Karina", "Kartika", "Kevin", "Khairul", "Kiki", "Kirana", "Kresna", "Krisna", "Laila", "Laksono",
+      "Laras", "Lestari", "Lia", "Lina", "Linda", "Lintang", "Lisa", "Lutfi", "Luthfi", "Mahmud",
+      "Malik", "Marcell", "Maria", "Marisa", "Martha", "Maulana", "Maya", "Mega", "Melani", "Melati",
+      "Mila", "Mira", "Mita", "Mohamad", "Monica", "Muhammad", "Mulyadi", "Murni", "Mustofa", "Nabila",
+      "Nada", "Nadia", "Nafisa", "Nailah", "Najwa", "Nanda", "Naufal", "Nina", "Nindya", "Nisa",
+      "Novi", "Novita", "Nugroho", "Nur", "Nurul", "Octavia", "Okta", "Oki", "Omar", "Ovi",
+      "Pandu", "Panji", "Paramita", "Pasha", "Permata", "Pratama", "Prima", "Putra", "Putri", "Qori",
+      "Raden", "Rafiq", "Rahma", "Rahmad", "Rahmat", "Raihan", "Raka", "Ramadhan", "Rani", "Rasyid"
     ];
 
     const LAST_NAMES = [
@@ -1283,7 +1723,12 @@
       "Fakhri", "Farhan", "Farid", "Fathoni", "Fauzan", "Fauzi", "Febrian", "Febrianti", "Firdaus", "Firmansyah",
       "Fitri", "Fitriani", "Gani", "Ghani", "Gilang", "Gunawan", "Habibi", "Hadikusuma", "Hafiz", "Hakim",
       "Halim", "Hamzah", "Hanafi", "Handayani", "Handoko", "Harahap", "Hardiansyah", "Hariyanto", "Harjanto", "Harmoko",
-      "Hartono", "Haryanto", "Haryono", "Hasanah", "Hasibuan", "Hidayat", "Hidayatullah", "Hilmi", "Husna", "Hutabarat"
+      "Hartono", "Haryanto", "Haryono", "Hasanah", "Hasibuan", "Hidayat", "Hidayatullah", "Hilmi", "Husna", "Hutabarat",
+      "Ibrahim", "Idris", "Irawan", "Iskandar", "Ismail", "Jalil", "Jaya", "Jayanti", "Junaidi", "Kartika",
+      "Kurnia", "Kurniawan", "Kurniawati", "Kusuma", "Kusumah", "Lestari", "Lubis", "Lutfi", "Mahardika", "Mahendra",
+      "Mahmud", "Majid", "Malahayati", "Malik", "Mangkunegara", "Mansur", "Marbun", "Mardiana", "Marpaung", "Maulana",
+      "Maulida", "Megawati", "Mulyadi", "Mulyana", "Mulyono", "Mustofa", "Nabila", "Nafisah", "Nasution", "Nugraha",
+      "Nugroho", "Nuraini", "Nurfadilah", "Nurhadi", "Nurhayati", "Nurlaila", "Octaviani", "Pamungkas", "Pangestu", "Permana"
     ];
 
     const ARABIC_PRAYERS = [
@@ -1305,61 +1750,117 @@
       }
     ];
 
-    // Buat daftar unik yang tidak saling mengulang di daftar awal maupun live stream
+    // Kumpulan frasa penutup variatif yang hanya dipakai satu kali per item (tidak di-loop ulang)
+    const ONE_TIME_CLOSINGS = [
+      "Mugi-mugi tansah pinaringan berkah lan rahmat.",
+      "Ikut mendoakan dari jauh semoga lancar sampai hari H.",
+      "Selamat menempuh hidup baru, semoga makin nyambung terus.",
+      "Ditunggu cerita serunya setelah acara di Malang selesai!",
+      "Semoga rumah tangga kalian selalu adem dan saling menguatkan.",
+      "Barakallahu lakuma, semoga setiap langkahnya dimudahkan.",
+      "Turut berbahagia melihat Roy dan Fairuz melangkah sejauh ini.",
+      "Semoga rezeki dan kebahagiaan selalu menyertai kalian berdua.",
+      "Mugi-mugi gathuk ing panggalih lan langgeng tekaning pati.",
+      "Semoga selalu kompak, sabar, dan saling menjaga amanah.",
+      "Ikut senang melihat perjalanan kalian sampai ke titik ini.",
+      "Semoga hari akad dan resepsinya berjalan mulus tanpa kendala.",
+      "Semoga menjadi pasangan yang saling melengkapi tiap harinya.",
+      "Doa terbaik menyertai Royhan dan Fairuz di setiap musim hidup.",
+      "Semoga selalu diberikan ketenangan hati dan keberkahan umur.",
+      "Selamat ya Roy dan Fay, semoga makin hangat ke depannya.",
+      "Mugi-mugi tansah rukun, guyub, lan adoh saking sambikala.",
+      "Semoga cinta kalian tumbuh semakin matang dan menenangkan.",
+      "Ikut menyemangati dari jauh menjelang hari istimewa di Malang.",
+      "Semoga setiap doa baik yang dipanjatkan berbalik jadi berkah."
+    ];
+
+    function shuffleOnce(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Membangun item unik tanpa cycle looping: tiap nama unik sekali, dan jika ada nama jarang (maks 3x) jaraknya sangat jauh
     const allUniquePool = (() => {
+      const reservedNames = new Set(PROGRAMMED_WISHES.map((w) => w.name.toLowerCase()));
+      const uniqueNames = [];
+      const seenNames = new Set();
+
+      for (let i = 0; i < FIRST_NAMES.length; i++) {
+        for (let j = 0; j < LAST_NAMES.length; j++) {
+          const candidate = `${FIRST_NAMES[i]} ${LAST_NAMES[j]}`;
+          const key = candidate.toLowerCase();
+          if (!reservedNames.has(key) && !seenNames.has(key)) {
+            seenNames.add(key);
+            uniqueNames.push(candidate);
+          }
+        }
+      }
+
+      const shuffledNames = shuffleOnce(uniqueNames);
+      const shuffledStories = shuffleOnce(INDIVIDUAL_STORIES);
+      const shuffledClosings = shuffleOnce(ONE_TIME_CLOSINGS);
       const pool = [];
-      let n = 0;
-      const totalNeeded = 2000 - PROGRAMMED_WISHES.length;
 
-      while (pool.length < totalNeeded) {
-        const fn = FIRST_NAMES[(n * 13 + (n % 7)) % FIRST_NAMES.length];
-        const ln = LAST_NAMES[(n * 19 + (n % 11)) % LAST_NAMES.length];
-        const cycle = Math.floor(n / (FIRST_NAMES.length * LAST_NAMES.length)) + 1;
-        const sender = cycle > 1 ? `${fn} ${ln} (${cycle})` : `${fn} ${ln}`;
+      for (let n = 0; n < shuffledNames.length; n++) {
+        const sender = shuffledNames[n];
+        const closing = n < shuffledClosings.length ? ` ${shuffledClosings[n]}` : "";
 
-        if (n % 9 === 0) {
-          const p = ARABIC_PRAYERS[(n / 9) % ARABIC_PRAYERS.length];
-          const extraNote = n > 0 ? ` — Salam doa tulus dari keluarga & sahabat untuk Royhan dan Fairuz.` : "";
+        if (n % 10 === 0) {
+          const p = ARABIC_PRAYERS[Math.floor(n / 10) % ARABIC_PRAYERS.length];
           pool.push({
             name: sender,
             badge: "Haru & Doa",
             category: "haru",
             arabic: p.arabic,
-            text: `${p.text}${extraNote}`
+            text: `${p.text}${closing}`
           });
         } else {
-          const base = SINGLE_USE_LINES[n % SINGLE_USE_LINES.length];
-          const round = Math.floor(n / SINGLE_USE_LINES.length);
-          const uniqueTail =
-            round === 0
-              ? ""
-              : round === 1
-                ? " Semoga selalu diberkahi setiap langkah rumah tangga Roy & Fay."
-                : round === 2
-                  ? " Turut mendoakan kebahagiaan dan ketentraman kalian berdua."
-                  : ` Doa hangat menyertai perjalanan baru Royhan dan Fairuz.`;
-
+          const base = shuffledStories[n % shuffledStories.length];
           pool.push({
             name: sender,
             badge: base.badge,
             category: base.category,
-            text: `${base.text}${uniqueTail}`
+            text: `${base.text}${closing}`
           });
         }
-        n++;
       }
 
-      return pool;
+      // Sisipkan maksimal 3 kemunculan untuk 1 nama dengan jarak sangat jauh (>550 item) tanpa loop
+      if (pool.length > 1400) {
+        pool.splice(220, 0, {
+          name: "Raka Pratama",
+          badge: "Haru & Doa",
+          category: "haru",
+          text: "Dari jauh kami mendoakan semoga Royhan dan Fairuz selalu rukun dan diberikan ketenangan hati."
+        });
+        pool.splice(820, 0, {
+          name: "Raka Pratama",
+          badge: "Becanda & Wanti-wanti",
+          category: "becanda",
+          text: "Catatan iseng dari jauh: jangan lupa nikmati sarapan santai bareng dan tetap saling ngobrol nyambung."
+        });
+        pool.splice(1380, 0, {
+          name: "Raka Pratama",
+          badge: "Haru & Doa",
+          category: "haru",
+          text: "Sekali lagi turut bersukacita untuk hari pernikahan Royhan dan Fairuz di Malang."
+        });
+      }
+
+      return shuffleOnce(pool.slice(0, 1200)).concat(pool.slice(1200));
     })();
 
-    // Daftar awal 1.500 ucapan (diambil dari bagian pertama pool unik, tidak akan muncul lagi di live stream)
-    const initialCount = 1500;
+    const initialCount = Math.min(1500, PROGRAMMED_WISHES.length + allUniquePool.length);
     const wishesData = [
       ...PROGRAMMED_WISHES,
       ...allUniquePool.slice(0, initialCount - PROGRAMMED_WISHES.length)
     ];
 
-    // Sisa antrean unik untuk live stream (setiap item di-pop sekali pakai, tidak pernah berulang)
+    // Antrean live stream terpisah dan hanya diambil sekali pakai (habis = berhenti, tanpa loop)
     const liveStreamQueue = allUniquePool.slice(initialCount - PROGRAMMED_WISHES.length);
 
     function normalizeSequence(list) {
@@ -1417,6 +1918,7 @@
     }
 
     function renderWishes() {
+      const dict = UI_TEXT[currentLang];
       const filtered = getFilteredWishes();
       const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
       if (currentPage > totalPages) currentPage = totalPages;
@@ -1430,13 +1932,13 @@
       const prevBtn = document.getElementById("prevPageBtn");
       const nextBtn = document.getElementById("nextPageBtn");
 
-      countEl.textContent = `${filtered.length.toLocaleString("id-ID")} Ucapan`;
-      pageInfoEl.textContent = `Halaman ${currentPage} dari ${totalPages}`;
+      countEl.textContent = `${filtered.length.toLocaleString("id-ID")} ${dict.wishesSuffix}`;
+      pageInfoEl.textContent = dict.pageOf(currentPage, totalPages);
       prevBtn.disabled = currentPage <= 1;
       nextBtn.disabled = currentPage >= totalPages;
 
       if (slice.length === 0) {
-        listEl.innerHTML = `<div class="wish-item"><div class="wish-text">Tidak ada ucapan yang cocok dengan pencarian atau filter ini.</div></div>`;
+        listEl.innerHTML = `<div class="wish-item"><div class="wish-text">${currentLang === "id" ? "Tidak ada ucapan yang cocok dengan pencarian atau filter ini." : "No wishes match your search or filter."}</div></div>`;
         return;
       }
 
@@ -1494,12 +1996,12 @@
 
       renderWishes();
       document.getElementById("wishInput").value = "";
-      showToast("Ucapan dan konfirmasi kamu sudah terkirim!");
+      showToast(UI_TEXT[currentLang].rsvpToast);
     });
 
-    // Live stream mengambil satu per satu dari antrean unik yang belum pernah tampil
+    // Stream sekali pakai tanpa looping: setiap item unik diambil sekali lalu dihapus dari antrean
     (function startOnceOnlyWishesStream() {
-      const intervalsMs = [4200, 5800, 7400, 5000, 8800, 6500];
+      const intervalsMs = [3800, 5200, 6900, 4600, 8200, 6100];
 
       function scheduleNextWish() {
         if (liveStreamQueue.length === 0 || wishesData.length >= 2000) return;
@@ -1532,7 +2034,7 @@
       scheduleNextWish();
     })();
 
-    renderWishes();
+    applyLanguage("id");
   </script>
 </body>
 </html>
