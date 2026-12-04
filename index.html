@@ -48,14 +48,14 @@
       inset: 0;
       z-index: 100;
       background:
-        radial-gradient(circle at 50% 24%, rgba(240, 210, 138, 0.16), transparent 56%),
-        radial-gradient(circle at 50% 85%, rgba(245, 191, 176, 0.1), transparent 50%),
-        linear-gradient(175deg, #071e17 0%, #0d2f25 50%, #051611 100%);
+        radial-gradient(circle at 50% 22%, rgba(240, 210, 138, 0.18), transparent 58%),
+        radial-gradient(circle at 50% 88%, rgba(245, 191, 176, 0.12), transparent 52%),
+        linear-gradient(175deg, #061b14 0%, #0b2920 50%, #04130e 100%);
       color: #fdfbf7;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       overflow-y: auto;
       transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -72,16 +72,16 @@
       position: relative;
       max-width: 540px;
       width: 100%;
-      padding: 46px 34px 40px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(240, 210, 138, 0.58);
+      padding: 54px 36px 46px;
+      border-radius: 16px;
+      border: 2px solid rgba(240, 210, 138, 0.68);
       box-shadow:
-        inset 0 0 0 5px rgba(7, 29, 22, 0.88),
-        inset 0 0 0 6.5px rgba(240, 210, 138, 0.28),
-        0 28px 70px rgba(0, 0, 0, 0.62);
+        inset 0 0 0 6px rgba(6, 25, 19, 0.92),
+        inset 0 0 0 7.5px rgba(240, 210, 138, 0.34),
+        0 28px 70px rgba(0, 0, 0, 0.68);
       background:
-        radial-gradient(circle at 50% 18%, rgba(240, 210, 138, 0.11), transparent 62%),
-        linear-gradient(180deg, #09261d 0%, #071d16 55%, #051611 100%);
+        radial-gradient(circle at 50% 18%, rgba(240, 210, 138, 0.13), transparent 62%),
+        linear-gradient(180deg, #08231a 0%, #061a13 55%, #04130e 100%);
       overflow: hidden;
     }
 
@@ -119,17 +119,38 @@
       margin: 0 auto 8px;
     }
 
-    .cover-bismillah {
+    .cover-bismillah-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px 4px;
+      border-radius: 14px;
+      background: radial-gradient(circle, rgba(240, 210, 138, 0.14) 0%, transparent 72%);
+      margin-bottom: 4px;
+    }
+
+    .cover-bismillah-line1 {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.85rem, 4.9vw, 2.55rem);
+      font-size: clamp(1.55rem, 4.2vw, 2.05rem);
       font-weight: 700;
-      line-height: 1.45;
-      letter-spacing: 0.02em;
-      background: linear-gradient(180deg, #fff6d6 0%, var(--gold-light) 58%, var(--gold) 100%);
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff7db 0%, var(--gold-light) 65%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.65));
-      margin-bottom: 2px;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .cover-bismillah-line2 {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.7vw, 1.78rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-top: -2px;
+      background: linear-gradient(180deg, #fff0c2 0%, var(--gold-light) 60%, var(--rosegold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
     }
 
     .calligraphy-arabic {
@@ -174,8 +195,8 @@
     }
 
     .guest-box {
-      background: rgba(7, 26, 20, 0.78);
-      border: 1px solid rgba(240, 210, 138, 0.42);
+      background: rgba(7, 26, 20, 0.82);
+      border: 1px solid rgba(240, 210, 138, 0.46);
       border-radius: 16px;
       padding: 13px 18px;
       margin: 12px auto 18px;
@@ -474,9 +495,9 @@
         <stop offset="100%" stop-color="#f5bfb0" />
       </linearGradient>
       <linearGradient id="filigreeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff0c2" />
-        <stop offset="52%" stop-color="#dfb155" />
-        <stop offset="100%" stop-color="#f2c4b4" />
+        <stop offset="0%" stop-color="#fff4cc" />
+        <stop offset="50%" stop-color="#e5b658" />
+        <stop offset="100%" stop-color="#f5c9b8" />
       </linearGradient>
       <g id="royalScrollCorner">
         <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#f0d28a" stroke-width="1.35" />
@@ -498,47 +519,58 @@
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
       <svg class="cover-filigree-frame" viewBox="0 0 540 760" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="12" y="12" width="516" height="736" rx="12" fill="none" stroke="url(#filigreeGoldGrad)" stroke-width="1.6" stroke-opacity="0.72" />
+        <rect x="10" y="10" width="520" height="740" rx="12" fill="none" stroke="url(#filigreeGoldGrad)" stroke-width="2.2" stroke-opacity="0.88" />
+        <rect x="16" y="16" width="508" height="728" rx="9" fill="none" stroke="url(#filigreeGoldGrad)" stroke-width="1.15" stroke-opacity="0.52" />
+
+        <!-- Lapisan sulur utama tebal di atas kiri & kanan -->
         <g fill="none" stroke="url(#filigreeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Sulur atas kiri & kanan melengkung ke tengah -->
-          <path d="M18 18 C75 16 125 32 165 78 C135 58 95 54 68 82 C96 74 128 84 148 118 C114 96 76 100 54 134" stroke-width="1.8" />
-          <path d="M522 18 C465 16 415 32 375 78 C405 58 445 54 472 82 C444 74 412 84 392 118 C426 96 464 100 486 134" stroke-width="1.8" />
-          <path d="M18 18 C16 88 26 155 46 218 C36 168 48 126 76 102" stroke-width="1.7" />
-          <path d="M522 18 C524 88 514 155 494 218 C504 168 492 126 464 102" stroke-width="1.7" />
-          <!-- Mahkota sulur atas tengah -->
-          <path d="M170 24 C215 14 245 28 270 52 C295 28 325 14 370 24" stroke-width="1.6" />
-          <path d="M215 44 C242 26 258 34 270 54 C282 34 298 26 325 44" stroke-width="1.35" />
-          <!-- Sulur sisi kiri & kanan -->
-          <path d="M22 220 C12 285 38 335 20 400 C38 455 12 515 24 575" stroke-width="1.75" />
-          <path d="M518 220 C528 285 502 335 520 400 C502 455 528 515 516 575" stroke-width="1.75" />
-          <path d="M24 275 C56 262 72 292 52 318 C72 314 86 334 72 356" stroke-width="1.35" />
-          <path d="M516 275 C484 262 468 292 488 318 C468 314 454 334 468 356" stroke-width="1.35" />
-          <path d="M24 445 C56 432 72 462 52 488 C72 484 86 504 72 526" stroke-width="1.35" />
-          <path d="M516 445 C484 432 468 462 488 488 C468 484 454 504 468 526" stroke-width="1.35" />
+          <path d="M14 14 C86 12 142 32 184 92 C148 64 102 58 66 94 C102 82 140 94 164 136 C122 108 76 112 48 154" stroke-width="2.7" />
+          <path d="M526 14 C454 12 398 32 356 92 C392 64 438 58 474 94 C438 82 400 94 376 136 C418 108 464 112 492 154" stroke-width="2.7" />
+          <path d="M14 14 C12 98 24 176 52 248 C38 186 52 134 86 104" stroke-width="2.6" />
+          <path d="M526 14 C528 98 516 176 488 248 C502 186 488 134 454 104" stroke-width="2.6" />
+
+          <!-- Sulur sekunder di sisi atas -->
+          <path d="M22 24 C78 24 122 44 152 88" stroke-width="1.5" stroke-opacity="0.82" />
+          <path d="M518 24 C462 24 418 44 388 88" stroke-width="1.5" stroke-opacity="0.82" />
+          <path d="M174 20 C222 10 250 26 270 50 C290 26 318 10 366 20" stroke-width="2.2" />
+          <path d="M214 38 C242 20 258 30 270 52 C282 30 298 20 326 38" stroke-width="1.65" />
+
+          <!-- Sulur sisi kiri & kanan tengah -->
+          <path d="M20 245 C8 305 42 345 18 400 C42 455 8 505 22 565" stroke-width="2.5" />
+          <path d="M520 245 C532 305 498 345 522 400 C498 455 532 505 518 565" stroke-width="2.5" />
+          <path d="M22 285 C62 268 82 304 56 334 C82 330 98 354 80 380" stroke-width="1.75" />
+          <path d="M518 285 C478 268 458 304 484 334 C458 330 442 354 460 380" stroke-width="1.75" />
+          <path d="M22 420 C62 404 82 440 56 470 C82 466 98 490 80 516" stroke-width="1.75" />
+          <path d="M518 420 C478 404 458 440 484 470 C458 466 442 490 460 516" stroke-width="1.75" />
+
           <!-- Sulur bawah kiri, kanan & tengah -->
-          <path d="M18 742 C16 672 26 605 46 542 C36 592 48 634 76 658" stroke-width="1.75" />
-          <path d="M522 742 C524 672 514 605 494 542 C504 592 492 634 464 658" stroke-width="1.75" />
-          <path d="M18 742 C82 744 142 726 196 688 C154 704 114 700 88 672 C122 678 156 664 176 632" stroke-width="1.8" />
-          <path d="M522 742 C458 744 398 726 344 688 C386 704 426 700 452 672 C418 678 384 664 364 632" stroke-width="1.8" />
-          <path d="M205 736 C236 692 254 676 270 662 C286 676 304 692 335 736" stroke-width="1.65" />
-          <path d="M236 736 C250 706 260 694 270 682 C280 694 290 706 304 736" stroke-width="1.35" />
+          <path d="M14 746 C12 662 24 584 52 512 C38 574 52 626 86 656" stroke-width="2.6" />
+          <path d="M526 746 C528 662 516 584 488 512 C502 574 488 626 454 656" stroke-width="2.6" />
+          <path d="M14 746 C88 748 152 728 208 684 C160 704 114 700 84 666 C124 674 162 658 186 620" stroke-width="2.7" />
+          <path d="M526 746 C452 748 388 728 332 684 C380 704 426 700 456 666 C416 674 378 658 354 620" stroke-width="2.7" />
+          <path d="M198 742 C234 692 254 672 270 656 C286 672 306 692 342 742" stroke-width="2.3" />
+          <path d="M232 742 C248 706 260 690 270 676 C280 690 292 706 308 742" stroke-width="1.7" />
         </g>
-        <g fill="url(#filigreeGoldGrad)" fill-opacity="0.82">
-          <circle cx="270" cy="22" r="3.4" />
-          <circle cx="270" cy="676" r="3.6" />
-          <circle cx="24" cy="380" r="2.6" />
-          <circle cx="516" cy="380" r="2.6" />
-          <circle cx="82" cy="68" r="2.4" />
-          <circle cx="458" cy="68" r="2.4" />
-          <circle cx="82" cy="692" r="2.4" />
-          <circle cx="458" cy="692" r="2.4" />
+
+        <g fill="url(#filigreeGoldGrad)" fill-opacity="0.92">
+          <circle cx="270" cy="18" r="4.2" />
+          <circle cx="270" cy="672" r="4.5" />
+          <circle cx="20" cy="400" r="3.4" />
+          <circle cx="520" cy="400" r="3.4" />
+          <circle cx="88" cy="72" r="3.2" />
+          <circle cx="452" cy="72" r="3.2" />
+          <circle cx="88" cy="688" r="3.2" />
+          <circle cx="452" cy="688" r="3.2" />
         </g>
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
-          <div class="cover-bismillah" aria-label="Bismillahirrahmanirrahim">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="230" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <div class="cover-bismillah-stack" aria-label="Bismillahirrahmanirrahim">
+            <span class="cover-bismillah-line1">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616;</span>
+            <span class="cover-bismillah-line2">&#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</span>
+          </div>
+          <svg width="220" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker">The Wedding Invitation</div>
