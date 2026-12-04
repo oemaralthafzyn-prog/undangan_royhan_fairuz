@@ -63,7 +63,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       overflow-y: auto;
       transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -78,14 +78,14 @@
 
     .cover-inner {
       position: relative;
-      max-width: 520px;
+      max-width: 500px;
       width: 100%;
-      padding: 62px 34px 50px;
-      border-radius: 26px;
+      padding: 46px 32px 42px;
+      border-radius: 18px;
       box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
       background:
-        radial-gradient(ellipse at 50% 24%, rgba(16, 66, 51, 0.42) 0%, rgba(4, 24, 18, 0.96) 78%),
-        linear-gradient(180deg, #083024 0%, #041b14 100%);
+        radial-gradient(ellipse at 50% 35%, rgba(15, 68, 52, 0.36) 0%, rgba(3, 22, 16, 0.96) 80%),
+        linear-gradient(180deg, #073124 0%, #031912 100%);
       overflow: hidden;
     }
 
@@ -121,19 +121,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
     }
 
     .arabic-basmala {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.52rem, 3.8vw, 2.05rem);
+      font-size: clamp(1.56rem, 4vw, 2.15rem);
       font-weight: 700;
-      line-height: 1.72;
+      line-height: 1.65;
       padding: 2px 10px;
-      background: linear-gradient(135deg, #fffdf5 0%, var(--gold-bright) 55%, var(--rosegold-light) 100%);
+      background: linear-gradient(180deg, #fffdf5 0%, var(--gold-bright) 52%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
     }
 
     .arabic-inline {
@@ -146,7 +146,7 @@
 
     .cover-kicker {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #f4ebd9;
@@ -156,13 +156,13 @@
 
     .cover-names {
       font-family: 'Great Vibes', cursive;
-      line-height: 1.15;
+      line-height: 1.12;
       margin: 2px 0 12px;
     }
 
     .name-royhan {
       display: block;
-      font-size: clamp(2.45rem, 6.4vw, 3.5rem);
+      font-size: clamp(2.45rem, 6.4vw, 3.55rem);
       background: linear-gradient(180deg, var(--gold-shimmer) 0%, var(--gold-bright) 58%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -171,7 +171,7 @@
 
     .name-fairuz {
       display: block;
-      font-size: clamp(2.45rem, 6.4vw, 3.5rem);
+      font-size: clamp(2.45rem, 6.4vw, 3.55rem);
       background: linear-gradient(180deg, var(--rosegold-shimmer) 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -217,11 +217,11 @@
 
     .guest-box {
       background: rgba(4, 22, 16, 0.88);
-      border: 1.25px solid rgba(247, 216, 130, 0.52);
-      border-radius: 18px;
-      padding: 13px 18px;
-      margin: 14px auto 18px;
-      max-width: 340px;
+      border: 1.25px solid rgba(247, 216, 130, 0.58);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin: 14px auto 16px;
+      max-width: 330px;
     }
 
     .guest-label { font-size: 0.78rem; color: #ece5d5; margin-bottom: 3px; }
@@ -256,7 +256,7 @@
     .cover-doa {
       font-family: 'Cormorant Garamond', serif;
       margin-top: 14px;
-      padding: 0 12px;
+      padding: 0 18px;
       font-size: 0.96rem;
       font-style: italic;
       color: #f2ece0;
@@ -269,11 +269,11 @@
 
     .hero {
       position: relative;
-      padding-top: 64px;
-      padding-bottom: 58px;
+      padding-top: 56px;
+      padding-bottom: 56px;
       text-align: center;
       background:
-        radial-gradient(ellipse at 50% 18%, rgba(247, 216, 130, 0.12), transparent 60%),
+        radial-gradient(ellipse at 50% 22%, rgba(247, 216, 130, 0.12), transparent 60%),
         radial-gradient(ellipse at 12% 88%, rgba(247, 216, 130, 0.08), transparent 45%),
         radial-gradient(ellipse at 88% 15%, rgba(247, 216, 130, 0.08), transparent 45%),
         linear-gradient(180deg, #06281e 0%, #083226 52%, #041d15 100%);
@@ -285,7 +285,7 @@
       position: relative;
       max-width: 760px;
       margin: 0 auto;
-      padding: 38px 24px 24px;
+      padding: 36px 24px 28px;
     }
 
     .hero-border-svg {
@@ -636,10 +636,11 @@
 <body>
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
-      <linearGradient id="luxeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff7d6" />
-        <stop offset="35%" stop-color="#f7d882" />
-        <stop offset="70%" stop-color="#cfa046" />
+      <linearGradient id="foilGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8c5c12" />
+        <stop offset="22%" stop-color="#f7d882" />
+        <stop offset="48%" stop-color="#fff8d8" />
+        <stop offset="72%" stop-color="#d49e38" />
         <stop offset="100%" stop-color="#fff3c4" />
       </linearGradient>
 
@@ -649,12 +650,6 @@
         <stop offset="100%" stop-color="#fad0c3" />
       </linearGradient>
 
-      <linearGradient id="floralPetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff2ed" />
-        <stop offset="52%" stop-color="#fad0c3" />
-        <stop offset="100%" stop-color="#df8e7b" />
-      </linearGradient>
-
       <linearGradient id="splitLoveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff7d6" />
         <stop offset="48%" stop-color="#f7d882" />
@@ -662,52 +657,38 @@
         <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
 
-      <!-- Bunga mawar / kelopak mekar dekoratif -->
-      <g id="blossomFlower">
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <ellipse cx="8.5" cy="-3" rx="6.5" ry="9" transform="rotate(72 8.5 -3)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <ellipse cx="5.2" cy="7.5" rx="6.5" ry="9" transform="rotate(144 5.2 7.5)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <ellipse cx="-5.2" cy="7.5" rx="6.5" ry="9" transform="rotate(216 -5.2 7.5)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <ellipse cx="-8.5" cy="-3" rx="6.5" ry="9" transform="rotate(288 -8.5 -3)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <circle cx="0" cy="0" r="4.5" fill="url(#luxeGoldGrad)" stroke="#8b5e14" stroke-width="0.8" />
-        <circle cx="0" cy="0" r="1.6" fill="#fff7d6" />
+      <!-- Sulur & daun emas arabesque sesuai foto referensi -->
+      <g id="baroqueScrollCluster">
+        <path d="M12 165 C18 118 46 84 92 64 C66 86 52 112 46 142 C72 114 106 96 148 86 C112 108 86 134 74 168 C56 148 34 150 12 165 Z"
+              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
+        <path d="M84 66 C116 36 156 18 206 12 C168 28 142 46 122 72 C108 62 96 60 84 66 Z"
+              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
+        <path d="M134 52 C156 26 184 12 216 8 C192 22 174 38 160 58 Z"
+              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.8" />
+        <path d="M16 148 C6 176 8 204 20 232 C24 202 34 176 50 156 C38 148 26 146 16 148 Z"
+              fill="url(#foilGoldGrad)" stroke="#7a4e0b" stroke-width="0.85" />
+        <path d="M64 114 C78 96 102 94 112 108 C120 120 108 136 92 134 C80 132 76 120 84 112"
+              fill="none" stroke="#fff8d8" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M116 56 C130 40 152 38 162 50 C168 58 158 70 146 68"
+              fill="none" stroke="#fff8d8" stroke-width="1.35" stroke-linecap="round" />
+        <path d="M32 184 C20 198 22 216 34 222"
+              fill="none" stroke="#fff8d8" stroke-width="1.3" stroke-linecap="round" />
       </g>
 
-      <!-- Kuncup bunga kecil -->
-      <g id="smallBud">
-        <path d="M0 -8 C5 -4 6 2 0 7 C-6 2 -5 -4 0 -8 Z" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <path d="M-5 3 C-3 7 3 7 5 3" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.1" stroke-linecap="round" />
-      </g>
-
-      <!-- Rangkaian sulur, daun & bunga -->
-      <g id="leafScrollCluster">
-        <path d="M18 110 C22 72 48 44 96 24 C74 44 62 64 56 88 C74 68 96 58 124 52 C98 68 80 86 70 112 C56 96 38 98 18 110 Z"
-              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.9" />
-        <path d="M88 26 C112 16 138 14 166 18 C144 26 126 36 112 50 C104 38 96 31 88 26 Z"
-              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.85" />
-        <path d="M22 108 C14 134 14 160 22 184 C30 162 40 142 54 126 C42 118 32 112 22 108 Z"
-              fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.85" />
-        <path d="M56 76 C68 62 84 60 92 70 C98 78 90 90 78 90 C68 90 62 82 68 74"
-              fill="none" stroke="#fff7d6" stroke-width="1.35" stroke-linecap="round" />
-        <use href="#blossomFlower" transform="translate(82, 74) scale(0.92)" />
-        <use href="#blossomFlower" transform="translate(136, 26) scale(0.68)" />
-        <use href="#smallBud" transform="translate(30, 152) scale(0.95)" />
-      </g>
-
-      <!-- Sudut kartu dengan aksen bunga -->
+      <!-- Sudut kartu bergaya ukiran emas -->
       <g id="royalScrollCorner">
-        <path d="M6 6 C26 6 44 14 54 28 C40 24 28 28 22 40 C18 28 13 17 6 6 Z" fill="url(#goldRoseGrad)" fill-opacity="0.16" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <path d="M6 6 C6 26 14 44 28 54 C24 40 28 28 40 22 C28 18 17 13 6 6 Z" fill="url(#goldRoseGrad)" fill-opacity="0.14" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <use href="#blossomFlower" transform="translate(17, 17) scale(0.62)" />
+        <path d="M6 6 C28 6 48 16 58 32 C42 26 28 30 22 44 C18 30 12 18 6 6 Z" fill="url(#foilGoldGrad)" fill-opacity="0.22" stroke="url(#foilGoldGrad)" stroke-width="1.2" />
+        <path d="M6 6 C6 28 16 48 32 58 C26 42 30 28 44 22 C30 18 18 12 6 6 Z" fill="url(#foilGoldGrad)" fill-opacity="0.18" stroke="url(#foilGoldGrad)" stroke-width="1.2" />
+        <circle cx="15" cy="15" r="3.4" fill="none" stroke="#fff8d8" stroke-width="1.15" />
       </g>
 
-      <!-- Pembatas tengah dengan bunga mekar -->
+      <!-- Pembatas sulur emas halus -->
       <g id="royalDivider">
-        <path d="M12 15 C48 7 76 23 104 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <path d="M146 15 C174 7 202 23 238 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <use href="#smallBud" transform="translate(96, 15) rotate(90) scale(0.75)" />
-        <use href="#smallBud" transform="translate(154, 15) rotate(-90) scale(0.75)" />
-        <use href="#blossomFlower" transform="translate(125, 15) scale(0.78)" />
+        <path d="M10 15 C46 6 76 24 108 15 C115 13 118 8 125 8 C132 8 135 13 142 15 C174 24 204 6 240 15"
+              fill="none" stroke="url(#foilGoldGrad)" stroke-width="1.35" stroke-linecap="round" />
+        <path d="M88 15 C96 9 106 11 110 15" fill="none" stroke="#fff8d8" stroke-width="1" stroke-linecap="round" />
+        <path d="M162 15 C154 9 144 11 140 15" fill="none" stroke="#fff8d8" stroke-width="1" stroke-linecap="round" />
+        <polygon points="125,8 131,15 125,22 119,15" fill="url(#foilGoldGrad)" />
       </g>
 
       <g id="loveAmpFrame">
@@ -719,29 +700,27 @@
   <!-- ================= COVER ================= -->
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <svg class="cover-ornate-svg" viewBox="0 0 520 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="url(#luxeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M24 38 H345" stroke-width="1.5" />
-          <path d="M24 38 V565" stroke-width="1.5" />
-          <path d="M175 722 H496" stroke-width="1.5" />
-          <path d="M496 195 V722" stroke-width="1.5" />
+      <svg class="cover-ornate-svg" viewBox="0 0 500 760" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 24 H310" stroke-width="2.2" />
+          <path d="M18 24 V520" stroke-width="2.2" />
+          <path d="M190 736 H482" stroke-width="2.2" />
+          <path d="M482 240 V736" stroke-width="2.2" />
 
-          <path d="M33 47 H338" stroke-width="0.8" stroke-opacity="0.52" />
-          <path d="M33 47 V558" stroke-width="0.8" stroke-opacity="0.52" />
-          <path d="M182 713 H487" stroke-width="0.8" stroke-opacity="0.52" />
-          <path d="M487 202 V713" stroke-width="0.8" stroke-opacity="0.52" />
+          <path d="M26 32 H302" stroke-width="0.9" stroke-opacity="0.65" />
+          <path d="M26 32 V512" stroke-width="0.9" stroke-opacity="0.65" />
+          <path d="M198 728 H474" stroke-width="0.9" stroke-opacity="0.65" />
+          <path d="M474 248 V728" stroke-width="0.9" stroke-opacity="0.65" />
         </g>
 
-        <g transform="translate(310, 4) scale(1.05)"><use href="#leafScrollCluster" /></g>
-        <g transform="translate(208, 756) scale(-1.05, -1.05)"><use href="#leafScrollCluster" /></g>
-        <use href="#blossomFlower" transform="translate(52, 690) scale(0.95)" />
-        <use href="#blossomFlower" transform="translate(468, 72) scale(0.95)" />
+        <g transform="translate(278, -6) scale(1.05)"><use href="#baroqueScrollCluster" /></g>
+        <g transform="translate(222, 766) scale(-1.05, -1.05)"><use href="#baroqueScrollCluster" /></g>
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
           <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="212" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <svg width="210" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker" data-i18n="coverKicker">Undangan Pernikahan</div>
@@ -784,22 +763,20 @@
       <div class="container">
         <div class="hero-frame-wrap">
           <svg class="hero-border-svg" viewBox="0 0 760 540" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="url(#luxeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 24 H545" stroke-width="1.45" />
-              <path d="M22 24 V385" stroke-width="1.45" />
-              <path d="M215 516 H738" stroke-width="1.45" />
-              <path d="M738 155 V516" stroke-width="1.45" />
+            <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 22 H525" stroke-width="2" />
+              <path d="M22 22 V370" stroke-width="2" />
+              <path d="M235 518 H738" stroke-width="2" />
+              <path d="M738 170 V518" stroke-width="2" />
 
-              <path d="M31 33 H538" stroke-width="0.8" stroke-opacity="0.52" />
-              <path d="M31 33 V378" stroke-width="0.8" stroke-opacity="0.52" />
-              <path d="M222 507 H729" stroke-width="0.8" stroke-opacity="0.52" />
-              <path d="M729 162 V507" stroke-width="0.8" stroke-opacity="0.52" />
+              <path d="M30 30 H518" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M30 30 V362" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M242 510 H730" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M730 178 V510" stroke-width="0.9" stroke-opacity="0.62" />
             </g>
 
-            <g transform="translate(530, 0) scale(1.15)"><use href="#leafScrollCluster" /></g>
-            <g transform="translate(230, 540) scale(-1.15, -1.15)"><use href="#leafScrollCluster" /></g>
-            <use href="#blossomFlower" transform="translate(66, 480) scale(1.05)" />
-            <use href="#blossomFlower" transform="translate(692, 64) scale(1.05)" />
+            <g transform="translate(505, -8) scale(1.18)"><use href="#baroqueScrollCluster" /></g>
+            <g transform="translate(255, 548) scale(-1.18, -1.18)"><use href="#baroqueScrollCluster" /></g>
           </svg>
 
           <div class="hero-inner-content">
@@ -1429,6 +1406,56 @@
       text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     };
 
+    // 5 ucapan terima kasih + doa untuk Roy (teman & orang baru kenal: ide usaha jitu, modal, arahan, belajar)
+    const ROY_THANKS_PRAYER_WISHES = [
+      {
+        name: "Rizky Hakim",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih banyak ya Roy, dulu sempat ngasih ide usaha jitu pas lagi buntu dan bikin arahnya langsung kebuka. Semoga Allah selalu melancarkan urusanmu, melapangkan rezekimu, dan menjagamu ke mana pun melangkah."
+      },
+      {
+        name: "Arif Budiman",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih ya Roy atas dukungan modal dan kepercayaannya dulu—nggak semua orang mau bantu di saat genting kayak gitu. Sukses terus buat kamu, semoga selalu diberi kesehatan, ketenangan hati, dan keberkahan di setiap langkah."
+      },
+      {
+        name: "Bagus Triyono",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Padahal waktu itu kita belum lama kenal, tapi makasih banget ya Roy udah mau ngeluarin waktu buat ngarahin langkahku. Semoga segala kebaikanmu dibalas Allah dengan rezeki yang luas dan kehidupan yang penuh berkah."
+      },
+      {
+        name: "Dicky Kurnia",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih banyak Roy udah sabar bantuin belajar dan ngejelasin hal-hal yang tadinya bikin pusing sampai paham. Semoga langkahmu ke depan makin mantap, dimudahkan segala rencana baiknya, dan selalu dalam lindungan-Nya."
+      },
+      {
+        name: "Fajar Nugroho",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih ya Roy atas arahan dan dorongannya yang bikin banyak hal jadi lebih terarah dan ringan. Semoga Allah karuniakan keteguhan hati, kebahagiaan, dan keberkahan yang terus mengalir buat kamu dan Fairuz."
+      }
+    ];
+
+    // 2 ucapan terima kasih + doa bernuansa agak alim untuk Fay (dari murid ngaji privat)
+    const FAY_THANKS_PRAYER_WISHES = [
+      {
+        name: "Aisyah Zahra",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih banyak ya Kak Fay, dulu udah sabar ngajarin ngaji privat pelan-pelan dari iqra sampai ngaji lancar. Semoga Allah Subhanahu wa Ta'ala senantiasa melimpahkan rahmat, taufiq, dan hidayah-Nya kepada Kak Fay, menenangkan hati Kak Fay dalam setiap keadaan, serta menjadikan setiap huruf dan ilmu yang pernah diajarkan menjadi amal jariyah dan keberkahan yang terus mengalir."
+      },
+      {
+        name: "Salma Kamila",
+        badge: "Haru & Doa",
+        category: "haru",
+        text: "Makasih ya Kak Fay atas waktu, kesabaran, dan bimbingannya selama ngaji privat dulu. Semoga Allah SWT menjaga Kak Fay dalam lindungan-Nya, mengokohkan iman dan ketakwaan Kak Fay, melapangkan jalan kebaikan di rumah tangga yang baru, serta mengabulkan doa-doa terbaik Kak Fay dengan cara yang paling indah."
+      }
+    ];
+
     const OFFICE_AND_SUPERVISOR_WISHES = [
       {
         name: "Rizky Pratama",
@@ -1607,6 +1634,8 @@
       sandraWish,
       nikenWish,
       jaehanReactionToSandraNiken,
+      ...ROY_THANKS_PRAYER_WISHES,
+      ...FAY_THANKS_PRAYER_WISHES,
       {
         name: "Camelia",
         badge: "Keluarga",
@@ -1709,7 +1738,6 @@
       { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Jangan lupa sisain jatah foto bareng sirkel sebelum rombongan tamu menyerbu ke area prasmanan di Grand Ballroom ya!" }
     ];
 
-    // Daftar nama lengkap utuh & wajar (tidak diacak silang nama depan-belakang, dan setiap nama muncul hanya 1x)
     const FULL_UNIQUE_NAMES = [
       "Aditia Pratama", "Afiq Rahman", "Agung Santoso", "Aini Zahra", "Ajeng Kusuma", "Akbar Wijaya", "Aldi Saputra", "Alia Maharani", "Alif Hidayat", "Amalia Putri",
       "Anas Maulana", "Andi Nugroho", "Anggi Permata", "Anis Rahmawati", "Arfan Hakim", "Arini Lestari", "Arman Siregar", "Asri Wulandari", "Astri Anggraini", "Atta Ramadhan",
@@ -1800,7 +1828,6 @@
       return copy;
     }
 
-    // Setiap nama utuh tampil tepat sekali (tidak diacak silang depan-belakang, tidak berulang)
     const allUniquePool = (() => {
       const reservedNames = new Set(PROGRAMMED_WISHES.map((w) => w.name.toLowerCase()));
       const seenNames = new Set();
