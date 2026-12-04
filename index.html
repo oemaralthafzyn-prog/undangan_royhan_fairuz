@@ -6,7 +6,7 @@
   <title>Undangan Pernikahan — Royhan Althaf Omar &amp; Fairuz Aulia Humaira</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel+Decorative:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-card: rgba(255, 253, 248, 0.96);
@@ -48,16 +48,16 @@
       inset: 0;
       z-index: 100;
       background:
-        radial-gradient(circle at 50% 18%, rgba(240, 210, 138, 0.18), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(245, 191, 176, 0.12), transparent 48%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-width='1.05'%3E%3Cpath d='M70 12 C85 28 85 44 70 58 C55 44 55 28 70 12 Z' stroke='%23f0d28a' stroke-opacity='0.15'/%3E%3Cpath d='M12 70 C28 55 44 55 58 70 C44 85 28 85 12 70 Z' stroke='%23f5bfb0' stroke-opacity='0.12'/%3E%3Ccircle cx='70' cy='70' r='12' stroke='%23f0d28a' stroke-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(165deg, #09211a 0%, #11362b 55%, #071914 100%);
+        radial-gradient(circle at 50% 24%, rgba(240, 210, 138, 0.16), transparent 56%),
+        radial-gradient(circle at 50% 85%, rgba(245, 191, 176, 0.1), transparent 50%),
+        linear-gradient(175deg, #071e17 0%, #0d2f25 50%, #051611 100%);
       color: #fdfbf7;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
+      overflow-y: auto;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
@@ -70,18 +70,33 @@
 
     .cover-inner {
       position: relative;
-      max-width: 560px;
+      max-width: 540px;
       width: 100%;
-      padding: 34px 26px;
-      border-radius: 26px;
-      border: 1.5px solid rgba(240, 210, 138, 0.52);
+      padding: 46px 34px 40px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(240, 210, 138, 0.58);
       box-shadow:
-        inset 0 0 0 7px rgba(15, 51, 41, 0.85),
-        inset 0 0 0 8.5px rgba(245, 191, 176, 0.36),
-        0 26px 64px rgba(0, 0, 0, 0.5);
+        inset 0 0 0 5px rgba(7, 29, 22, 0.88),
+        inset 0 0 0 6.5px rgba(240, 210, 138, 0.28),
+        0 28px 70px rgba(0, 0, 0, 0.62);
       background:
-        radial-gradient(circle at top, rgba(240, 210, 138, 0.12), transparent 60%),
-        rgba(12, 39, 31, 0.94);
+        radial-gradient(circle at 50% 18%, rgba(240, 210, 138, 0.11), transparent 62%),
+        linear-gradient(180deg, #09261d 0%, #071d16 55%, #051611 100%);
+      overflow: hidden;
+    }
+
+    .cover-filigree-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
     }
 
     .ornament-corner {
@@ -101,7 +116,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
+    }
+
+    .cover-bismillah {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(1.85rem, 4.9vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fff6d6 0%, var(--gold-light) 58%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.65));
+      margin-bottom: 2px;
     }
 
     .calligraphy-arabic {
@@ -116,42 +144,42 @@
     }
 
     .cover-kicker {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold-light);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cover-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.45rem, 6.8vw, 3.65rem);
-      line-height: 1.15;
+      font-size: clamp(2.35rem, 6.4vw, 3.45rem);
+      line-height: 1.14;
       background: linear-gradient(180deg, #fffaf0 0%, var(--gold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
-      margin: 4px 0 14px;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.48));
+      margin: 2px 0 12px;
     }
 
     .cover-names span.amp {
       display: block;
       font-family: 'Cinzel Decorative', serif;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       letter-spacing: 0.22em;
       color: var(--rosegold-light);
       -webkit-text-fill-color: var(--rosegold-light);
-      margin: 3px 0;
+      margin: 2px 0;
     }
 
     .guest-box {
-      background: rgba(255, 250, 240, 0.06);
-      border: 1px solid rgba(240, 210, 138, 0.36);
+      background: rgba(7, 26, 20, 0.78);
+      border: 1px solid rgba(240, 210, 138, 0.42);
       border-radius: 16px;
-      padding: 14px 18px;
-      margin: 14px auto 20px;
-      max-width: 390px;
+      padding: 13px 18px;
+      margin: 12px auto 18px;
+      max-width: 370px;
     }
 
     .guest-label { font-size: 0.78rem; color: #e6dfd1; margin-bottom: 3px; }
@@ -170,15 +198,15 @@
       font-size: 0.95rem;
       border: none;
       border-radius: 999px;
-      padding: 13px 30px;
+      padding: 12px 28px;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-open:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(240, 210, 138, 0.35); }
-    .cover-doa { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: #e6dfd1; opacity: 0.92; }
+    .cover-doa { margin-top: 12px; font-size: 0.8rem; font-style: italic; color: #e6dfd1; opacity: 0.92; }
 
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
     section { padding: 52px 0; }
@@ -337,7 +365,7 @@
     }
     .event-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 1.25rem; color: var(--emerald-deep); margin-bottom: 14px; }
     .event-detail { font-size: 0.94rem; color: var(--text-main); margin-bottom: 8px; }
-    .event-detail span { color: var(--text-muted); display: inline-block; min-width: 74px; }
+    .event-detail span { color: var(--text-muted); display: inline-block; min-width: 74px; vertical-align: top; }
 
     .venue-box { margin-top: 24px; border-radius: var(--radius-lg); padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .venue-info h4 { font-size: 1.12rem; color: var(--emerald-deep); margin-bottom: 4px; }
@@ -445,6 +473,11 @@
         <stop offset="68%" stop-color="#c6973f" />
         <stop offset="100%" stop-color="#f5bfb0" />
       </linearGradient>
+      <linearGradient id="filigreeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff0c2" />
+        <stop offset="52%" stop-color="#dfb155" />
+        <stop offset="100%" stop-color="#f2c4b4" />
+      </linearGradient>
       <g id="royalScrollCorner">
         <path d="M5 5 H68 C48 6 33 13 24 27 C34 21 48 20 60 27 C46 27 34 32 27 44 C21 32 14 19 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.24" stroke="#f0d28a" stroke-width="1.35" />
         <path d="M5 5 V68 C6 48 13 33 27 24 C21 34 20 48 27 60 C27 46 32 34 44 27 C32 21 19 14 5 5 Z" fill="url(#goldRoseGrad)" fill-opacity="0.2" stroke="#f0d28a" stroke-width="1.35" />
@@ -464,37 +497,72 @@
 
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <svg class="ornament-corner tl" viewBox="0 0 82 82"><use href="#royalScrollCorner" /></svg>
-      <svg class="ornament-corner tr" viewBox="0 0 82 82"><use href="#royalScrollCorner" /></svg>
-      <svg class="ornament-corner bl" viewBox="0 0 82 82"><use href="#royalScrollCorner" /></svg>
-      <svg class="ornament-corner br" viewBox="0 0 82 82"><use href="#royalScrollCorner" /></svg>
+      <svg class="cover-filigree-frame" viewBox="0 0 540 760" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="12" y="12" width="516" height="736" rx="12" fill="none" stroke="url(#filigreeGoldGrad)" stroke-width="1.6" stroke-opacity="0.72" />
+        <g fill="none" stroke="url(#filigreeGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Sulur atas kiri & kanan melengkung ke tengah -->
+          <path d="M18 18 C75 16 125 32 165 78 C135 58 95 54 68 82 C96 74 128 84 148 118 C114 96 76 100 54 134" stroke-width="1.8" />
+          <path d="M522 18 C465 16 415 32 375 78 C405 58 445 54 472 82 C444 74 412 84 392 118 C426 96 464 100 486 134" stroke-width="1.8" />
+          <path d="M18 18 C16 88 26 155 46 218 C36 168 48 126 76 102" stroke-width="1.7" />
+          <path d="M522 18 C524 88 514 155 494 218 C504 168 492 126 464 102" stroke-width="1.7" />
+          <!-- Mahkota sulur atas tengah -->
+          <path d="M170 24 C215 14 245 28 270 52 C295 28 325 14 370 24" stroke-width="1.6" />
+          <path d="M215 44 C242 26 258 34 270 54 C282 34 298 26 325 44" stroke-width="1.35" />
+          <!-- Sulur sisi kiri & kanan -->
+          <path d="M22 220 C12 285 38 335 20 400 C38 455 12 515 24 575" stroke-width="1.75" />
+          <path d="M518 220 C528 285 502 335 520 400 C502 455 528 515 516 575" stroke-width="1.75" />
+          <path d="M24 275 C56 262 72 292 52 318 C72 314 86 334 72 356" stroke-width="1.35" />
+          <path d="M516 275 C484 262 468 292 488 318 C468 314 454 334 468 356" stroke-width="1.35" />
+          <path d="M24 445 C56 432 72 462 52 488 C72 484 86 504 72 526" stroke-width="1.35" />
+          <path d="M516 445 C484 432 468 462 488 488 C468 484 454 504 468 526" stroke-width="1.35" />
+          <!-- Sulur bawah kiri, kanan & tengah -->
+          <path d="M18 742 C16 672 26 605 46 542 C36 592 48 634 76 658" stroke-width="1.75" />
+          <path d="M522 742 C524 672 514 605 494 542 C504 592 492 634 464 658" stroke-width="1.75" />
+          <path d="M18 742 C82 744 142 726 196 688 C154 704 114 700 88 672 C122 678 156 664 176 632" stroke-width="1.8" />
+          <path d="M522 742 C458 744 398 726 344 688 C386 704 426 700 452 672 C418 678 384 664 364 632" stroke-width="1.8" />
+          <path d="M205 736 C236 692 254 676 270 662 C286 676 304 692 335 736" stroke-width="1.65" />
+          <path d="M236 736 C250 706 260 694 270 682 C280 694 290 706 304 736" stroke-width="1.35" />
+        </g>
+        <g fill="url(#filigreeGoldGrad)" fill-opacity="0.82">
+          <circle cx="270" cy="22" r="3.4" />
+          <circle cx="270" cy="676" r="3.6" />
+          <circle cx="24" cy="380" r="2.6" />
+          <circle cx="516" cy="380" r="2.6" />
+          <circle cx="82" cy="68" r="2.4" />
+          <circle cx="458" cy="68" r="2.4" />
+          <circle cx="82" cy="692" r="2.4" />
+          <circle cx="458" cy="692" r="2.4" />
+        </g>
+      </svg>
 
-      <div class="calligraphy-top">
-        <div class="calligraphy-arabic" aria-label="Bismillahirrahmanirrahim">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-        <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
-      </div>
+      <div class="cover-content">
+        <div class="calligraphy-top">
+          <div class="cover-bismillah" aria-label="Bismillahirrahmanirrahim">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+          <svg width="230" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+        </div>
 
-      <div class="cover-kicker">The Wedding Invitation</div>
-      <div class="cover-names">
-        Royhan Althaf Omar
-        <span class="amp">&amp;</span>
-        Fairuz Aulia Humaira
-      </div>
+        <div class="cover-kicker">The Wedding Invitation</div>
+        <div class="cover-names">
+          Royhan Althaf Omar
+          <span class="amp">&amp;</span>
+          Fairuz Aulia Humaira
+        </div>
 
-      <p style="font-size: 0.9rem; color: #e8e1d3;">
-        Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Malang Mirama
-      </p>
+        <p style="font-size: 0.88rem; color: #e8e1d3;">
+          Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
+        </p>
 
-      <div class="guest-box">
-        <div class="guest-label">Kepada Yth.</div>
-        <div class="guest-name" id="coverGuestName">Tamu Undangan</div>
-      </div>
+        <div class="guest-box">
+          <div class="guest-label">Kepada Yth.</div>
+          <div class="guest-name" id="coverGuestName">Tamu Undangan</div>
+        </div>
 
-      <button class="btn-open" id="openInvitationBtn" type="button">
-        <span>&#9993;</span> Buka Undangan
-      </button>
-      <div class="cover-doa">
-        &ldquo;Barakallahu laka wa baraka &lsquo;alaika wa jama&rsquo;a bainakuma fi khair.&rdquo;
+        <button class="btn-open" id="openInvitationBtn" type="button">
+          <span>&#9993;</span> Buka Undangan
+        </button>
+        <div class="cover-doa">
+          &ldquo;Barakallahu laka wa baraka &lsquo;alaika wa jama&rsquo;a bainakuma fi khair.&rdquo;
+        </div>
       </div>
     </div>
   </div>
@@ -516,7 +584,7 @@
         <div class="flourish-bar">
           <svg width="250" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
-        <div class="hero-date">Ahad, 20 Desember 2026 &bull; Grand Mercure Malang Mirama</div>
+        <div class="hero-date">Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang</div>
 
         <div class="countdown" aria-label="Hitung mundur acara">
           <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label">Hari</div></div>
@@ -622,7 +690,12 @@
             <h3>Akad Nikah</h3>
             <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
             <div class="event-detail"><span>Waktu</span> <strong>08.00 WIB &ndash; Selesai</strong></div>
-            <div class="event-detail"><span>Tempat</span> Hotel Grand Mercure Malang Mirama Jl.Raden Panji Suroso No.07, Purwodadi, Kec.Blimbing,Kota Malang Jawa Timur</div>
+            <div class="event-detail"><span>Ruangan</span> <strong>Grand Ballroom</strong></div>
+            <div class="event-detail">
+              <span>Tempat</span>
+              <strong>Hotel Grand Mercure Malang Mirama</strong><br />
+              Jl. Raden Panji Suroso No. 07, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126
+            </div>
           </div>
 
           <div class="event-card">
@@ -631,17 +704,22 @@
             <h3>Resepsi Pernikahan</h3>
             <div class="event-detail"><span>Hari/Tgl</span> <strong>Ahad, 20 Desember 2026</strong></div>
             <div class="event-detail"><span>Waktu</span> <strong>10.00 &ndash; 12.00 WIB</strong></div>
-            <div class="event-detail"><span>Tempat</span> Hotel Grand Mercure Malang Mirama Jl.Raden Panji Suroso No.07, Purwodadi, Kec.Blimbing,Kota Malang Jawa Timur</div>
+            <div class="event-detail"><span>Ruangan</span> <strong>Grand Ballroom</strong></div>
+            <div class="event-detail">
+              <span>Tempat</span>
+              <strong>Hotel Grand Mercure Malang Mirama</strong><br />
+              Jl. Raden Panji Suroso No. 07, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126
+            </div>
           </div>
         </div>
 
         <div class="venue-box">
           <div class="venue-info">
-            <h4>Hotel Mercure Malang</h4>
-            <p>Kota Malang, Jawa Timur &bull; Ahad, 20 Desember 2026</p>
+            <h4>Hotel Grand Mercure Mirama Malang</h4>
+            <p>Ahad, 20 Desember 2026 &bull; Grand Ballroom</p>
           </div>
           <div class="btn-group">
-            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Mercure+Malang" target="_blank" rel="noopener noreferrer">
+            <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Mercure+Mirama+Malang" target="_blank" rel="noopener noreferrer">
               Buka Google Maps
             </a>
             <button class="btn-secondary" id="downloadIcsBtn" type="button">
@@ -719,7 +797,7 @@
 
   <footer>
     <div class="footer-names">Royhan &amp; Fairuz</div>
-    <p>Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah lebih dari cukup bagi kami. Sampai jumpa di Hotel Mercure Malang.</p>
+    <p>Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah lebih dari cukup bagi kami. Sampai jumpa di Hotel Grand Mercure Mirama Malang.</p>
   </footer>
 
   <div class="toast" id="toastBox">Notifikasi</div>
@@ -877,8 +955,8 @@
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Royhan & Fairuz Wedding//ID", "BEGIN:VEVENT",
         "DTSTART:20261220T010000Z", "DTEND:20261220T050000Z",
         "SUMMARY:Pernikahan Royhan Althaf Omar & Fairuz Aulia Humaira",
-        "LOCATION:Hotel Mercure Malang",
-        "DESCRIPTION:Akad Nikah 08.00 WIB & Resepsi 10.00-12.00 WIB di Hotel Mercure Malang.",
+        "LOCATION:Grand Ballroom, Hotel Grand Mercure Malang Mirama, Jl. Raden Panji Suroso No. 07, Purwodadi, Kec. Blimbing, Kota Malang, Jawa Timur 65126",
+        "DESCRIPTION:Akad Nikah 08.00 WIB & Resepsi 10.00-12.00 WIB di Grand Ballroom, Hotel Grand Mercure Malang Mirama.",
         "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
 
@@ -997,7 +1075,7 @@
       const fayFamilyLines = [
         "Keluarga besar Fairuz di Malang ikutan deg-degan sekaligus bahagia banget! Fay, titip Royhan ya—semoga sabarnya makin luas nemenin langkah kalian.",
         "Dari keluarga Fay: akhirnya ya Dek Fairuz ketemu tambatan hatinya. Semoga Royhan bisa jadi sandaran yang hangat dan selalu bikin Fay tersenyum.",
-        "Selamat datang di keluarga besar Fairuz, Bang Roy! Jangan kaget kalau grup keluarga makin rame ngegodain pas akad di Hotel Mercure Malang.",
+        "Selamat datang di keluarga besar Fairuz, Bang Roy! Jangan kaget kalau grup keluarga makin rame ngegodain pas akad di Grand Ballroom.",
         "Keluarga Fay mendoakan semoga rumah tangga kalian selalu dipenuhi rahmah, saling memaafkan, dan kuat menghadapi segala musim kehidupan."
       ];
 
@@ -1014,7 +1092,7 @@
       ];
 
       const banterLines = [
-        "Waduh Roy, status udah mau naik kelas jadi suami—awas kebiasaan nunda atau mode sok cool pas akad di Hotel Mercure Malang langsung di-spill panitia!",
+        "Waduh Roy, status udah mau naik kelas jadi suami—awas kebiasaan nunda atau mode sok cool pas akad di Grand Ballroom langsung di-spill panitia!",
         "Fay, kalau Althaf mulai pasang wajah serius kayak mau pidato atau mode ngebutnya kambuh, langsung senggol pelan aja biar balik ke mode kalem.",
         "Bang Roy, latihan tarik napas dulu sebelum ijab qabul—jangan sampai suara akadnya kalah sama deg-degan satu ruangan yang nungguin!",
         "Eh Al, beneran nih tanggal 20 Desember 2026 udah sah? Kemarin masih dikira tebak-tebakan receh, tau-tau udah nyebar undangan aja!",
@@ -1066,11 +1144,7 @@
 
         const fn = firstNames[(counter * 7) % firstNames.length];
         const ln = lastNames[(counter * 13 + 3) % lastNames.length];
-        let sender = `${fn} ${ln}`;
-        if (usedNames.has(sender)) {
-          sender = `${fn} ${ln} #${counter}`;
-        }
-        usedNames.add(sender);
+        const sender = `${fn} ${ln}`;
 
         const mod = counter % 12;
         let badge, category, text, arabic;
@@ -1088,15 +1162,10 @@
           category = "haru";
           const prayer = variedArabicPrayers[counter % variedArabicPrayers.length];
           arabic = prayer.arabic;
-          const communityTag = counter % 2 === 0 ? " • Surabaya Mengaji" : " • Malang Mengaji";
-          if (counter % 3 === 0) {
-            sender = `${sender}${communityTag}`;
-          }
           text = prayer.text;
         } else if (mod === 3 || mod === 8) {
           badge = "Haru & Doa";
           category = "haru";
-          sender = `Adik-adik Asuhan (${fn})`;
           text = kidsThankYouLines[counter % kidsThankYouLines.length];
         } else {
           badge = "Becanda & Wanti-wanti";
@@ -1213,14 +1282,14 @@
     (function startRandomWishesStream() {
       const intervalsMs = [4200, 6500, 8800, 5600, 10500, 7400, 11500];
       const streamSenders = [
-        "Surabaya Mengaji", "Malang Mengaji", "Adik-adik Asuhan (Raka)", "Keluarga Fay (Nadia)",
+        "Surabaya Mengaji", "Malang Mengaji", "Adik-adik Asuhan", "Keluarga Fay",
         "Rafi Wijaya", "Wulan Hidayat", "Farhan Saputra", "Sari Lestari", "Rizal Maulana",
         "Rahma Rahmawati", "Agung Hakim", "Shelly Permata", "Hafiz Firdaus", "Kirana Kurniawan",
         "Yoga Utami", "Novi Syahputra", "Dion Anggraini", "Indah Nugroho", "Adrian Ramadhan",
         "Laras Safitri", "Satria Wibowo", "Fitri Puspita", "Rendra Gunawan", "Ocha Mardiana",
         "Candra Halim", "Tiara Azizah", "Hafidz Haryanto", "Yuni Salsabila", "Angga Firmansyah",
-        "Keluarga Fay (Dimas)", "Adik-adik Asuhan (Nayla)", "Surabaya Mengaji • Tim Kajian",
-        "Malang Mengaji • Sahabat", "Galih Pratama", "Melly Kusuma", "Bima Hidayat", "Tari Saputra"
+        "Galih Pratama", "Melly Kusuma", "Bima Hidayat", "Tari Saputra", "Naufal Hakim",
+        "Alya Permata", "Citra Firdaus", "Dinda Kurniawan"
       ];
 
       const streamTemplates = [
@@ -1255,12 +1324,12 @@
         {
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
-          text: "Fay, awas kalau Althaf mulai pasang mode sok cool pas akad di Hotel Mercure Malang, langsung kasih kode santai aja biar tetap kalem!"
+          text: "Fay, awas kalau Althaf mulai pasang mode sok cool pas akad di Grand Ballroom, langsung kasih kode santai aja biar tetap kalem!"
         },
         {
           badge: "Becanda & Wanti-wanti",
           category: "becanda",
-          text: "Bang Roy jangan lupa tarik napas sebelum ijab qabul—satu ruangan udah siap nyorakin begitu sah di Hotel Mercure Malang!"
+          text: "Bang Roy jangan lupa tarik napas sebelum ijab qabul—satu ruangan udah siap nyorakin begitu sah di Grand Ballroom!"
         },
         {
           badge: "Becanda & Wanti-wanti",
@@ -1309,10 +1378,9 @@
 
             const sender = streamSenders[senderIdx];
             const tpl = streamTemplates[tplIdx];
-            const displayName = addedCount > streamSenders.length ? `${sender} • #${addedCount}` : sender;
 
             wishesData.unshift({
-              name: displayName,
+              name: sender,
               badge: tpl.badge,
               category: tpl.category,
               text: tpl.text,
