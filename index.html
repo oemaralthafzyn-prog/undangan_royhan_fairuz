@@ -106,10 +106,10 @@
 
     .ornament-corner {
       position: absolute;
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       pointer-events: none;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .ornament-corner.tl { top: 8px; left: 8px; }
     .ornament-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
@@ -263,7 +263,7 @@
       opacity: 0.95;
     }
 
-    /* ================= HALAMAN UTAMA (ALA FOTO REFERENSI) ================= */
+    /* ================= HALAMAN UTAMA ================= */
     .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
     section { padding: 54px 0; }
 
@@ -649,6 +649,12 @@
         <stop offset="100%" stop-color="#fad0c3" />
       </linearGradient>
 
+      <linearGradient id="floralPetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff2ed" />
+        <stop offset="52%" stop-color="#fad0c3" />
+        <stop offset="100%" stop-color="#df8e7b" />
+      </linearGradient>
+
       <linearGradient id="splitLoveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff7d6" />
         <stop offset="48%" stop-color="#f7d882" />
@@ -656,6 +662,24 @@
         <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
 
+      <!-- Bunga mawar / kelopak mekar dekoratif -->
+      <g id="blossomFlower">
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <ellipse cx="8.5" cy="-3" rx="6.5" ry="9" transform="rotate(72 8.5 -3)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <ellipse cx="5.2" cy="7.5" rx="6.5" ry="9" transform="rotate(144 5.2 7.5)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <ellipse cx="-5.2" cy="7.5" rx="6.5" ry="9" transform="rotate(216 -5.2 7.5)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <ellipse cx="-8.5" cy="-3" rx="6.5" ry="9" transform="rotate(288 -8.5 -3)" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <circle cx="0" cy="0" r="4.5" fill="url(#luxeGoldGrad)" stroke="#8b5e14" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="1.6" fill="#fff7d6" />
+      </g>
+
+      <!-- Kuncup bunga kecil -->
+      <g id="smallBud">
+        <path d="M0 -8 C5 -4 6 2 0 7 C-6 2 -5 -4 0 -8 Z" fill="url(#floralPetalGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <path d="M-5 3 C-3 7 3 7 5 3" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.1" stroke-linecap="round" />
+      </g>
+
+      <!-- Rangkaian sulur, daun & bunga -->
       <g id="leafScrollCluster">
         <path d="M18 110 C22 72 48 44 96 24 C74 44 62 64 56 88 C74 68 96 58 124 52 C98 68 80 86 70 112 C56 96 38 98 18 110 Z"
               fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.9" />
@@ -665,25 +689,25 @@
               fill="url(#luxeGoldGrad)" stroke="#9a6d1f" stroke-width="0.85" />
         <path d="M56 76 C68 62 84 60 92 70 C98 78 90 90 78 90 C68 90 62 82 68 74"
               fill="none" stroke="#fff7d6" stroke-width="1.35" stroke-linecap="round" />
-        <circle cx="80" cy="76" r="5" fill="url(#luxeGoldGrad)" stroke="#8b5e14" stroke-width="0.8" />
-        <path d="M128 32 C142 22 158 24 164 34 C154 38 140 38 128 32 Z"
-              fill="url(#goldRoseGrad)" stroke="#9a6d1f" stroke-width="0.75" />
-        <path d="M34 144 C24 158 26 174 36 180 C40 170 40 156 34 144 Z"
-              fill="url(#goldRoseGrad)" stroke="#9a6d1f" stroke-width="0.75" />
+        <use href="#blossomFlower" transform="translate(82, 74) scale(0.92)" />
+        <use href="#blossomFlower" transform="translate(136, 26) scale(0.68)" />
+        <use href="#smallBud" transform="translate(30, 152) scale(0.95)" />
       </g>
 
+      <!-- Sudut kartu dengan aksen bunga -->
       <g id="royalScrollCorner">
         <path d="M6 6 C26 6 44 14 54 28 C40 24 28 28 22 40 C18 28 13 17 6 6 Z" fill="url(#goldRoseGrad)" fill-opacity="0.16" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
         <path d="M6 6 C6 26 14 44 28 54 C24 40 28 28 40 22 C28 18 17 13 6 6 Z" fill="url(#goldRoseGrad)" fill-opacity="0.14" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <circle cx="15" cy="15" r="3.6" fill="none" stroke="#fff7d6" stroke-width="1.1" />
-        <circle cx="15" cy="15" r="1.4" fill="#fad0c3" />
+        <use href="#blossomFlower" transform="translate(17, 17) scale(0.62)" />
       </g>
 
+      <!-- Pembatas tengah dengan bunga mekar -->
       <g id="royalDivider">
-        <path d="M12 15 C48 7 76 23 106 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <path d="M144 15 C174 7 202 23 238 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
-        <polygon points="125,5 136,15 125,25 114,15" fill="rgba(247,216,130,0.1)" stroke="url(#luxeGoldGrad)" stroke-width="1.2" />
-        <circle cx="125" cy="15" r="3.4" fill="#fad0c3" />
+        <path d="M12 15 C48 7 76 23 104 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
+        <path d="M146 15 C174 7 202 23 238 15" fill="none" stroke="url(#luxeGoldGrad)" stroke-width="1.15" />
+        <use href="#smallBud" transform="translate(96, 15) rotate(90) scale(0.75)" />
+        <use href="#smallBud" transform="translate(154, 15) rotate(-90) scale(0.75)" />
+        <use href="#blossomFlower" transform="translate(125, 15) scale(0.78)" />
       </g>
 
       <g id="loveAmpFrame">
@@ -710,12 +734,14 @@
 
         <g transform="translate(310, 4) scale(1.05)"><use href="#leafScrollCluster" /></g>
         <g transform="translate(208, 756) scale(-1.05, -1.05)"><use href="#leafScrollCluster" /></g>
+        <use href="#blossomFlower" transform="translate(52, 690) scale(0.95)" />
+        <use href="#blossomFlower" transform="translate(468, 72) scale(0.95)" />
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
           <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="204" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <svg width="212" height="26" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker" data-i18n="coverKicker">Undangan Pernikahan</div>
@@ -772,12 +798,14 @@
 
             <g transform="translate(530, 0) scale(1.15)"><use href="#leafScrollCluster" /></g>
             <g transform="translate(230, 540) scale(-1.15, -1.15)"><use href="#leafScrollCluster" /></g>
+            <use href="#blossomFlower" transform="translate(66, 480) scale(1.05)" />
+            <use href="#blossomFlower" transform="translate(692, 64) scale(1.05)" />
           </svg>
 
           <div class="hero-inner-content">
             <div class="calligraphy-top">
               <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-              <svg width="240" height="28" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+              <svg width="248" height="30" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
             </div>
 
             <div class="hero-sub" data-i18n="heroTogether">Bersama Keluarga Besar</div>
@@ -812,8 +840,8 @@
     <section id="musik" style="padding-top: 34px; padding-bottom: 12px;">
       <div class="container">
         <div class="music-card">
-          <svg class="ornament-corner tl" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-          <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
+          <svg class="ornament-corner tl" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
+          <svg class="ornament-corner tr" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
 
           <div class="music-header">
             <div>
@@ -859,16 +887,16 @@
 
         <div class="couple-grid">
           <div class="couple-card">
-            <svg class="ornament-corner tl" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-            <svg class="ornament-corner br" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner tl" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner br" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
             <div class="couple-role" data-i18n="groomRole">Mempelai Pria</div>
             <div class="couple-name">Royhan Althaf Omar</div>
             <p class="couple-parents"><span data-i18n="sonOf">Putra dari</span><br /><strong>Bpk. Alm. Omar Farooq Hashmi</strong></p>
           </div>
 
           <div class="couple-card">
-            <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
-            <svg class="ornament-corner bl" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner tr" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner bl" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
             <div class="couple-role" data-i18n="brideRole">Mempelai Wanita</div>
             <div class="couple-name">Fairuz Aulia Humaira</div>
             <p class="couple-parents"><span data-i18n="daughterOf">Putri dari</span><br /><strong>Bpk. M. Agung Nugroho</strong></p>
@@ -902,7 +930,7 @@
 
         <div class="event-grid">
           <div class="event-card">
-            <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner tr" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
             <div class="event-badge" data-i18n="akadBadge">Prosesi Sakral</div>
             <h3 data-i18n="akadTitle">Akad Nikah</h3>
             <div class="event-detail"><span data-i18n="lblDate">Hari/Tgl</span> <strong data-i18n="dateFull">Ahad, 20 Desember 2026</strong></div>
@@ -916,7 +944,7 @@
           </div>
 
           <div class="event-card">
-            <svg class="ornament-corner tr" viewBox="0 0 74 74"><use href="#royalScrollCorner" /></svg>
+            <svg class="ornament-corner tr" viewBox="0 0 78 78"><use href="#royalScrollCorner" /></svg>
             <div class="event-badge">Walimatul &lsquo;Ursy <span class="arabic-inline" dir="rtl">&#1608;&#1648;&#1604;&#1616;&#1610;&#1618;&#1605;&#1614;&#1577;&#1615; &#1575;&#1604;&#1618;&#1593;&#1615;&#1585;&#1618;&#1587;&#1616;</span></div>
             <h3 data-i18n="receptionTitle">Resepsi Pernikahan</h3>
             <div class="event-detail"><span data-i18n="lblDate">Hari/Tgl</span> <strong data-i18n="dateFull">Ahad, 20 Desember 2026</strong></div>
@@ -1401,7 +1429,6 @@
       text: "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     };
 
-    // Anak kantor & supervisor (termasuk saksi & penasaran nuansa pernikahan orang Pakistan)
     const OFFICE_AND_SUPERVISOR_WISHES = [
       {
         name: "Rizky Pratama",
@@ -1435,7 +1462,6 @@
       }
     ];
 
-    // Gaya lu-gue teman kantor cabang Jakarta & circle Jakarta
     const JAKARTA_LU_GUE_WISHES = [
       {
         name: "Kevin Saputra",
@@ -1469,7 +1495,6 @@
       }
     ];
 
-    // Campuran bahasa & logat Jawa (Surabaya–Malang)
     const JAVANESE_DIALECT_WISHES = [
       {
         name: "Cak Yanto",
@@ -1503,7 +1528,6 @@
       }
     ];
 
-    // Nama asing berbahasa Inggris: kenal Roy dari pekerjaan travel luar negeri, masing-masing muncul sekali
     const OVERSEAS_TRAVEL_ENGLISH_WISHES = [
       {
         name: "Liam Bennett",
@@ -1685,50 +1709,44 @@
       { badge: "Becanda & Wanti-wanti", category: "becanda", text: "Jangan lupa sisain jatah foto bareng sirkel sebelum rombongan tamu menyerbu ke area prasmanan di Grand Ballroom ya!" }
     ];
 
-    const FIRST_NAMES = [
-      "Adit", "Afiq", "Agus", "Aini", "Ajeng", "Akbar", "Aldi", "Alia", "Alif", "Amalia",
-      "Anas", "Andi", "Anggi", "Anis", "Arfan", "Arini", "Arman", "Asri", "Astri", "Atta",
-      "Aulia", "Azhar", "Aziz", "Bahrul", "Bambang", "Bara", "Basri", "Bayu", "Bela", "Benny",
-      "Bintang", "Budi", "Cahya", "Cakra", "Candra", "Carissa", "Chandra", "Citra", "Daffa", "Dahlia",
-      "Danang", "Dani", "Danu", "Darryl", "Davin", "Dea", "Dedi", "Defi", "Denny", "Desi",
-      "Desti", "Deva", "Devi", "Dewi", "Dhea", "Dhika", "Diah", "Dian", "Didik", "Dimas",
-      "Dini", "Dion", "Dita", "Doni", "Dwi", "Dyah", "Edo", "Eka", "Eko", "Elisa",
-      "Ella", "Elsa", "Elvira", "Emil", "Endah", "Eni", "Erick", "Erika", "Erlangga", "Ersa",
-      "Erwin", "Esti", "Eva", "Evan", "Fadhil", "Fadli", "Fahmi", "Faisal", "Fajar", "Fakhri",
-      "Fanny", "Farah", "Farhan", "Farid", "Faris", "Fariz", "Fathur", "Fauzan", "Fauzi", "Febri",
-      "Fendi", "Fera", "Ferdi", "Ferdy", "Feri", "Fian", "Fikri", "Fina", "Firda", "Firdaus",
-      "Fitra", "Fitri", "Frans", "Fredi", "Fuad", "Gading", "Galang", "Galih", "Gama", "Gani",
-      "Genta", "Ghani", "Ghazi", "Ghea", "Gilang", "Gina", "Gita", "Guntur", "Habib", "Habibi",
-      "Hadi", "Hadid", "Hafiz", "Hafizh", "Haikal", "Hakim", "Halim", "Hana", "Hanif", "Hanifa",
-      "Hani", "Haris", "Harits", "Harris", "Hasan", "Hasbi", "Hasna", "Hendra", "Heni", "Herdi",
-      "Heri", "Herman", "Hilda", "Hilman", "Hilmi", "Hisyam", "Husain", "Husni", "Ihsan", "Irfan",
-      "Ismail", "Ivan", "Iwan", "Jaka", "Jamal", "Jasmin", "Jihan", "Joko", "Julian", "Kamal",
-      "Karina", "Kartika", "Kevin", "Khairul", "Kiki", "Kirana", "Kresna", "Krisna", "Laila", "Laksono",
-      "Laras", "Lestari", "Lia", "Lina", "Linda", "Lintang", "Lisa", "Lutfi", "Luthfi", "Mahmud",
-      "Malik", "Marcell", "Maria", "Marisa", "Martha", "Maulana", "Maya", "Mega", "Melani", "Melati",
-      "Mila", "Mira", "Mita", "Mohamad", "Monica", "Muhammad", "Mulyadi", "Murni", "Mustofa", "Nabila",
-      "Nada", "Nadia", "Nafisa", "Nailah", "Najwa", "Nanda", "Naufal", "Nina", "Nindya", "Nisa",
-      "Novi", "Novita", "Nugroho", "Nur", "Nurul", "Octavia", "Okta", "Oki", "Omar", "Ovi",
-      "Pandu", "Panji", "Paramita", "Pasha", "Permata", "Pratama", "Prima", "Putra", "Putri", "Qori",
-      "Raden", "Rafiq", "Rahma", "Rahmad", "Rahmat", "Raihan", "Raka", "Ramadhan", "Rani", "Rasyid"
-    ];
-
-    const LAST_NAMES = [
-      "Abdullah", "Adnan", "Affandi", "Agustina", "Ahmad", "Aji", "Akbar", "Alam", "Alamsyah", "Ali",
-      "Alim", "Amalia", "Amin", "Amir", "Ananda", "Andika", "Andri", "Anggara", "Anggraini", "Anwar",
-      "Ardiansyah", "Arianto", "Arief", "Arifin", "Ariyanto", "Arman", "Arsyad", "Arya", "Assegaf", "Astuti",
-      "Aulia", "Azhar", "Aziz", "Az Zahra", "Bachtiar", "Bagaskara", "Bahri", "Bakri", "Basyir", "Bayu",
-      "Budi", "Budiman", "Cahyani", "Cahyo", "Chandra", "Chairunnisa", "Darmawan", "Darwis", "Dewi", "Dharma",
-      "Dimas", "Dwi", "Effendi", "Eka", "Ekawati", "Fadilah", "Fadli", "Fahmi", "Faisal", "Fajar",
-      "Fakhri", "Farhan", "Farid", "Fathoni", "Fauzan", "Fauzi", "Febrian", "Febrianti", "Firdaus", "Firmansyah",
-      "Fitri", "Fitriani", "Gani", "Ghani", "Gilang", "Gunawan", "Habibi", "Hadikusuma", "Hafiz", "Hakim",
-      "Halim", "Hamzah", "Hanafi", "Handayani", "Handoko", "Harahap", "Hardiansyah", "Hariyanto", "Harjanto", "Harmoko",
-      "Hartono", "Haryanto", "Haryono", "Hasanah", "Hasibuan", "Hidayat", "Hidayatullah", "Hilmi", "Husna", "Hutabarat",
-      "Ibrahim", "Idris", "Irawan", "Iskandar", "Ismail", "Jalil", "Jaya", "Jayanti", "Junaidi", "Kartika",
-      "Kurnia", "Kurniawan", "Kurniawati", "Kusuma", "Kusumah", "Lestari", "Lubis", "Lutfi", "Mahardika", "Mahendra",
-      "Mahmud", "Majid", "Malahayati", "Malik", "Mangkunegara", "Mansur", "Marbun", "Mardiana", "Marpaung", "Maulana",
-      "Maulida", "Megawati", "Mulyadi", "Mulyana", "Mulyono", "Mustofa", "Nabila", "Nafisah", "Nasution", "Nugraha",
-      "Nugroho", "Nuraini", "Nurfadilah", "Nurhadi", "Nurhayati", "Nurlaila", "Octaviani", "Pamungkas", "Pangestu", "Permana"
+    // Daftar nama lengkap utuh & wajar (tidak diacak silang nama depan-belakang, dan setiap nama muncul hanya 1x)
+    const FULL_UNIQUE_NAMES = [
+      "Aditia Pratama", "Afiq Rahman", "Agung Santoso", "Aini Zahra", "Ajeng Kusuma", "Akbar Wijaya", "Aldi Saputra", "Alia Maharani", "Alif Hidayat", "Amalia Putri",
+      "Anas Maulana", "Andi Nugroho", "Anggi Permata", "Anis Rahmawati", "Arfan Hakim", "Arini Lestari", "Arman Siregar", "Asri Wulandari", "Astri Anggraini", "Atta Ramadhan",
+      "Aulia Safitri", "Azhar Malik", "Aziz Kurniawan", "Bahrul Ulum", "Bambang Sudarsono", "Bara Pratama", "Basri Abdullah", "Bayu Setiawan", "Bela Kartika", "Benny Gunawan",
+      "Bintang Pratama", "Budi Hartono", "Cahya Ningsih", "Cakra Wardana", "Candra Kirana", "Carissa Amelia", "Chandra Wijaya", "Citra Dewi", "Daffa Alvaro", "Dahlia Oktaviani",
+      "Danang Prabowo", "Dani Firmansyah", "Danu Ardiansyah", "Darryl Pratama", "Davin Kurnia", "Dea Ananda", "Dedi Mulyadi", "Defi Rahma", "Denny Cahyono", "Desi Ratnasari",
+      "Desti Wahyuni", "Deva Mahendra", "Devi Novita", "Dewi Sartika", "Dhea Kirana", "Dhika Pratama", "Diah Puspita", "Dian Cahyani", "Didik Susanto", "Dimas Prakoso",
+      "Dini Melani", "Dion Saputra", "Dita Permatasari", "Doni Kurniawan", "Dwi Utami", "Dyah Ayuningtyas", "Edo Ramadhan", "Eka Febrianti", "Eko Prasetyo", "Elisa Putri",
+      "Ella Nurhayati", "Elsa Oktavia", "Elvira Damayanti", "Emil Salim", "Endah Sulistyowati", "Eni Mardiana", "Erick Wijaya", "Erika Safira", "Erlangga Putra", "Ersa Maulida",
+      "Erwin Haryanto", "Esti Rahayu", "Eva Mariana", "Evan Pratama", "Fadhil Muhammad", "Fadliansyah Putra", "Fahmi Idris", "Faisal Akbar", "Fajar Sidik", "Fakhri Alamsyah",
+      "Fanny Oktaviani", "Farah Salsabila", "Farhan Rizki", "Farid Wajdi", "Faris Maulana", "Fariz Hakim", "Fathur Rohman", "Fauzan Azima", "Fauzi Rahman", "Febri Kurniawan",
+      "Fendi Pratama", "Fera Yuliana", "Ferdiansyah Putra", "Ferdy Setiawan", "Feri Irawan", "Fian Nugraha", "Fikri Haikal", "Fina Amelia", "Firda Kusuma", "Firdaus Akbar",
+      "Fitra Ramadhan", "Fitri Handayani", "Fransiskus Xaverius", "Fredi Kurniawan", "Fuad Hasan", "Gading Mahesa", "Galang Samudra", "Galih Rakasiwi", "Gama Putra", "Gani Wijaya",
+      "Genta Pratama", "Ghani Ramadhan", "Ghazi Althaf", "Ghea Indrawari", "Gilang Ramadhan", "Gina Oktaviani", "Gita Pertiwi", "Guntur Prakoso", "Habibie Rahman", "Habibi Abdullah",
+      "Hadi Susilo", "Hadid Pratama", "Hafiz Maulana", "Hafizh Alim", "Haikal Azizi", "Hakim Nasution", "Halim Perdana", "Hana Pertiwi", "Hanif Fadhilah", "Hanifa Azzahra",
+      "Hani Wijaya", "Haris Munandar", "Harits Pratama", "Harris Setiawan", "Hasan Basri", "Hasbi Assiddiqi", "Hasna Kamila", "Hendra Gunawan", "Heni Purwati", "Herdiansyah Putra",
+      "Heri Santoso", "Herman Efendi", "Hilda Nurul", "Hilman Syah", "Hilmi Farhan", "Hisyam Alwi", "Husain Umar", "Husni Mubarak", "Ihsan Kamil", "Irfan Hakim",
+      "Ismail Marzuki", "Ivan Gunawan", "Iwan Setiawan", "Jaka Sembada", "Jamaludin Malik", "Jasmin Azzahra", "Jihan Fahira", "Joko Widodo", "Julian Pratama", "Kamaludin Yusuf",
+      "Karina Putri", "Kartika Sari", "Kevin Ardiansyah", "Khairul Anam", "Kiki Amalia", "Kirana Larasati", "Kresna Bayu", "Krisna Murti", "Laila Sari", "Laksono Putra",
+      "Larasati Dewi", "Lestari Wulandari", "Lia Marlina", "Lina Herlina", "Linda Kusuma", "Lintang Prameswari", "Lisa Anggraini", "Lutfi Hakim", "Luthfi Ramadhan", "Mahmud Yunus",
+      "Malik Ibrahim", "Marcell Siahaan", "Maria Ulfah", "Marisa Putri", "Martha Christina", "Maulana Yusuf", "Maya Sari", "Mega Puspita", "Melani Putri", "Melati Ayu",
+      "Mila Karmila", "Mira Santika", "Mita Wulandari", "Mohamad Hatta", "Monica Putri", "Muhammad Iqbal", "Mulyadi Santoso", "Murni Rahayu", "Mustofa Kamil", "Nabila Syakieb",
+      "Nada Salsabila", "Nadia Maulida", "Nafisa Putri", "Nailah Zahra", "Najwa Shihab", "Nanda Pratama", "Naufal Zaki", "Nina Zatulini", "Nindya Kusuma", "Nisa Khoirunnisa",
+      "Novi Andriani", "Novita Sari", "Nugroho Adi", "Nurul Huda", "Octavia Putri", "Okta Pratama", "Oki Setiana", "Omar Bakri", "Ovi Sovianti", "Pandu Winata",
+      "Panji Gumilang", "Paramita Rusady", "Pasha Ungu", "Permata Sari", "Raka Pratama", "Prima Kusuma", "Putra Mahendra", "Putri Ayuningtyas", "Qori Sandioriva", "Raden Saleh",
+      "Rafiq Hakim", "Rahma Azalia", "Rahmad Hidayat", "Rahmat Efendi", "Raihan Maulana", "Ramadhan Putra", "Rani Maharani", "Rasyid Ridho", "Rendy Pratama", "Resa Octavia",
+      "Restu Sinulingga", "Reza Rahadian", "Rian D'Masiv", "Rika Amelia", "Rina Nose", "Rini Wulandari", "Rio Dewanto", "Risa Saraswati", "Riska Amelia", "Robby Purba",
+      "Roni Setiawan", "Rosa Meldianti", "Rosalina Putri", "Rudi Hartono", "Ruslan Abdul", "Sabrina Chairunnisa", "Salsa Sabilillah", "Salwa Nabila", "Sandiaga Uno", "Santi Kusuma",
+      "Sari Mutiara", "Satria Baja", "Sefira Putri", "Sekar Ayu", "Selvia Putri", "Septian Dwi", "Shafa Marwah", "Shania Twain", "Sherina Munaf", "Shinta Dewi",
+      "Sigit Purnomo", "Silvia Sari", "Siska Kohl", "Sofyan Tsauri", "Sri Mulyani", "Stefan William", "Suci Rahayu", "Suherman Putra", "Surya Saputra", "Susi Pudjiastuti",
+      "Syahrini Putri", "Syarif Hidayatullah", "Tania Putri", "Taufiq Hidayat", "Teguh Santoso", "Tia Ivanka", "Tika Pangabean", "Tiara Andini", "Tommy Kurniawan", "Tri Utami",
+      "Tulus Prabowo", "Udin Sedunia", "Ulfa Damayanti", "Umar Kayam", "Usman Bin Affan", "Utami Dewi", "Vanya Larissa", "Vera Louisa", "Vicky Prasetyo", "Vina Panduwinata",
+      "Vita Alvia", "Wahyu Hidayat", "Wanda Hamidah", "Wawan Kurniawan", "Weni Wahyuni", "Widya Ningrum", "Wina Natalia", "Windy Yunita", "Wisnu Wardhana", "Wulan Guritno",
+      "Yanti Kusuma", "Yayan Ruhiyan", "Yenni Wahid", "Yogi Pratama", "Yola Octavia", "Yoseph Anggi", "Yosua Hutabarat", "Yuda Pratama", "Yudi Latif", "Yuli Rachmawati",
+      "Yulia Rahma", "Yuni Shara", "Yusuf Mansur", "Zaenal Abidin", "Zahra Putri", "Zainal Arifin", "Zaki Mubarak", "Zaskia Gotik", "Zebra Pratama", "Zelda Putri",
+      "Zidan Maulana", "Zihan Putri", "Zikri Daulay", "Zoya Amirin", "Zulfa Maharani", "Zulkifli Hasan", "Abimanyu Putra", "Achmad Zaini", "Adinda Azani", "Afgan Syahreza",
+      "Agatha Pricilla", "Ahmad Dhani", "Aisyah Aqilah", "Ajil Ditto", "Akmal Maulana", "Al Ghazali", "Aldi Taher", "Alexa Key", "Aliando Syarief", "Alika Islamadina"
     ];
 
     const ARABIC_PRAYERS = [
@@ -1750,7 +1768,6 @@
       }
     ];
 
-    // Kumpulan frasa penutup variatif yang hanya dipakai satu kali per item (tidak di-loop ulang)
     const ONE_TIME_CLOSINGS = [
       "Mugi-mugi tansah pinaringan berkah lan rahmat.",
       "Ikut mendoakan dari jauh semoga lancar sampai hari H.",
@@ -1783,30 +1800,26 @@
       return copy;
     }
 
-    // Membangun item unik tanpa cycle looping: tiap nama unik sekali, dan jika ada nama jarang (maks 3x) jaraknya sangat jauh
+    // Setiap nama utuh tampil tepat sekali (tidak diacak silang depan-belakang, tidak berulang)
     const allUniquePool = (() => {
       const reservedNames = new Set(PROGRAMMED_WISHES.map((w) => w.name.toLowerCase()));
-      const uniqueNames = [];
       const seenNames = new Set();
+      const cleanNames = [];
 
-      for (let i = 0; i < FIRST_NAMES.length; i++) {
-        for (let j = 0; j < LAST_NAMES.length; j++) {
-          const candidate = `${FIRST_NAMES[i]} ${LAST_NAMES[j]}`;
-          const key = candidate.toLowerCase();
-          if (!reservedNames.has(key) && !seenNames.has(key)) {
-            seenNames.add(key);
-            uniqueNames.push(candidate);
-          }
+      for (const fullName of FULL_UNIQUE_NAMES) {
+        const key = fullName.trim().toLowerCase();
+        if (!reservedNames.has(key) && !seenNames.has(key)) {
+          seenNames.add(key);
+          cleanNames.push(fullName.trim());
         }
       }
 
-      const shuffledNames = shuffleOnce(uniqueNames);
       const shuffledStories = shuffleOnce(INDIVIDUAL_STORIES);
       const shuffledClosings = shuffleOnce(ONE_TIME_CLOSINGS);
       const pool = [];
 
-      for (let n = 0; n < shuffledNames.length; n++) {
-        const sender = shuffledNames[n];
+      for (let n = 0; n < cleanNames.length; n++) {
+        const sender = cleanNames[n];
         const closing = n < shuffledClosings.length ? ` ${shuffledClosings[n]}` : "";
 
         if (n % 10 === 0) {
@@ -1829,39 +1842,15 @@
         }
       }
 
-      // Sisipkan maksimal 3 kemunculan untuk 1 nama dengan jarak sangat jauh (>550 item) tanpa loop
-      if (pool.length > 1400) {
-        pool.splice(220, 0, {
-          name: "Raka Pratama",
-          badge: "Haru & Doa",
-          category: "haru",
-          text: "Dari jauh kami mendoakan semoga Royhan dan Fairuz selalu rukun dan diberikan ketenangan hati."
-        });
-        pool.splice(820, 0, {
-          name: "Raka Pratama",
-          badge: "Becanda & Wanti-wanti",
-          category: "becanda",
-          text: "Catatan iseng dari jauh: jangan lupa nikmati sarapan santai bareng dan tetap saling ngobrol nyambung."
-        });
-        pool.splice(1380, 0, {
-          name: "Raka Pratama",
-          badge: "Haru & Doa",
-          category: "haru",
-          text: "Sekali lagi turut bersukacita untuk hari pernikahan Royhan dan Fairuz di Malang."
-        });
-      }
-
-      return shuffleOnce(pool.slice(0, 1200)).concat(pool.slice(1200));
+      return shuffleOnce(pool);
     })();
 
-    const initialCount = Math.min(1500, PROGRAMMED_WISHES.length + allUniquePool.length);
     const wishesData = [
       ...PROGRAMMED_WISHES,
-      ...allUniquePool.slice(0, initialCount - PROGRAMMED_WISHES.length)
+      ...allUniquePool.slice(0, 120)
     ];
 
-    // Antrean live stream terpisah dan hanya diambil sekali pakai (habis = berhenti, tanpa loop)
-    const liveStreamQueue = allUniquePool.slice(initialCount - PROGRAMMED_WISHES.length);
+    const liveStreamQueue = allUniquePool.slice(120);
 
     function normalizeSequence(list) {
       const cleaned = list.filter((w) => !w.isJaehanReaction);
@@ -1999,16 +1988,15 @@
       showToast(UI_TEXT[currentLang].rsvpToast);
     });
 
-    // Stream sekali pakai tanpa looping: setiap item unik diambil sekali lalu dihapus dari antrean
     (function startOnceOnlyWishesStream() {
-      const intervalsMs = [3800, 5200, 6900, 4600, 8200, 6100];
+      const intervalsMs = [4000, 5600, 7200, 4800, 8400, 6200];
 
       function scheduleNextWish() {
-        if (liveStreamQueue.length === 0 || wishesData.length >= 2000) return;
+        if (liveStreamQueue.length === 0) return;
 
         const chosenMs = intervalsMs[Math.floor(Math.random() * intervalsMs.length)];
         setTimeout(() => {
-          if (liveStreamQueue.length === 0 || wishesData.length >= 2000) return;
+          if (liveStreamQueue.length === 0) return;
 
           if (currentSearch.trim() === "" && currentPage === 1) {
             const nextUniqueWish = liveStreamQueue.shift();
