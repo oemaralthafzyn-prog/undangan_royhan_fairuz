@@ -116,7 +116,7 @@
     '.amp-mark{width:64px;height:64px}.hero-amp-love .amp-mark{width:78px;height:78px}',
     '.name-royhan,.name-fairuz{font-size:clamp(2.3rem,9.5vw,3.2rem)!important}',
     '.hero-royhan,.hero-fairuz{font-size:clamp(2.6rem,10vw,4.2rem)!important}',
-    '.cover-doa{color:#e6c978!important;padding-left:calc(var(--orn)*.55)!important;text-align:right}'
+    '.cover-doa{color:#e6c978!important;text-align:center!important;padding:0 18px!important}'
   ].join('\n');
 
   function init() {
@@ -126,6 +126,10 @@
     document.body.insertAdjacentHTML('afterbegin', DEFS);
     var c = document.querySelector('.cover-inner');
     var h = document.querySelector('.hero-frame-wrap');
+    var nm = {'.name-royhan,.hero-royhan': 'Royhan Althaf<br>Omar', '.name-fairuz,.hero-fairuz': 'Fairuz Aulia<br>Humaira'};
+    Object.keys(nm).forEach(function (q) {
+      document.querySelectorAll(q).forEach(function (el) { el.innerHTML = nm[q]; });
+    });
     var am = document.querySelectorAll('.amp-love,.hero-amp-love');
     for (var k = 0; k < am.length; k++) am[k].innerHTML = AMP;
     if (c) c.prepend(frame());
