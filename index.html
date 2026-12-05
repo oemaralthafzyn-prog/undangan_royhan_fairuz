@@ -78,13 +78,13 @@
 
     .cover-inner {
       position: relative;
-      max-width: 490px;
+      max-width: 480px;
       width: 100%;
-      padding: 46px 34px 44px;
+      padding: 44px 36px 40px;
       border-radius: 14px;
       box-shadow: 0 30px 76px rgba(0, 0, 0, 0.75);
       background:
-        radial-gradient(ellipse at 50% 42%, rgba(12, 58, 44, 0.34) 0%, rgba(3, 21, 15, 0.96) 78%),
+        radial-gradient(ellipse at 50% 45%, rgba(12, 58, 44, 0.32) 0%, rgba(3, 21, 15, 0.96) 80%),
         linear-gradient(180deg, #062c20 0%, #02150f 100%);
       overflow: hidden;
     }
@@ -126,9 +126,9 @@
 
     .arabic-basmala {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.52rem, 3.9vw, 2.08rem);
+      font-size: clamp(1.5rem, 3.8vw, 2.02rem);
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 1.58;
       padding: 2px 10px;
       background: linear-gradient(180deg, #fffdf5 0%, var(--gold-bright) 52%, var(--gold) 100%);
       -webkit-background-clip: text;
@@ -146,23 +146,23 @@
 
     .cover-kicker {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #f4ebd9;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cover-names {
       font-family: 'Great Vibes', cursive;
       line-height: 1.12;
-      margin: 2px 0 10px;
+      margin: 2px 0 8px;
     }
 
     .name-royhan {
       display: block;
-      font-size: clamp(2.4rem, 6.2vw, 3.45rem);
+      font-size: clamp(2.35rem, 6vw, 3.35rem);
       background: linear-gradient(180deg, var(--gold-shimmer) 0%, var(--gold-bright) 58%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -171,7 +171,7 @@
 
     .name-fairuz {
       display: block;
-      font-size: clamp(2.4rem, 6.2vw, 3.45rem);
+      font-size: clamp(2.35rem, 6vw, 3.35rem);
       background: linear-gradient(180deg, var(--rosegold-shimmer) 0%, var(--rosegold-light) 55%, var(--rosegold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -183,11 +183,11 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      width: 62px;
-      height: 48px;
+      width: 60px;
+      height: 46px;
       margin: 2px auto;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.68rem;
+      font-size: 1.62rem;
       font-weight: 700;
       background: linear-gradient(
         180deg,
@@ -216,16 +216,16 @@
     }
 
     .guest-box {
-      background: rgba(4, 21, 15, 0.9);
+      background: rgba(4, 21, 15, 0.92);
       border: 1.25px solid rgba(248, 218, 132, 0.58);
       border-radius: 16px;
-      padding: 11px 18px;
-      margin: 12px auto 14px;
-      max-width: 310px;
+      padding: 10px 16px;
+      margin: 10px auto 12px;
+      max-width: 280px;
     }
 
-    .guest-label { font-size: 0.78rem; color: #ece5d5; margin-bottom: 3px; }
-    .guest-name { font-size: 1.12rem; font-weight: 700; color: var(--gold-bright); }
+    .guest-label { font-size: 0.76rem; color: #ece5d5; margin-bottom: 2px; }
+    .guest-name { font-size: 1.08rem; font-weight: 700; color: var(--gold-bright); }
 
     .btn-open {
       position: relative;
@@ -237,10 +237,10 @@
       background: linear-gradient(135deg, var(--gold-shimmer) 0%, var(--gold-bright) 52%, var(--rosegold-light) 100%);
       color: #05231b;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       border: 1px solid rgba(255, 248, 216, 0.85);
       border-radius: 999px;
-      padding: 11px 26px;
+      padding: 10px 24px;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
@@ -256,8 +256,8 @@
     .cover-doa {
       font-family: 'Cormorant Garamond', serif;
       margin-top: 12px;
-      padding: 0 26px;
-      font-size: 0.94rem;
+      padding: 0 18px;
+      font-size: 0.9rem;
       font-style: italic;
       color: #f2ece0;
       opacity: 0.96;
@@ -285,7 +285,7 @@
       position: relative;
       max-width: 760px;
       margin: 0 auto;
-      padding: 36px 24px 28px;
+      padding: 40px 28px 34px;
     }
 
     .hero-border-svg {
@@ -636,13 +636,12 @@
 <body>
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
-      <linearGradient id="foilGoldGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <linearGradient id="foilGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#87560d" />
-        <stop offset="20%" stop-color="#e3b148" />
-        <stop offset="46%" stop-color="#fff8d6" />
-        <stop offset="68%" stop-color="#cf9932" />
-        <stop offset="88%" stop-color="#fbe092" />
-        <stop offset="100%" stop-color="#9e6914" />
+        <stop offset="22%" stop-color="#e3b148" />
+        <stop offset="48%" stop-color="#fff8d6" />
+        <stop offset="72%" stop-color="#cf9932" />
+        <stop offset="100%" stop-color="#fbe092" />
       </linearGradient>
 
       <linearGradient id="leafHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -658,43 +657,29 @@
         <stop offset="100%" stop-color="#df8e7b" />
       </linearGradient>
 
-      <!-- Ornamen sulur & dedaunan emas yang padat dan berlapis (ala referensi) -->
-      <g id="denseBaroqueFiligree">
-        <!-- Lapisan daun & sulur belakang yang rapat -->
-        <path d="M22 215 C16 175 28 134 58 104 C44 134 44 166 54 196 C70 156 102 126 144 108 C114 138 96 172 90 210 C72 192 48 196 22 215 Z"
+      <!-- Sudut kanan-atas: sulur & daun membentuk siku pojok, lalu berlanjut ke garis lurus bawah/kanan -->
+      <g id="cornerTopRightFiligree">
+        <!-- Sulur & dedaunan utama di pojok kanan atas -->
+        <path d="M18 14 C56 12 96 22 128 42 C104 38 82 44 64 58 C96 52 128 64 152 90 C124 84 98 92 78 112 C68 94 52 84 32 82 C44 62 42 38 18 14 Z"
               fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.9" />
-        <path d="M58 104 C84 62 126 32 182 18 C144 42 118 72 102 112 C86 102 72 100 58 104 Z"
-              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.9" />
-        <path d="M114 64 C142 32 178 14 224 8 C192 26 168 48 148 78 Z"
-              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.85" />
-        <path d="M166 36 C192 16 220 6 250 4 C224 18 202 34 184 54 Z"
-              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
-
-        <!-- Gugus daun runcing di bagian tengah & bawah sulur -->
-        <path d="M28 198 C12 182 8 156 18 132 C22 156 32 174 48 186 Z"
-              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
-        <path d="M44 166 C30 144 30 116 44 92 C46 118 54 138 68 154 Z"
-              fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.8" />
-        <path d="M74 132 C62 108 66 80 84 58 C84 84 92 104 104 120 Z"
-              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
-        <path d="M108 98 C100 72 108 46 128 28 C126 52 132 72 142 88 Z"
+        <path d="M148 16 C168 38 178 68 182 104 C168 78 152 60 132 48 C138 34 142 24 148 16 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.85" />
+        <path d="M168 52 C180 78 184 110 182 146 C172 118 160 96 146 78 Z"
               fill="url(#foilGoldGrad)" stroke="#6e4408" stroke-width="0.8" />
 
-        <!-- Sulur melingkar (scrolls) yang rapat -->
-        <path d="M62 174 C76 154 102 152 114 168 C124 182 110 202 90 198 C76 196 72 180 82 170 C88 164 98 166 100 174"
-              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="2.1" stroke-linecap="round" />
-        <path d="M106 122 C122 102 148 100 160 114 C168 126 156 144 138 140 C126 138 124 124 132 116"
-              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.9" stroke-linecap="round" />
-        <path d="M148 76 C164 56 188 54 198 66 C206 76 196 92 180 88"
-              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.75" stroke-linecap="round" />
-        <path d="M36 218 C24 230 26 248 40 254 C52 258 62 246 56 234"
-              fill="none" stroke="url(#leafHighlightGrad)" stroke-width="1.7" stroke-linecap="round" />
+        <!-- Daun & gulungan sulur kecil di sepanjang siku -->
+        <path d="M54 22 C76 16 100 22 118 34 C96 34 78 40 64 50 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
+        <path d="M158 92 C166 112 168 134 162 154 C154 132 146 114 138 100 Z"
+              fill="url(#leafHighlightGrad)" stroke="#6e4408" stroke-width="0.8" />
+        <path d="M88 52 C104 42 122 46 130 58 C136 68 124 80 110 76 C100 74 98 62 106 56"
+              fill="none" stroke="#fffef2" stroke-width="1.65" stroke-linecap="round" />
+        <path d="M126 86 C138 98 138 116 126 124 C116 130 104 120 108 106"
+              fill="none" stroke="#fffef2" stroke-width="1.5" stroke-linecap="round" />
 
-        <!-- Garis kilau & urat daun halus -->
-        <path d="M46 188 C68 152 106 112 162 66"
-              fill="none" stroke="#fffef2" stroke-width="1.15" stroke-linecap="round" opacity="0.85" />
-        <path d="M84 118 C114 82 152 48 198 20"
-              fill="none" stroke="#fffef2" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+        <!-- Penyambung mulus ke garis lurus tepi kanan -->
+        <path d="M182 146 V240" fill="none" stroke="url(#foilGoldGrad)" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M175 154 V240" fill="none" stroke="url(#foilGoldGrad)" stroke-width="1" stroke-opacity="0.72" />
       </g>
 
       <!-- Sudut kartu bergaya ukiran emas -->
@@ -722,32 +707,33 @@
   <!-- ================= COVER ================= -->
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-inner">
-      <!-- Bingkai emas ganda & sulur rapat di sudut kanan atas & kiri bawah -->
-      <svg class="cover-ornate-svg" viewBox="0 0 500 780" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Bingkai lurus emas di sisi kiri, atas, kanan, bawah + siku sulur di kanan-atas & kiri-bawah -->
+      <svg class="cover-ornate-svg" viewBox="0 0 480 760" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Bingkai luar -->
-          <path d="M18 22 H265" stroke-width="2.3" />
-          <path d="M18 22 V530" stroke-width="2.3" />
-          <path d="M235 758 H482" stroke-width="2.3" />
-          <path d="M482 250 V758" stroke-width="2.3" />
+          <!-- Garis lurus tepi luar: atas (ke siku kanan-atas), kiri penuh, kanan (dari bawah siku), bawah (ke siku kiri-bawah) -->
+          <path d="M18 18 H300" stroke-width="2.4" />
+          <path d="M18 18 V595" stroke-width="2.4" />
+          <path d="M462 162 V742" stroke-width="2.4" />
+          <path d="M180 742 H462" stroke-width="2.4" />
 
-          <!-- Bingkai dalam tipis -->
-          <path d="M26 30 H258" stroke-width="0.95" stroke-opacity="0.68" />
-          <path d="M26 30 V522" stroke-width="0.95" stroke-opacity="0.68" />
-          <path d="M242 750 H474" stroke-width="0.95" stroke-opacity="0.68" />
-          <path d="M474 258 V750" stroke-width="0.95" stroke-opacity="0.68" />
+          <!-- Garis lurus tepi dalam tipis -->
+          <path d="M25 25 H295" stroke-width="1" stroke-opacity="0.72" />
+          <path d="M25 25 V590" stroke-width="1" stroke-opacity="0.72" />
+          <path d="M455 170 V735" stroke-width="1" stroke-opacity="0.72" />
+          <path d="M185 735 H455" stroke-width="1" stroke-opacity="0.72" />
         </g>
 
-        <!-- Sulur padat sudut kanan atas -->
-        <g transform="translate(242, -10) scale(1.04)"><use href="#denseBaroqueFiligree" /></g>
-        <!-- Sulur padat sudut kiri bawah (cermin penuh) -->
-        <g transform="translate(258, 790) scale(-1.04, -1.04)"><use href="#denseBaroqueFiligree" /></g>
+        <!-- Siku sulur & daun pojok kanan atas -->
+        <g transform="translate(284, 6)"><use href="#cornerTopRightFiligree" /></g>
+
+        <!-- Siku sulur & daun pojok kiri bawah (cermin penuh sehingga menyambung ke garis kiri & bawah) -->
+        <g transform="translate(196, 754) scale(-1, -1)"><use href="#cornerTopRightFiligree" /></g>
       </svg>
 
       <div class="cover-content">
         <div class="calligraphy-top">
           <div class="arabic-basmala" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
-          <svg width="205" height="24" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
+          <svg width="196" height="22" viewBox="0 0 250 30"><use href="#royalDivider" /></svg>
         </div>
 
         <div class="cover-kicker" data-i18n="coverKicker">Undangan Pernikahan</div>
@@ -760,7 +746,7 @@
           <span class="name-fairuz">Fairuz Aulia Humaira</span>
         </div>
 
-        <p style="font-size: 0.85rem; color: #f2ece0;" data-i18n="eventShortMeta">
+        <p style="font-size: 0.84rem; color: #f2ece0;" data-i18n="eventShortMeta">
           Ahad, 20 Desember 2026 &bull; Hotel Grand Mercure Mirama Malang
         </p>
 
@@ -791,19 +777,19 @@
         <div class="hero-frame-wrap">
           <svg class="hero-border-svg" viewBox="0 0 760 540" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="url(#foilGoldGrad)" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 22 H495" stroke-width="2.1" />
-              <path d="M22 22 V365" stroke-width="2.1" />
-              <path d="M265 518 H738" stroke-width="2.1" />
-              <path d="M738 175 V518" stroke-width="2.1" />
+              <path d="M22 22 H555" stroke-width="2.2" />
+              <path d="M22 22 V395" stroke-width="2.2" />
+              <path d="M738 145 V518" stroke-width="2.2" />
+              <path d="M205 518 H738" stroke-width="2.2" />
 
-              <path d="M30 30 H488" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M30 30 V358" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M272 510 H730" stroke-width="0.9" stroke-opacity="0.62" />
-              <path d="M730 182 V510" stroke-width="0.9" stroke-opacity="0.62" />
+              <path d="M30 30 H550" stroke-width="1" stroke-opacity="0.7" />
+              <path d="M30 30 V390" stroke-width="1" stroke-opacity="0.7" />
+              <path d="M730 150 V510" stroke-width="1" stroke-opacity="0.7" />
+              <path d="M210 510 H730" stroke-width="1" stroke-opacity="0.7" />
             </g>
 
-            <g transform="translate(472, -12) scale(1.14)"><use href="#denseBaroqueFiligree" /></g>
-            <g transform="translate(288, 552) scale(-1.14, -1.14)"><use href="#denseBaroqueFiligree" /></g>
+            <g transform="translate(540, 10)"><use href="#cornerTopRightFiligree" /></g>
+            <g transform="translate(220, 530) scale(-1, -1)"><use href="#cornerTopRightFiligree" /></g>
           </svg>
 
           <div class="hero-inner-content">
