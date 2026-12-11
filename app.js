@@ -1,15 +1,21 @@
 (function initWeddingApp() {
   "use strict";
 
-  const store = window.WeddingWishesStore || {
-    wishesData: [],
-    liveStreamQueue: [],
-    normalizeSequence: (list) => list
-  };
+  const rawStore = window.WeddingWishesStore || {};
+  const fallbackWishes = Array.isArray(rawStore.wishesData)
+    ? rawStore.wishesData
+    : Array.isArray(window.WEDDING_WISHES?.initial_wishes)
+      ? window.WEDDING_WISHES.initial_wishes
+      : [];
 
-  const wishesData = store.wishesData;
-  const liveStreamQueue = store.liveStreamQueue;
-  const normalizeSequence = store.normalizeSequence;
+  let wishesData = Array.isArray(fallbackWishes) ? [...fallbackWishes] : [];
+  let liveStreamQueue = Array.isArray(rawStore.liveStreamQueue)
+    ? [...rawStore.liveStreamQueue]
+    : [];
+  const normalizeSequence =
+    typeof rawStore.normalizeSequence === "function"
+      ? rawStore.normalizeSequence
+      : (list) => (Array.isArray(list) ? list : []);
 
   const UI_TEXT = {
     id: {
@@ -178,7 +184,7 @@
   }
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -434,13 +440,17 @@
   function getFilteredWishes() {
     const ordered = normalizeSequence(wishesData);
     return ordered.filter((item) => {
+      if (!item) return false;
       const matchCat = currentFilter === "all" || item.category === currentFilter;
       const q = currentSearch.trim().toLowerCase();
+      const nameStr = String(item.name || "").toLowerCase();
+      const textStr = String(item.text || "").toLowerCase();
+      const arabicStr = String(item.arabic || "");
       const matchText =
         !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.text.toLowerCase().includes(q) ||
-        (item.arabic && item.arabic.includes(q));
+        nameStr.includes(q) ||
+        textStr.includes(q) ||
+        (arabicStr && arabicStr.includes(q));
       return matchCat && matchText;
     });
   }
@@ -494,7 +504,7 @@
       if (!btn) return;
       document.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      currentFilter = btn.getAttribute("data-filter");
+      currentFilter = btn.getAttribute("data-filter") || "all";
       currentPage = 1;
       renderWishes();
     });
@@ -587,4 +597,28 @@
   })();
 
   applyLanguage("id");
+
+  // Fallback jika wishes.js belum mengisi window.WeddingWishesStore saat app.js dieksekusi
+  if (wishesData.length === 0 && typeof fetch === "function") {
+    fetch("./wishes.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((jsonData) => {
+        if (!jsonData) return;
+        const list = Array.isArray(jsonData.initial_wishes)
+          ? jsonData.initial_wishes
+          : Array.isArray(jsonData.wishesData)
+            ? jsonData.wishesData
+            : Array.isArray(jsonData)
+              ? jsonData
+              : [];
+        if (list.length > 0 && wishesData.length === 0) {
+          wishesData = [...list];
+          if (Array.isArray(jsonData.liveStreamQueue) && liveStreamQueue.length === 0) {
+            liveStreamQueue = [...jsonData.liveStreamQueue];
+          }
+          renderWishes();
+        }
+      })
+      .catch(() => {});
+  }
 })();
