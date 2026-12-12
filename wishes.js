@@ -17,6 +17,15 @@
   },
   "initial_wishes": [
     {
+      "id": "wish-0003",
+      "name": "Jaehan Wahyu",
+      "badge": "Becanda & Wanti-wanti",
+      "category": "becanda",
+      "stream": "initial",
+      "isJaehanReaction": true,
+      "text": "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
+    },
+    {
       "id": "wish-0001",
       "name": "Sandra",
       "badge": "Becanda & Wanti-wanti",
@@ -33,15 +42,6 @@
       "stream": "initial",
       "isNiken": true,
       "text": "Nggak nyangka beneran ditinggal nikah duluan sama lu, Roy... padahal selama jadi temen deket, rasa sayang ini udah lama ke-simpen di hati. Selamat ya Roy, semoga lu beneran bahagia."
-    },
-    {
-      "id": "wish-0003",
-      "name": "Jaehan Wahyu",
-      "badge": "Becanda & Wanti-wanti",
-      "category": "becanda",
-      "stream": "initial",
-      "isJaehanReaction": true,
-      "text": "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     },
     {
       "id": "wish-0004",
