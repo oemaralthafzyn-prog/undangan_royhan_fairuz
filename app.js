@@ -2,7 +2,6 @@
   "use strict";
 
   const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
-  // URL Web App (/exec) hasil Deploy Google Apps Script
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyekzb_CV9sHmlTaJzVTrnMhEltRd5Z8fFMlKLf2yHrTy3KA74cu4evzzNEsYY7TaY-/exec";
 
   function extractInitialWishes() {
@@ -43,7 +42,7 @@
       item.name || item.senderName || item.nama || "Tamu Undangan"
     ).trim() || "Tamu Undangan";
     const text = String(
-      item.text || item.wishMessage || item.message || item.ucapan || item.pesan || ""
+      item.text || item.wishMessage || item.wish_message || item.message || item.ucapan || item.pesan || ""
     ).trim();
     const arabic = String(item.arabic || "").trim();
     const badge = String(
@@ -145,6 +144,9 @@
 
   function buildSheetPayload(wish, defaultStream = "live_stream") {
     const norm = normalizeWishRecord(wish) || {};
+    const msgText = String(
+      norm.text || wish?.wishMessage || wish?.text || wish?.message || ""
+    ).trim();
     return {
       id: norm.id || `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       timestamp: norm.timestamp || new Date().toISOString(),
@@ -155,7 +157,8 @@
       sourceGroup: norm.sourceGroup || "web-rsvp",
       arabic: norm.arabic || "",
       specialFlags: norm.specialFlags || "",
-      wishMessage: norm.text,
+      wishMessage: msgText,
+      text: msgText,
       status: norm.sheetStatus || "Approved"
     };
   }
@@ -171,7 +174,7 @@
       await fetch(endpoint, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payloadObj)
       });
       return true;
@@ -272,7 +275,7 @@
 
   window.WeddingWishSync = {
     syncFromSheet: syncWishesFromSheet,
-    syncLocalBatchToSheet: async function syncLocalBatchToSheet(batchSize = 150) {
+    syncLocalBatchToSheet: async function syncLocalBatchToSheet(batchSize = 100) {
       const initialList = Array.isArray(window.WEDDING_WISHES_DATA?.initial_wishes)
         ? window.WEDDING_WISHES_DATA.initial_wishes.map((x) => buildSheetPayload(x, "initial"))
         : [];
@@ -849,11 +852,13 @@
       const q = currentSearch.trim().toLowerCase();
       const nameStr = item.name.toLowerCase();
       const textStr = item.text.toLowerCase();
+      const badgeStr = item.badge.toLowerCase();
       const arabicStr = item.arabic;
       const matchText =
         !q ||
         nameStr.includes(q) ||
         textStr.includes(q) ||
+        badgeStr.includes(q) ||
         (arabicStr && arabicStr.includes(q));
       return matchCat && matchText;
     });
@@ -979,6 +984,7 @@
         stream: "live_stream",
         sourceGroup: "web-rsvp",
         text: wishVal,
+        wishMessage: wishVal,
         createdAt: new Date().toISOString()
       };
 
