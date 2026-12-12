@@ -3,7 +3,7 @@
 
   const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
   // Ganti dengan URL Web App (/exec) hasil Deploy Google Apps Script kamu
-  const APPS_SCRIPT_URL = "";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKuPM6WWm-X0CrfHqh_39w0_2yYoienpfLBDyzAR92jWn65lGUxbjtLyrV6PiWYacR/exec";
 
   function extractInitialWishes() {
     const store = window.WeddingWishesStore || {};
