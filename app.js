@@ -2,6 +2,8 @@
   "use strict";
 
   const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
+  // Ganti dengan URL Web App (/exec) hasil Deploy Google Apps Script kamu
+  const APPS_SCRIPT_URL = "";
 
   function extractInitialWishes() {
     const store = window.WeddingWishesStore || {};
@@ -22,11 +24,27 @@
     return [];
   }
 
+  function parseCombinedIdTimestamp(rawVal) {
+    const str = String(rawVal || "").trim();
+    if (!str) return { id: "", timestamp: "" };
+    if (!str.includes("|")) return { id: str, timestamp: "" };
+    const parts = str.split(/\s*\|\s*/);
+    return {
+      id: (parts[0] || "").trim(),
+      timestamp: parts.slice(1).join(" | ").trim()
+    };
+  }
+
   function normalizeWishRecord(item, index = 0) {
     if (!item || typeof item !== "object") return null;
 
-    const name = String(item.name || item.nama || "Tamu Undangan").trim() || "Tamu Undangan";
-    const text = String(item.text || item.message || item.ucapan || item.pesan || "").trim();
+    const combined = parseCombinedIdTimestamp(item.idTimestamp || item.id);
+    const name = String(
+      item.name || item.senderName || item.nama || "Tamu Undangan"
+    ).trim() || "Tamu Undangan";
+    const text = String(
+      item.text || item.wishMessage || item.message || item.ucapan || item.pesan || ""
+    ).trim();
     const arabic = String(item.arabic || "").trim();
     const badge = String(
       item.badge || item.relation || item.hubungan || item.status || "Doa & Ucapan"
@@ -43,12 +61,22 @@
           ? "becanda"
           : "haru";
 
-    const id = item.id
+    const id = combined.id || (item.id
       ? String(item.id)
-      : `wish-${String(index + 1).padStart(4, "0")}`;
+      : `wish-${String(index + 1).padStart(4, "0")}`);
+    const timestamp = String(item.timestamp || combined.timestamp || item.createdAt || "").trim();
+    const stream = String(item.stream || "initial").trim() || "initial";
+    const sourceGroup = String(item.sourceGroup || item.source_group || "").trim();
+    const specialFlags = String(item.specialFlags || item.special_flags || "").trim();
+    const sheetStatus = String(item.sheetStatus || "Approved").trim();
 
     return Object.assign({}, item, {
       id,
+      timestamp,
+      stream,
+      sourceGroup,
+      specialFlags,
+      sheetStatus,
       name,
       text,
       arabic,
@@ -93,7 +121,7 @@
       if (!item || !item.text) return;
 
       const key = item.id
-        ? `id:${String(item.id)}`
+        ? `id:${String(item.id).trim().toLowerCase()}`
         : `nt:${item.name.trim().toLowerCase()}|${item.text.trim().toLowerCase()}`;
       if (seen.has(key)) return;
       seen.add(key);
@@ -114,6 +142,134 @@
       : Array.isArray(window.WEDDING_WISHES_DATA?.liveStreamQueue)
         ? [...window.WEDDING_WISHES_DATA.liveStreamQueue]
         : [];
+
+  function buildSheetPayload(wish, defaultStream = "live_stream") {
+    const norm = normalizeWishRecord(wish) || {};
+    return {
+      id: norm.id || `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: norm.timestamp || new Date().toISOString(),
+      senderName: norm.name,
+      badge: norm.badge,
+      category: norm.category,
+      stream: wish && wish.stream ? wish.stream : defaultStream,
+      sourceGroup: norm.sourceGroup || "web-rsvp",
+      arabic: norm.arabic || "",
+      specialFlags: norm.specialFlags || "",
+      wishMessage: norm.text,
+      status: norm.sheetStatus || "Approved"
+    };
+  }
+
+  async function postToAppsScript(payloadObj) {
+    const endpoint = String(APPS_SCRIPT_URL || window.WEDDING_APPS_SCRIPT_URL || "").trim();
+    if (!endpoint || typeof fetch !== "function") return false;
+
+    try {
+      await fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payloadObj)
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function syncWishesFromSheet() {
+    const endpoint = String(APPS_SCRIPT_URL || window.WEDDING_APPS_SCRIPT_URL || "").trim();
+    if (!endpoint || typeof fetch !== "function") return;
+
+    try {
+      const sep = endpoint.includes("?") ? "&" : "?";
+      const res = await fetch(`${endpoint}${sep}action=wishes&_t=${Date.now()}`, {
+        cache: "no-store"
+      });
+      if (!res.ok) return;
+      const json = await res.json();
+      const sheetRows = Array.isArray(json?.data)
+        ? json.data
+        : Array.isArray(json?.wishes)
+          ? json.wishes
+          : [];
+      if (sheetRows.length === 0) return;
+
+      const normalizedSheet = sheetRows
+        .map((row, idx) =>
+          normalizeWishRecord(
+            Object.assign({}, row, {
+              name: row.senderName || row.name,
+              text: row.wishMessage || row.text
+            }),
+            idx
+          )
+        )
+        .filter((x) => x && x.text.length > 0);
+
+      if (normalizedSheet.length === 0) return;
+
+      // Pisahkan baris stream live vs initial/user dari sheet
+      const sheetLive = normalizedSheet.filter((w) =>
+        /live/i.test(String(w.stream || ""))
+      );
+      const sheetStatic = normalizedSheet.filter(
+        (w) => !/live/i.test(String(w.stream || ""))
+      );
+
+      wishesData = mergeUniqueWishes(
+        mergeUniqueWishes(wishesData, sheetStatic),
+        userSubmittedWishes
+      );
+
+      if (sheetLive.length > 0) {
+        const existingIds = new Set(
+          wishesData.map((w) => String(w.id || "").trim().toLowerCase())
+        );
+        const queuedIds = new Set(
+          liveStreamQueue.map((q) =>
+            String(normalizeWishRecord(q)?.id || "").trim().toLowerCase()
+          )
+        );
+        sheetLive.forEach((lw) => {
+          const lid = String(lw.id || "").trim().toLowerCase();
+          if (!existingIds.has(lid) && !queuedIds.has(lid)) {
+            queuedIds.add(lid);
+            liveStreamQueue.push(lw);
+          }
+        });
+      }
+
+      renderWishes();
+    } catch (_) {
+      // Tetap lanjutkan pakai data lokal jika jaringan / CORS / Apps Script belum siap
+    }
+  }
+
+  // Helper opsional di window untuk sinkronisasi batch data lokal ke Sheet per 150 baris
+  window.WeddingWishSync = {
+    syncFromSheet: syncWishesFromSheet,
+    syncLocalBatchToSheet: async function syncLocalBatchToSheet(batchSize = 150) {
+      const initialList = Array.isArray(window.WEDDING_WISHES_DATA?.initial_wishes)
+        ? window.WEDDING_WISHES_DATA.initial_wishes.map((x) => buildSheetPayload(x, "initial"))
+        : [];
+      const liveList = Array.isArray(window.WEDDING_WISHES_DATA?.live_stream_wishes)
+        ? window.WEDDING_WISHES_DATA.live_stream_wishes.map((x) => buildSheetPayload(x, "live_stream"))
+        : [];
+      const combined = [...initialList, ...liveList];
+      let sentBatches = 0;
+
+      for (let i = 0; i < combined.length; i += batchSize) {
+        const chunk = combined.slice(i, i + batchSize);
+        const ok = await postToAppsScript({
+          action: "syncBatch",
+          items: chunk
+        });
+        if (ok) sentBatches++;
+      }
+      return { totalItems: combined.length, sentBatches };
+    }
+  };
 
   const normalizeSequence =
     typeof rawStore.normalizeSequence === "function"
@@ -785,6 +941,8 @@
         name: nameVal,
         badge: attVal,
         category: "haru",
+        stream: "live_stream",
+        sourceGroup: "web-rsvp",
         text: wishVal,
         createdAt: new Date().toISOString()
       };
@@ -792,6 +950,8 @@
       userSubmittedWishes.unshift(newWish);
       saveUserWishesToStorage(userSubmittedWishes);
       wishesData = mergeUniqueWishes(wishesData, [newWish]);
+
+      postToAppsScript(buildSheetPayload(newWish, "live_stream"));
 
       currentFilter = "all";
       currentSearch = "";
@@ -841,6 +1001,7 @@
   })();
 
   applyLanguage("id");
+  syncWishesFromSheet();
 
   // Fallback jika wishes.js belum mengisi data saat app.js dieksekusi
   if (wishesData.length === 0 && typeof fetch === "function") {
