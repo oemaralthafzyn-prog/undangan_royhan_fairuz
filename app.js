@@ -3,19 +3,69 @@
 
   const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
 
+  function extractInitialWishes() {
+    const store = window.WeddingWishesStore || {};
+    if (Array.isArray(window.WEDDING_WISHES_DATA?.wishes)) {
+      return window.WEDDING_WISHES_DATA.wishes;
+    }
+    if (Array.isArray(store.wishesData)) {
+      return store.wishesData;
+    }
+    if (Array.isArray(window.WEDDING_WISHES?.initial_wishes)) {
+      return window.WEDDING_WISHES.initial_wishes;
+    }
+    return [];
+  }
+
+  function normalizeWishRecord(item, index = 0) {
+    if (!item || typeof item !== "object") return null;
+
+    const name = String(item.name || item.nama || "Tamu Undangan").trim() || "Tamu Undangan";
+    const text = String(item.text || item.message || item.ucapan || item.pesan || "").trim();
+    const arabic = String(item.arabic || "").trim();
+    const badge = String(
+      item.badge || item.relation || item.hubungan || item.status || "Doa & Ucapan"
+    ).trim();
+
+    const rawCategory = String(item.category || item.stream || item.kategori || "haru")
+      .trim()
+      .toLowerCase();
+    const category = ["haru", "becanda", "keluarga"].includes(rawCategory)
+      ? rawCategory
+      : rawCategory.includes("keluarga") || rawCategory.includes("family")
+        ? "keluarga"
+        : rawCategory.includes("becanda") || rawCategory.includes("lucu") || rawCategory.includes("fun")
+          ? "becanda"
+          : "haru";
+
+    const id = item.id
+      ? String(item.id)
+      : `wish-${String(index + 1).padStart(4, "0")}`;
+
+    return Object.assign({}, item, {
+      id,
+      name,
+      text,
+      arabic,
+      badge,
+      category
+    });
+  }
+
   const rawStore = window.WeddingWishesStore || {};
-  const fallbackWishes = Array.isArray(rawStore.wishesData)
-    ? rawStore.wishesData
-    : Array.isArray(window.WEDDING_WISHES?.initial_wishes)
-      ? window.WEDDING_WISHES.initial_wishes
-      : [];
+  const fallbackWishes = extractInitialWishes()
+    .map((item, idx) => normalizeWishRecord(item, idx))
+    .filter((item) => item && item.text.length > 0);
 
   function loadSavedUserWishes() {
     try {
       const raw = localStorage.getItem(USER_WISHES_STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.filter((x) => x && typeof x === "object") : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .map((x, idx) => normalizeWishRecord(x, idx))
+        .filter((x) => x && x.text.length > 0);
     } catch (_) {
       return [];
     }
@@ -33,11 +83,13 @@
     const seen = new Set();
     const result = [];
 
-    const pushItem = (item) => {
-      if (!item || typeof item !== "object") return;
+    const pushItem = (rawItem) => {
+      const item = normalizeWishRecord(rawItem, result.length);
+      if (!item || !item.text) return;
+
       const key = item.id
         ? `id:${String(item.id)}`
-        : `nt:${String(item.name || "").trim().toLowerCase()}|${String(item.text || "").trim().toLowerCase()}`;
+        : `nt:${item.name.trim().toLowerCase()}|${item.text.trim().toLowerCase()}`;
       if (seen.has(key)) return;
       seen.add(key);
       result.push(item);
@@ -52,7 +104,9 @@
   let wishesData = mergeUniqueWishes(fallbackWishes, userSubmittedWishes);
   let liveStreamQueue = Array.isArray(rawStore.liveStreamQueue)
     ? [...rawStore.liveStreamQueue]
-    : [];
+    : Array.isArray(window.WEDDING_WISHES_DATA?.liveStreamQueue)
+      ? [...window.WEDDING_WISHES_DATA.liveStreamQueue]
+      : [];
 
   const normalizeSequence =
     typeof rawStore.normalizeSequence === "function"
@@ -602,13 +656,14 @@
 
   function getFilteredWishes() {
     const ordered = normalizeSequence(wishesData);
-    const filtered = ordered.filter((item) => {
-      if (!item) return false;
+    const filtered = ordered.filter((rawItem) => {
+      const item = normalizeWishRecord(rawItem);
+      if (!item || !item.text) return false;
       const matchCat = currentFilter === "all" || item.category === currentFilter;
       const q = currentSearch.trim().toLowerCase();
-      const nameStr = String(item.name || "").toLowerCase();
-      const textStr = String(item.text || "").toLowerCase();
-      const arabicStr = String(item.arabic || "");
+      const nameStr = item.name.toLowerCase();
+      const textStr = item.text.toLowerCase();
+      const arabicStr = item.arabic;
       const matchText =
         !q ||
         nameStr.includes(q) ||
@@ -648,8 +703,9 @@
     }
 
     listEl.innerHTML = slice
-      .map(
-        (w) => `
+      .map((rawW) => {
+        const w = normalizeWishRecord(rawW);
+        return `
           <div class="wish-item">
             <div class="wish-top">
               <span class="wish-author">${escapeHtml(w.name)}</span>
@@ -657,8 +713,8 @@
             </div>
             ${w.arabic ? `<span class="wish-arabic" dir="rtl">${escapeHtml(w.arabic)}</span>` : ""}
             <div class="wish-text">${escapeHtml(w.text)}</div>
-          </div>`
-      )
+          </div>`;
+      })
       .join("");
   }
 
@@ -779,7 +835,7 @@
 
   applyLanguage("id");
 
-  // Fallback jika wishes.js belum mengisi window.WeddingWishesStore saat app.js dieksekusi
+  // Fallback jika wishes.js belum mengisi data saat app.js dieksekusi
   if (wishesData.length === 0 && typeof fetch === "function") {
     fetch("./wishes.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -789,9 +845,11 @@
           ? jsonData.initial_wishes
           : Array.isArray(jsonData.wishesData)
             ? jsonData.wishesData
-            : Array.isArray(jsonData)
-              ? jsonData
-              : [];
+            : Array.isArray(jsonData.wishes)
+              ? jsonData.wishes
+              : Array.isArray(jsonData)
+                ? jsonData
+                : [];
         if (list.length > 0 && wishesData.length === 0) {
           wishesData = mergeUniqueWishes(list, userSubmittedWishes);
           if (Array.isArray(jsonData.liveStreamQueue) && liveStreamQueue.length === 0) {
