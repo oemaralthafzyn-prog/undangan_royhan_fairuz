@@ -57,97 +57,104 @@
   const normalizeSequence =
     typeof rawStore.normalizeSequence === "function"
       ? (list) => {
-          const copy = Array.isArray(list) ? [...list] : [];
-          const res = rawStore.normalizeSequence(copy);
-          return Array.isArray(res) ? res : copy;
+          try {
+            const copy = Array.isArray(list) ? [...list] : [];
+            const res = rawStore.normalizeSequence(copy);
+            return Array.isArray(res) ? res : copy;
+          } catch (_) {
+            return Array.isArray(list) ? [...list] : [];
+          }
         }
       : (list) => (Array.isArray(list) ? [...list] : []);
 
   function extractNameTokens(item) {
-    const rawName = String(item?.name || "").trim().toLowerCase();
-    if (!rawName) {
+    try {
+      const rawName = String(item && item.name ? item.name : "").trim().toLowerCase();
+      if (!rawName) {
+        return { firstWord: "", initial: "", syllableKey: "" };
+      }
+
+      const cleaned = rawName.replace(/[^a-z0-9\s]+/g, " ").trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      const firstWord = parts[0] || "";
+      const initial = firstWord ? firstWord.charAt(0) : "";
+
+      const phonetic = firstWord
+        .replace(/^(vi|va|ve)/, "v_")
+        .replace(/^(he|ha|hi)/, "h_")
+        .replace(/^(ri|ry)/, "r_")
+        .replace(/^(di|dy)/, "d_")
+        .replace(/^(fi|fe|fa)/, "f_")
+        .replace(/^(sy|sh)/, "s_")
+        .replace(/y([aiueo])/g, "i$1");
+
+      const syllableMatch = phonetic.match(/^[a-z_]*[bcdfghjklmnpqrstvwxz]?[aiueo]{1,2}/);
+      const syllableKey = syllableMatch ? syllableMatch[0] : phonetic.slice(0, 3);
+
+      return { firstWord, initial, syllableKey };
+    } catch (_) {
       return { firstWord: "", initial: "", syllableKey: "" };
     }
-
-    const cleaned = rawName.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
-    const parts = cleaned.split(/\s+/).filter(Boolean);
-    const firstWord = parts[0] || "";
-    const initial = firstWord.charAt(0) || "";
-
-    // Normalisasi bunyi/suku kata awal yang sering mirip (misal Vina/Vanya, Heri/Heni, Rizki/Rizky)
-    const phonetic = firstWord
-      .replace(/^(vi|va|ve)/, "v_")
-      .replace(/^(he|ha|hi)/, "h_")
-      .replace(/^(ri|ry)/, "r_")
-      .replace(/^(di|dy)/, "d_")
-      .replace(/^(fi|fe|fa)/, "f_")
-      .replace(/^(sy|sh)/, "s_")
-      .replace(/y(?=[aiueo])/g, "i");
-
-    const syllableMatch = phonetic.match(/^[a-z_]*[bcdfghjklmnpqrstvwxz]?[aiueo]{1,2}/);
-    const syllableKey = syllableMatch ? syllableMatch[0] : phonetic.slice(0, 3);
-
-    return { firstWord, initial, syllableKey };
   }
 
-  /**
-   * Menyusun ulang daftar agar nama depan sama, suku kata awal mirip,
-   * atau huruf awal sama tidak muncul berdekatan (diberi jarak maksimal).
-   */
   function spreadByFirstName(items) {
     if (!Array.isArray(items) || items.length <= 2) {
       return Array.isArray(items) ? [...items] : [];
     }
 
-    const enriched = items.map((item) => ({
-      item,
-      meta: extractNameTokens(item)
-    }));
+    try {
+      const enriched = items.map((item) => ({
+        item,
+        meta: extractNameTokens(item)
+      }));
 
-    const arranged = [];
-    const recentMeta = [];
-    const lookbackLimit = 4;
+      const arranged = [];
+      const recentMeta = [];
+      const lookbackLimit = 4;
 
-    while (enriched.length > 0) {
-      let bestIdx = 0;
-      let bestPenalty = Infinity;
+      while (enriched.length > 0) {
+        let bestIdx = 0;
+        let bestPenalty = Infinity;
 
-      for (let i = 0; i < enriched.length; i++) {
-        const cand = enriched[i].meta;
-        let penalty = 0;
+        for (let i = 0; i < enriched.length; i++) {
+          const cand = enriched[i].meta;
+          let penalty = 0;
 
-        for (let back = 0; back < recentMeta.length; back++) {
-          const prev = recentMeta[recentMeta.length - 1 - back];
-          const distance = back + 1;
-          const weight = 1 / distance;
+          for (let back = 0; back < recentMeta.length; back++) {
+            const prev = recentMeta[recentMeta.length - 1 - back];
+            const distance = back + 1;
+            const weight = 1 / distance;
 
-          if (cand.firstWord && prev.firstWord && cand.firstWord === prev.firstWord) {
-            penalty += 1000 * weight;
+            if (cand.firstWord && prev.firstWord && cand.firstWord === prev.firstWord) {
+              penalty += 1000 * weight;
+            }
+            if (cand.syllableKey && prev.syllableKey && cand.syllableKey === prev.syllableKey) {
+              penalty += 250 * weight;
+            }
+            if (cand.initial && prev.initial && cand.initial === prev.initial) {
+              penalty += 60 * weight;
+            }
           }
-          if (cand.syllableKey && prev.syllableKey && cand.syllableKey === prev.syllableKey) {
-            penalty += 250 * weight;
-          }
-          if (cand.initial && prev.initial && cand.initial === prev.initial) {
-            penalty += 60 * weight;
+
+          if (penalty < bestPenalty) {
+            bestPenalty = penalty;
+            bestIdx = i;
+            if (bestPenalty === 0) break;
           }
         }
 
-        if (penalty < bestPenalty) {
-          bestPenalty = penalty;
-          bestIdx = i;
-          if (bestPenalty === 0) break;
+        const [picked] = enriched.splice(bestIdx, 1);
+        arranged.push(picked.item);
+        recentMeta.push(picked.meta);
+        if (recentMeta.length > lookbackLimit) {
+          recentMeta.shift();
         }
       }
 
-      const [picked] = enriched.splice(bestIdx, 1);
-      arranged.push(picked.item);
-      recentMeta.push(picked.meta);
-      if (recentMeta.length > lookbackLimit) {
-        recentMeta.shift();
-      }
+      return arranged;
+    } catch (_) {
+      return [...items];
     }
-
-    return arranged;
   }
 
   const UI_TEXT = {
