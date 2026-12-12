@@ -1,6 +1,8 @@
 (function initWeddingApp() {
   "use strict";
 
+  const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
+
   const rawStore = window.WeddingWishesStore || {};
   const fallbackWishes = Array.isArray(rawStore.wishesData)
     ? rawStore.wishesData
@@ -8,14 +10,145 @@
       ? window.WEDDING_WISHES.initial_wishes
       : [];
 
-  let wishesData = Array.isArray(fallbackWishes) ? [...fallbackWishes] : [];
+  function loadSavedUserWishes() {
+    try {
+      const raw = localStorage.getItem(USER_WISHES_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((x) => x && typeof x === "object") : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveUserWishesToStorage(list) {
+    try {
+      localStorage.setItem(USER_WISHES_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {
+      // Abaikan jika storage penuh atau diblokir browser
+    }
+  }
+
+  function mergeUniqueWishes(baseList, extraList) {
+    const seen = new Set();
+    const result = [];
+
+    const pushItem = (item) => {
+      if (!item || typeof item !== "object") return;
+      const key = item.id
+        ? `id:${String(item.id)}`
+        : `nt:${String(item.name || "").trim().toLowerCase()}|${String(item.text || "").trim().toLowerCase()}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      result.push(item);
+    };
+
+    (Array.isArray(extraList) ? extraList : []).forEach(pushItem);
+    (Array.isArray(baseList) ? baseList : []).forEach(pushItem);
+    return result;
+  }
+
+  let userSubmittedWishes = loadSavedUserWishes();
+  let wishesData = mergeUniqueWishes(fallbackWishes, userSubmittedWishes);
   let liveStreamQueue = Array.isArray(rawStore.liveStreamQueue)
     ? [...rawStore.liveStreamQueue]
     : [];
+
   const normalizeSequence =
     typeof rawStore.normalizeSequence === "function"
-      ? rawStore.normalizeSequence
-      : (list) => (Array.isArray(list) ? list : []);
+      ? (list) => {
+          const copy = Array.isArray(list) ? [...list] : [];
+          const res = rawStore.normalizeSequence(copy);
+          return Array.isArray(res) ? res : copy;
+        }
+      : (list) => (Array.isArray(list) ? [...list] : []);
+
+  function extractNameTokens(item) {
+    const rawName = String(item?.name || "").trim().toLowerCase();
+    if (!rawName) {
+      return { firstWord: "", initial: "", syllableKey: "" };
+    }
+
+    const cleaned = rawName.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    const parts = cleaned.split(/\s+/).filter(Boolean);
+    const firstWord = parts[0] || "";
+    const initial = firstWord.charAt(0) || "";
+
+    // Normalisasi bunyi/suku kata awal yang sering mirip (misal Vina/Vanya, Heri/Heni, Rizki/Rizky)
+    const phonetic = firstWord
+      .replace(/^(vi|va|ve)/, "v_")
+      .replace(/^(he|ha|hi)/, "h_")
+      .replace(/^(ri|ry)/, "r_")
+      .replace(/^(di|dy)/, "d_")
+      .replace(/^(fi|fe|fa)/, "f_")
+      .replace(/^(sy|sh)/, "s_")
+      .replace(/y(?=[aiueo])/g, "i");
+
+    const syllableMatch = phonetic.match(/^[a-z_]*[bcdfghjklmnpqrstvwxz]?[aiueo]{1,2}/);
+    const syllableKey = syllableMatch ? syllableMatch[0] : phonetic.slice(0, 3);
+
+    return { firstWord, initial, syllableKey };
+  }
+
+  /**
+   * Menyusun ulang daftar agar nama depan sama, suku kata awal mirip,
+   * atau huruf awal sama tidak muncul berdekatan (diberi jarak maksimal).
+   */
+  function spreadByFirstName(items) {
+    if (!Array.isArray(items) || items.length <= 2) {
+      return Array.isArray(items) ? [...items] : [];
+    }
+
+    const enriched = items.map((item) => ({
+      item,
+      meta: extractNameTokens(item)
+    }));
+
+    const arranged = [];
+    const recentMeta = [];
+    const lookbackLimit = 4;
+
+    while (enriched.length > 0) {
+      let bestIdx = 0;
+      let bestPenalty = Infinity;
+
+      for (let i = 0; i < enriched.length; i++) {
+        const cand = enriched[i].meta;
+        let penalty = 0;
+
+        for (let back = 0; back < recentMeta.length; back++) {
+          const prev = recentMeta[recentMeta.length - 1 - back];
+          const distance = back + 1;
+          const weight = 1 / distance;
+
+          if (cand.firstWord && prev.firstWord && cand.firstWord === prev.firstWord) {
+            penalty += 1000 * weight;
+          }
+          if (cand.syllableKey && prev.syllableKey && cand.syllableKey === prev.syllableKey) {
+            penalty += 250 * weight;
+          }
+          if (cand.initial && prev.initial && cand.initial === prev.initial) {
+            penalty += 60 * weight;
+          }
+        }
+
+        if (penalty < bestPenalty) {
+          bestPenalty = penalty;
+          bestIdx = i;
+          if (bestPenalty === 0) break;
+        }
+      }
+
+      const [picked] = enriched.splice(bestIdx, 1);
+      arranged.push(picked.item);
+      recentMeta.push(picked.meta);
+      if (recentMeta.length > lookbackLimit) {
+        recentMeta.shift();
+      }
+    }
+
+    return arranged;
+  }
 
   const UI_TEXT = {
     id: {
@@ -168,6 +301,7 @@
   let currentSearch = "";
   let currentPage = 1;
   const perPage = 20;
+  let activeObjectUrls = [];
 
   const audioPlayer = document.getElementById("nasheedPlayer");
   const currentTrackTitle = document.getElementById("currentTrackTitle");
@@ -230,6 +364,15 @@
     renderWishes();
   }
 
+  function safeDecodeParam(rawValue) {
+    const normalized = rawValue.replace(/\+/g, " ");
+    try {
+      return decodeURIComponent(normalized);
+    } catch (_) {
+      return normalized;
+    }
+  }
+
   (function initGuestAndCover() {
     function parseGuestFromUrl() {
       try {
@@ -238,7 +381,7 @@
         const params = new URLSearchParams(searchStr);
         const rawTo = (match && match[1]) || params.get("to") || "";
         if (!rawTo) return "";
-        return decodeURIComponent(rawTo.replace(/\+/g, " "))
+        return safeDecodeParam(rawTo)
           .replace(/^kepada(\s+yth\.?)?\s*/i, "")
           .trim();
       } catch (_) {
@@ -319,6 +462,15 @@
     { title: "Wedding Nasheed", artist: "Muhammad Al-Muqit", src: "./" + encodeURI("ssvid.net--Wedding-Nasheed-Muhammad-Al-Muqit-English-Lyrics_128kbps.m4a.mp3") }
   ];
 
+  function revokeLocalAudioUrls() {
+    activeObjectUrls.forEach((url) => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch (_) {}
+    });
+    activeObjectUrls = [];
+  }
+
   function renderPlaylistUI() {
     if (!trackListEl) return;
     trackListEl.innerHTML = nasheedPlaylist
@@ -354,15 +506,19 @@
     localAudioPicker.addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      nasheedPlaylist.splice(
-        0,
-        nasheedPlaylist.length,
-        ...files.map((file, i) => ({
+      revokeLocalAudioUrls();
+
+      const nextTracks = files.map((file, i) => {
+        const objUrl = URL.createObjectURL(file);
+        activeObjectUrls.push(objUrl);
+        return {
           title: file.name.replace(/\.[^/.]+$/, ""),
           artist: `File Lokal HP #${i + 1}`,
-          src: URL.createObjectURL(file)
-        }))
-      );
+          src: objUrl
+        };
+      });
+
+      nasheedPlaylist.splice(0, nasheedPlaylist.length, ...nextTracks);
       loadTrack(0, true);
       showToast(`${files.length} file audio siap diputar!`);
     });
@@ -432,14 +588,14 @@
       a.href = url;
       a.download = "Pernikahan-Royhan-Fairuz.ics";
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(UI_TEXT[currentLang].icsToast);
     });
   }
 
   function getFilteredWishes() {
     const ordered = normalizeSequence(wishesData);
-    return ordered.filter((item) => {
+    const filtered = ordered.filter((item) => {
       if (!item) return false;
       const matchCat = currentFilter === "all" || item.category === currentFilter;
       const q = currentSearch.trim().toLowerCase();
@@ -453,6 +609,8 @@
         (arabicStr && arabicStr.includes(q));
       return matchCat && matchText;
     });
+
+    return spreadByFirstName(filtered);
   }
 
   function renderWishes() {
@@ -543,12 +701,28 @@
   if (rsvpForm) {
     rsvpForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const nameVal = document.getElementById("guestNameInput").value.trim();
-      const attVal = document.getElementById("attendanceSelect").value;
-      const wishVal = document.getElementById("wishInput").value.trim();
+      const nameInput = document.getElementById("guestNameInput");
+      const attSelect = document.getElementById("attendanceSelect");
+      const wishInput = document.getElementById("wishInput");
+
+      const nameVal = nameInput ? nameInput.value.trim() : "";
+      const attVal = attSelect ? attSelect.value : "";
+      const wishVal = wishInput ? wishInput.value.trim() : "";
       if (!nameVal || !wishVal) return;
 
-      wishesData.unshift({ name: nameVal, badge: attVal, category: "haru", text: wishVal });
+      const newWish = {
+        id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: nameVal,
+        badge: attVal,
+        category: "haru",
+        text: wishVal,
+        createdAt: new Date().toISOString()
+      };
+
+      userSubmittedWishes.unshift(newWish);
+      saveUserWishesToStorage(userSubmittedWishes);
+      wishesData = mergeUniqueWishes(wishesData, [newWish]);
+
       currentFilter = "all";
       currentSearch = "";
       currentPage = 1;
@@ -557,7 +731,7 @@
       document.querySelectorAll(".chip-btn").forEach((b, idx) => b.classList.toggle("active", idx === 0));
 
       renderWishes();
-      document.getElementById("wishInput").value = "";
+      if (wishInput) wishInput.value = "";
       showToast(UI_TEXT[currentLang].rsvpToast);
     });
   }
@@ -575,7 +749,7 @@
         if (currentSearch.trim() === "" && currentPage === 1) {
           const nextUniqueWish = liveStreamQueue.shift();
           if (nextUniqueWish) {
-            wishesData.unshift(nextUniqueWish);
+            wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
             renderWishes();
 
             const firstCard = document.querySelector("#wishesList .wish-item");
@@ -612,7 +786,7 @@
               ? jsonData
               : [];
         if (list.length > 0 && wishesData.length === 0) {
-          wishesData = [...list];
+          wishesData = mergeUniqueWishes(list, userSubmittedWishes);
           if (Array.isArray(jsonData.liveStreamQueue) && liveStreamQueue.length === 0) {
             liveStreamQueue = [...jsonData.liveStreamQueue];
           }
