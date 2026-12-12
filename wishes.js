@@ -36,7 +36,7 @@
     },
     {
       "id": "wish-0003",
-      "name": "Jaehan Pratama",
+      "name": "Jaehan Wahyu",
       "badge": "Becanda & Wanti-wanti",
       "category": "becanda",
       "stream": "initial",
