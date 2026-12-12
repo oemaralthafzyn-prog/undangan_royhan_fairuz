@@ -1,7 +1,434 @@
 (function initWeddingWishes() {
   "use strict";
+  const WEDDING_WISHES_DATA =  [
+    // --- ROY_THANKS_PRAYER_WISHES ---
+    {
+      id: "wish-custom-001",
+      name: "Rizky Hakim",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "ROY_THANKS_PRAYER_WISHES",
+      text: "Makasih banyak ya Roy, dulu sempat ngasih ide usaha jitu pas lagi buntu dan bikin arahnya langsung kebuka. Semoga Allah selalu melancarkan urusanmu, melapangkan rezekimu, dan menjagamu ke mana pun melangkah."
+    },
+    {
+      id: "wish-custom-002",
+      name: "Arif Budiman",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "ROY_THANKS_PRAYER_WISHES",
+      text: "Makasih ya Roy atas dukungan modal dan kepercayaannya dulu—nggak semua orang mau bantu di saat genting kayak gitu. Sukses terus buat kamu, semoga selalu diberi kesehatan, ketenangan hati, dan keberkahan di setiap langkah."
+    },
+    {
+      id: "wish-custom-003",
+      name: "Bagus Triyono",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "ROY_THANKS_PRAYER_WISHES",
+      text: "Padahal waktu itu kita belum lama kenal, tapi makasih banget ya Roy udah mau ngeluarin waktu buat ngarahin langkahku. Semoga segala kebaikanmu dibalas Allah dengan rezeki yang luas dan kehidupan yang penuh berkah."
+    },
+    {
+      id: "wish-custom-004",
+      name: "Dicky Kurnia",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "ROY_THANKS_PRAYER_WISHES",
+      text: "Makasih banyak Roy udah sabar bantuin belajar dan ngejelasin hal-hal yang tadinya bikin pusing sampai paham. Semoga langkahmu ke depan makin mantap, dimudahkan segala rencana baiknya, dan selalu dalam lindungan-Nya."
+    },
+    {
+      id: "wish-custom-005",
+      name: "Fajar Nugroho",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "ROY_THANKS_PRAYER_WISHES",
+      text: "Makasih ya Roy atas arahan dan dorongannya yang bikin banyak hal jadi lebih terarah dan ringan. Semoga Allah karuniakan keteguhan hati, kebahagiaan, dan keberkahan yang terus mengalir buat kamu dan Fairuz."
+    },
 
-  const WEDDING_WISHES_DATA = {
+    // --- FAY_THANKS_PRAYER_WISHES ---
+    {
+      id: "wish-custom-006",
+      name: "Aisyah Zahra",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "FAY_THANKS_PRAYER_WISHES",
+      text: "Makasih banyak ya Kak Fay, dulu udah sabar ngajarin ngaji privat pelan-pelan dari iqra sampai ngaji lancar. Semoga Allah Subhanahu wa Ta'ala senantiasa melimpahkan rahmat, taufiq, dan hidayah-Nya kepada Kak Fay, menenangkan hati Kak Fay dalam setiap keadaan, serta menjadikan setiap huruf dan ilmu yang pernah diajarkan menjadi amal jariyah dan keberkahan yang terus mengalir."
+    },
+    {
+      id: "wish-custom-007",
+      name: "Salma Kamila",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "FAY_THANKS_PRAYER_WISHES",
+      text: "Makasih ya Kak Fay atas waktu, kesabaran, dan bimbingannya selama ngaji privat dulu. Semoga Allah SWT menjaga Kak Fay dalam lindungan-Nya, mengokohkan iman dan ketakwaan Kak Fay, melapangkan jalan kebaikan di rumah tangga yang baru, serta mengabulkan doa-doa terbaik Kak Fay dengan cara yang paling indah."
+    },
+
+    // --- OFFICE_AND_SUPERVISOR_WISHES ---
+    {
+      id: "wish-custom-008",
+      name: "Rizky Pratama",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OFFICE_AND_SUPERVISOR_WISHES",
+      text: "Boskuuu akhirnya sah juga! Di kantor biasanya ngebut ngejar jadwal, nah sekarang ngebut ke pelaminan bareng Fairuz. Sehat dan langgeng terus ya Bos!"
+    },
+    {
+      id: "wish-custom-009",
+      name: "Bpk. Hendra Wijaya (Supervisor)",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OFFICE_AND_SUPERVISOR_WISHES",
+      text: "Wah akhirnya jadi saksi juga nih! Jujur ikutan penasaran pernikahan orang Pakistan gimana nih nuansanya—pasti meriah dan hangat. Selamat ya Royhan dan Fairuz, semoga sakinah mawaddah warahmah."
+    },
+    {
+      id: "wish-custom-010",
+      name: "Siti Rahmawati",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OFFICE_AND_SUPERVISOR_WISHES",
+      text: "Ikut terharu ngelihat Royhan melangkah ke jenjang pernikahan. Tim kantor ikut mendoakan semoga rumah tangga Roy dan Fairuz selalu penuh keberkahan dan saling menguatkan."
+    },
+    {
+      id: "wish-custom-011",
+      name: "Dimas Anggara",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OFFICE_AND_SUPERVISOR_WISHES",
+      text: "Boskuuu, besok-besok kalau lagi bahas rencana kerja jangan lupa izin dulu ke istri ya Bos, hehe. Lancar sampai hari H di Malang!"
+    },
+    {
+      id: "wish-custom-012",
+      name: "Ibu Ratna Sari (Supervisor)",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OFFICE_AND_SUPERVISOR_WISHES",
+      text: "Akhirnya jadi saksi nikah anak buah sendiri juga nih! Sambil penasaran pernikahan orang Pakistan gimana sih adat dan suasananya—semoga acaranya lancar dan rumahnya adem ayem ya Roy & Fay."
+    },
+
+    // --- JAKARTA_LU_GUE_WISHES ---
+    {
+      id: "wish-custom-013",
+      name: "Kevin Saputra",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "JAKARTA_LU_GUE_WISHES",
+      text: "Gokil sih lu Roy, tau-tau udah mau akad aja! Anak cabang Jakarta ikut ngerayain dari jauh, awas lu lupa ngabarin pas main ke JKT lagi."
+    },
+    {
+      id: "wish-custom-014",
+      name: "Nadya Putri",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "JAKARTA_LU_GUE_WISHES",
+      text: "Ikut seneng banget liat lu akhirnya nemu yang pas, Roy. Semoga lu sama Fairuz makin solid, saling jaga, dan selalu dikasih rezeki yang berkah."
+    },
+    {
+      id: "wish-custom-015",
+      name: "Bimo Aditya",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "JAKARTA_LU_GUE_WISHES",
+      text: "Congrats ya bro! Gue sama anak-anak Jakarta udah siap gas doa bareng, pokoknya lu jangan tegang pas ijab, tarik napas aja dulu."
+    },
+    {
+      id: "wish-custom-016",
+      name: "Tari Kusuma",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "JAKARTA_LU_GUE_WISHES",
+      text: "Turut bahagia banget buat lu dan Fairuz! Semoga rumah tangga kalian isinya adem, ngobrolnya nyambung terus, dan nggak kehabisan alasan buat saling sayang."
+    },
+    {
+      id: "wish-custom-017",
+      name: "Aldo Ramadhan",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "JAKARTA_LU_GUE_WISHES",
+      text: "Wihh akhirnya gue keduluan juga sama lu Roy! Sukses terus buat acara di Malang, ditunggu cerita seru lu sama Fairuz pas ketemu di kantor Jakarta."
+    },
+
+    // --- JAVANESE_DIALECT_WISHES ---
+    {
+      id: "wish-custom-018",
+      name: "Cak Yanto",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "JAVANESE_DIALECT_WISHES",
+      text: "Mugi-mugi diparingi lancar kabeh tekan dina H, Royhan lan Fairuz. Sing rukun, ayem tentrem, lan saling njaga nganti tuwek yo rek."
+    },
+    {
+      id: "wish-custom-019",
+      name: "Mbak Luluk",
+      badge: "Keluarga",
+      category: "keluarga",
+      stream: "initial",
+      sourceGroup: "JAVANESE_DIALECT_WISHES",
+      text: "Alhamdulillah wis gathuk tenan iki, mugi-mugi dadi keluarga sakinah mawaddah warahmah. Sing sabar lan ngemong yo mas, mugi tansah pinaringan berkah."
+    },
+    {
+      id: "wish-custom-020",
+      name: "Mas Bayu",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "JAVANESE_DIALECT_WISHES",
+      text: "Waduh manteb tenan iki, nang Malang pisan acarane! Ojo lali mangan sek sadurunge akad ben ora ndredeg, mugi lancar pol yo!"
+    },
+    {
+      id: "wish-custom-021",
+      name: "Bu Endang",
+      badge: "Keluarga",
+      category: "keluarga",
+      stream: "initial",
+      sourceGroup: "JAVANESE_DIALECT_WISHES",
+      text: "Nderek bungah sanget nggih Nak Royhan lan Fairuz. Mugi Gusti Allah paring kabagyan, kesehatan, lan rezeki sing barokah kangge bebrayan anyar."
+    },
+    {
+      id: "wish-custom-022",
+      name: "Ari Wibowo",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "JAVANESE_DIALECT_WISHES",
+      text: "Suwun wis dadi kanca sing apik selama iki, Roy. Mugi-mugi omah-omahmu karo Fairuz tansah tentrem lan adoh saking rubeda."
+    },
+
+    // --- OVERSEAS_TRAVEL_ENGLISH_WISHES ---
+    {
+      id: "wish-custom-023",
+      name: "Liam Bennett",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "I am so grateful to have met Roy through our overseas travel work—his calm coordination and genuine kindness made every trip smoother. Wishing Royhan and Fairuz a lifetime of peace and happiness."
+    },
+    {
+      id: "wish-custom-024",
+      name: "Noah Miller",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "So grateful to know Roy from our international travel projects! Always steady under pressure and generous with help. Warmest blessings to Royhan and Fairuz."
+    },
+    {
+      id: "wish-custom-025",
+      name: "Oliver Hayes",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Grateful to have worked with Roy on foreign travel routes—Fairuz, if Roy starts checking itineraries and schedules in his sleep, just tell him the flight is already on time!"
+    },
+    {
+      id: "wish-custom-026",
+      name: "Ethan Brooks",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Knowing Roy through overseas travel work has truly been a blessing. May Allah fill Royhan and Fairuz's home with barakah, harmony, and lasting joy."
+    },
+    {
+      id: "wish-custom-027",
+      name: "Sophia Carter",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "I feel deeply grateful to know Roy from our overseas travel collaborations. Wishing Royhan and Fairuz endless warmth, mutual respect, and grace in every season."
+    },
+    {
+      id: "wish-custom-028",
+      name: "Chloe Foster",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Grateful for every overseas travel coordination with Roy! Just a friendly reminder to Roy and Fay: married life is a journey to enjoy, not a tight transfer window."
+    },
+    {
+      id: "wish-custom-029",
+      name: "Hannah Reid",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "So grateful to have crossed paths with Roy through international travel work—such a thoughtful colleague. Sending heartfelt prayers for Royhan and Fairuz."
+    },
+    {
+      id: "wish-custom-030",
+      name: "Lucas Morgan",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Grateful for all the overseas travel teamwork with Roy! Wishing you both smooth sailing ahead with plenty of laughs along the way."
+    },
+    {
+      id: "wish-custom-031",
+      name: "Maya Patel",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Truly grateful to know Roy through our foreign travel connections. May Royhan and Fairuz be blessed with serenity, wisdom, and deep affection."
+    },
+    {
+      id: "wish-custom-032",
+      name: "Daniel Vance",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Grateful to know Roy from our international travel work—cheers to Royhan and Fairuz on this big day, wishing you comfort and joy wherever life takes you!"
+    },
+    {
+      id: "wish-custom-033",
+      name: "Grace Mitchell",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "I'm so grateful to know Roy through our overseas travel work—his patience and care stood out every single time. Wishing Royhan and Fairuz a truly blessed marriage."
+    },
+    {
+      id: "wish-custom-034",
+      name: "Caleb Turner",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "OVERSEAS_TRAVEL_ENGLISH_WISHES",
+      text: "Grateful for working with Roy on overseas travel—now Roy has a lifelong co-pilot in Fairuz. Congratulations to you both!"
+    },
+
+    // --- FAMILY_AND_CLOSE_FRIENDS ---
+    {
+      id: "wish-custom-035",
+      name: "Camelia",
+      badge: "Keluarga",
+      category: "keluarga",
+      stream: "initial",
+      sourceGroup: "FAMILY_AND_CLOSE_FRIENDS",
+      text: "Akhirnya ya Abaang sama Kak Faay! Dari dulu lihat Abaang naik turun sendiri, sekarang udah nemu rumah pulang yang pas bangeet bangeet..my princess Kak Faaya, titip Abaangku yang bawel dan gemoy ini ya, kemaren lihat kalian di acara lamaran udah banyak yang bilang cocok banget udah kaya pasangan Sorgaa,semoga sampai surga kalian!!."
+    },
+    {
+      id: "wish-custom-036",
+      name: "Jihan and Family",
+      badge: "Keluarga",
+      category: "keluarga",
+      stream: "initial",
+      sourceGroup: "FAMILY_AND_CLOSE_FRIENDS",
+      text: "Barakallahu lakuma ya Bang Royhan dan Fay! Semoga sakinah, mawaddah, warahmah selalu. Kami sekeluarga mendoakan yang terbaik dan siap hadir meramaikan hari bahagia di Malang!"
+    },
+    {
+      id: "wish-custom-037",
+      name: "Om Farhan & Keluarga",
+      badge: "Keluarga",
+      category: "keluarga",
+      stream: "initial",
+      sourceGroup: "FAMILY_AND_CLOSE_FRIENDS",
+      text: "Om bangga sm kamu Roy 🥺 Alhamdulillah akhirnyaaa om bisa lihat kamu nikah ini.. Semoga jadi imam yang sabar, bijak, dan membahagiakan Fairuz seumur hidup, Fairuz yakin yah percaya sama om kamu ga salah nikahi orang mungkin kamu beruntung dapat dia..luarbiasa ini anak 1 selalu bikin orang geleng kepala hhaha.."
+    },
+
+    // --- COMMUNITY_AND_PENGAJIAN ---
+    {
+      id: "wish-custom-038",
+      name: "Surabaya Mengaji",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "COMMUNITY_AND_PENGAJIAN",
+      arabic: "بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+      text: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Dari Surabaya Mengaji, kami mendoakan Royhan Omar Althaf dan Fairuz Aulia Humaira menjadi keluarga yang kokoh di atas ilmu, taqwa, dan saling menuntun ke surga."
+    },
+    {
+      id: "wish-custom-039",
+      name: "Malang Mengaji",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "COMMUNITY_AND_PENGAJIAN",
+      arabic: "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِهِمَا وَأَصْلِحْ ذَاتَ بَيْنِهِمَا",
+      text: "Allahumma allif baina qulubihima wa ashlih dzata bainihima. Selamat menempuh hidup baru di Bumi Arema, Malang Mengaji turut mendoakan rumah tangga Roy & Fay penuh sakinah, mawaddah, warahmah, serta keberkahan rezeki."
+    },
+
+    // --- FRIENDS_BANTER ---
+    {
+      id: "wish-custom-040",
+      name: "Bagas",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "FRIENDS_BANTER",
+      text: "Waahwahwaaah mbaak hatii\" nii klo udh motoran aura farmingnya meluapluap dimaskerin aja mbak kalo dah nikah hahahahaaa🤭Peace✌🏼"
+    },
+    {
+      id: "wish-custom-041",
+      name: "Nisa",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "FRIENDS_BANTER",
+      text: "Eeh Faaayruuz udaah benerran niih🤭🤭 Kemarin masih pada nebak-nebak, tau-tau udah nyebar undangan aja. Lancar-lancar sampai hari H ya kalian!"
+    },
+    {
+      id: "wish-custom-042",
+      name: "Dina",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "FRIENDS_BANTER",
+      text: "Duduuuh inisih kaya nikahan Arabic atau Indiaa Atauu Malay yg manaaniii hehehe🤭✌🏼 Pokoknya yang penting undangan makan & doa restunya valid, gaskeun ke Malang!"
+    },
+    {
+      id: "wish-custom-043",
+      name: "Ayu",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "FRIENDS_BANTER",
+      text: "Baang Roy jangan lupa nyanyiin buat dia juga ntar yaa di nikahaan ditungguuuu abaangkuh! Jangan grogi ya Bang, anggap aja lagi soundcheck depan pasukan!"
+    },
+    {
+      id: "wish-custom-044",
+      name: "Tasya",
+      badge: "Becanda & Wanti-wanti",
+      category: "becanda",
+      stream: "initial",
+      sourceGroup: "FRIENDS_BANTER",
+      text: "Faaay jangan sampe kendoor kencangiin😂🤭🤭 Pegang komandonya yang solid ya Fay, biar kapal jalan lurus terus ke pelaminan dan seterusnya!"
+    },
+
+    // --- SPECIAL_REFLECTION ---
+    {
+      id: "wish-custom-045",
+      name: "Jaehan",
+      badge: "Haru & Doa",
+      category: "haru",
+      stream: "initial",
+      sourceGroup: "SPECIAL_REFLECTION",
+      text: "Jujur ngetik ini sambil senyum dan mata ikutan panas, Bang. Kita pernah ada di fase di mana rasanya semuanya berat dan penuh tanya, pernah jadi bagian terindah di masa lalu yang akhirnya belajar saling merelakan. Hari ini ngelihat Abang berdiri di titik ini, aku bangga banget sama Abang—bangga karena Abang nggak berhenti bertumbuh dan tetap milih jadi laki-laki yang baik. Tumbuhin cintamu di tempat yang bener ya, Bang. Aku yakin ini saatnya, dan semoga sama Fay, Abang nemuin rumah yang bikin hati tenang selamanya."
+    }
+  ];
+      {
   "meta": {
     "title": "Royhan & Fairuz Wedding Wishes",
     "version": "2.1.0",
@@ -17,7 +444,7 @@
   },
   "initial_wishes": [
     {
-      "id": "wish-0003",
+      "id": "wish-0001",
       "name": "Jaehan Wahyu",
       "badge": "Becanda & Wanti-wanti",
       "category": "becanda",
@@ -26,7 +453,7 @@
       "text": "Ehh itu siapaa tolong kondisikan dong jangan komen aneh\" disini ini untuk ucapan ya bukan kolom komentar netizen @Sandra, @Niken"
     },
     {
-      "id": "wish-0001",
+      "id": "wish-0002",
       "name": "Sandra",
       "badge": "Becanda & Wanti-wanti",
       "category": "becanda",
@@ -35,7 +462,7 @@
       "text": "Yaah telat eh, telat keduluan deh. Mbak Fairuz selamat yah,, aku hanyalah temen si buat Bang Roy..sayangnya aku ga dibukain pintu huhu"
     },
     {
-      "id": "wish-0002",
+      "id": "wish-0003",
       "name": "Niken",
       "badge": "Becanda & Wanti-wanti",
       "category": "becanda",
