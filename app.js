@@ -67,7 +67,7 @@
     const stream = String(item.stream || "initial").trim() || "initial";
     const sourceGroup = String(item.sourceGroup || item.source_group || "").trim();
     const specialFlags = String(item.specialFlags || item.special_flags || "").trim();
-    const sheetStatus = String(item.sheetStatus || "Approved").trim();
+    const sheetStatus = String(item.sheetStatus || item.status || "Approved").trim() || "Approved";
 
     return Object.assign({}, item, {
       id,
@@ -228,7 +228,8 @@
           normalizeWishRecord(
             Object.assign({}, row, {
               name: row.senderName || row.name,
-              text: row.wishMessage || row.text
+              text: row.wishMessage || row.text,
+              sheetStatus: row.status || row.sheetStatus || "Approved"
             }),
             idx
           )
@@ -245,7 +246,7 @@
       );
 
       wishesData = mergeUniqueWishes(
-        mergeUniqueWishes(wishesData, sheetStatic),
+        mergeUniqueWishes(normalizedSheet, mergeUniqueWishes(wishesData, sheetStatic)),
         userSubmittedWishes
       );
 
@@ -983,6 +984,7 @@
         category: normalizedCategory,
         stream: "live_stream",
         sourceGroup: "web-rsvp",
+        sheetStatus: "Approved",
         text: wishVal,
         wishMessage: wishVal,
         createdAt: new Date().toISOString()
@@ -1020,7 +1022,6 @@
           const nextUniqueWish = liveStreamQueue.shift();
           if (nextUniqueWish) {
             wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
-            postToAppsScript(buildSheetPayload(nextUniqueWish, "live_stream"));
             renderWishes();
 
             const firstCard = document.querySelector("#wishesList .wish-item");
