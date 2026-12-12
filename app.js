@@ -1042,6 +1042,9 @@
 
   applyLanguage("id");
   syncWishesFromSheet();
+  setInterval(() => {
+    syncWishesFromSheet();
+  }, 20000);
 
   if (wishesData.length === 0 && typeof fetch === "function") {
     fetch("./wishes.json", { cache: "no-store" })
