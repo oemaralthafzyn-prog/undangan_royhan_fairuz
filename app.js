@@ -5,8 +5,13 @@
 
   function extractInitialWishes() {
     const store = window.WeddingWishesStore || {};
-    if (Array.isArray(window.WEDDING_WISHES_DATA?.wishes)) {
-      return window.WEDDING_WISHES_DATA.wishes;
+    const data = window.WEDDING_WISHES_DATA || {};
+
+    if (Array.isArray(data.initial_wishes)) {
+      return data.initial_wishes;
+    }
+    if (Array.isArray(data.wishes)) {
+      return data.wishes;
     }
     if (Array.isArray(store.wishesData)) {
       return store.wishesData;
@@ -104,9 +109,11 @@
   let wishesData = mergeUniqueWishes(fallbackWishes, userSubmittedWishes);
   let liveStreamQueue = Array.isArray(rawStore.liveStreamQueue)
     ? [...rawStore.liveStreamQueue]
-    : Array.isArray(window.WEDDING_WISHES_DATA?.liveStreamQueue)
-      ? [...window.WEDDING_WISHES_DATA.liveStreamQueue]
-      : [];
+    : Array.isArray(window.WEDDING_WISHES_DATA?.live_stream_wishes)
+      ? [...window.WEDDING_WISHES_DATA.live_stream_wishes]
+      : Array.isArray(window.WEDDING_WISHES_DATA?.liveStreamQueue)
+        ? [...window.WEDDING_WISHES_DATA.liveStreamQueue]
+        : [];
 
   const normalizeSequence =
     typeof rawStore.normalizeSequence === "function"
@@ -852,8 +859,11 @@
                 : [];
         if (list.length > 0 && wishesData.length === 0) {
           wishesData = mergeUniqueWishes(list, userSubmittedWishes);
-          if (Array.isArray(jsonData.liveStreamQueue) && liveStreamQueue.length === 0) {
-            liveStreamQueue = [...jsonData.liveStreamQueue];
+          if (liveStreamQueue.length === 0) {
+            const extraQueue = jsonData.live_stream_wishes || jsonData.liveStreamQueue;
+            if (Array.isArray(extraQueue)) {
+              liveStreamQueue = [...extraQueue];
+            }
           }
           renderWishes();
         }
