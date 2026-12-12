@@ -966,40 +966,38 @@
     });
   }
 
-  (function startOnceOnlyWishesStream() {
-    const intervalsMs = [4000, 5600, 7200, 4800, 8400, 6200];
+ (function startOnceOnlyWishesStream() {
+  const intervalsMs = [4000, 5600, 7200, 4800, 8400, 6200];
 
-    function scheduleNextWish() {
+  function scheduleNextWish() {
+    if (liveStreamQueue.length === 0) return;
+    const chosenMs = intervalsMs[Math.floor(Math.random() * intervalsMs.length)];
+
+    setTimeout(() => {
       if (liveStreamQueue.length === 0) return;
+      if (currentSearch.trim() === "" && currentPage === 1) {
+        const nextUniqueWish = liveStreamQueue.shift();
+        if (nextUniqueWish) {
+          wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
+          postToAppsScript(buildSheetPayload(nextUniqueWish, "live_stream"));
+          renderWishes();
 
-      const chosenMs = intervalsMs[Math.floor(Math.random() * intervalsMs.length)];
-      setTimeout(() => {
-        if (liveStreamQueue.length === 0) return;
-
-        if (currentSearch.trim() === "" && currentPage === 1) {
-          const nextUniqueWish = liveStreamQueue.shift();
-          if (nextUniqueWish) {
-            wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
-            renderWishes();
-
-            const firstCard = document.querySelector("#wishesList .wish-item");
-            if (firstCard) {
-              firstCard.style.transition = "background-color 0.65s ease";
-              firstCard.style.backgroundColor = "#fff3d6";
-              setTimeout(() => {
-                firstCard.style.backgroundColor = "";
-              }, 950);
-            }
+          const firstCard = document.querySelector("#wishesList .wish-item");
+          if (firstCard) {
+            firstCard.style.transition = "background-color 0.65s ease";
+            firstCard.style.backgroundColor = "#fff3d6";
+            setTimeout(() => {
+              firstCard.style.backgroundColor = "";
+            }, 950);
           }
         }
+      }
+      scheduleNextWish();
+    }, chosenMs);
+  }
 
-        scheduleNextWish();
-      }, chosenMs);
-    }
-
-    scheduleNextWish();
-  })();
-
+  scheduleNextWish();
+})();
   applyLanguage("id");
   syncWishesFromSheet();
 
