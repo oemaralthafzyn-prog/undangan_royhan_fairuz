@@ -2,7 +2,7 @@
   "use strict";
 
   const USER_WISHES_STORAGE_KEY = "royhan_fairuz_user_wishes_v1";
-  // Ganti dengan URL Web App (/exec) hasil Deploy Google Apps Script kamu
+  // URL Web App (/exec) hasil Deploy Google Apps Script
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyekzb_CV9sHmlTaJzVTrnMhEltRd5Z8fFMlKLf2yHrTy3KA74cu4evzzNEsYY7TaY-/exec";
 
   function extractInitialWishes() {
@@ -57,7 +57,7 @@
       ? rawCategory
       : rawCategory.includes("keluarga") || rawCategory.includes("family")
         ? "keluarga"
-        : rawCategory.includes("becanda") || rawCategory.includes("lucu") || rawCategory.includes("fun")
+        : rawCategory.includes("becanda") || rawCategory.includes("wanti") || rawCategory.includes("lucu") || rawCategory.includes("fun")
           ? "becanda"
           : "haru";
 
@@ -160,7 +160,10 @@
     };
   }
 
-  async function postToAppsScript(payloadObj) {
+  const sheetSendQueue = [];
+  let isProcessingSheetQueue = false;
+
+  async function sendSinglePayloadToAppsScript(payloadObj) {
     const endpoint = String(APPS_SCRIPT_URL || window.WEDDING_APPS_SCRIPT_URL || "").trim();
     if (!endpoint || typeof fetch !== "function") return false;
 
@@ -175,6 +178,28 @@
     } catch (_) {
       return false;
     }
+  }
+
+  function processSheetQueue() {
+    if (isProcessingSheetQueue || sheetSendQueue.length === 0) return;
+    isProcessingSheetQueue = true;
+
+    const nextPayload = sheetSendQueue.shift();
+    sendSinglePayloadToAppsScript(nextPayload).finally(() => {
+      setTimeout(() => {
+        isProcessingSheetQueue = false;
+        if (sheetSendQueue.length > 0) {
+          processSheetQueue();
+        }
+      }, 450);
+    });
+  }
+
+  function postToAppsScript(payloadObj) {
+    if (!payloadObj || typeof payloadObj !== "object") return false;
+    sheetSendQueue.push(payloadObj);
+    processSheetQueue();
+    return true;
   }
 
   async function syncWishesFromSheet() {
@@ -209,7 +234,6 @@
 
       if (normalizedSheet.length === 0) return;
 
-      // Pisahkan baris stream live vs initial/user dari sheet
       const sheetLive = normalizedSheet.filter((w) =>
         /live/i.test(String(w.stream || ""))
       );
@@ -246,7 +270,6 @@
     }
   }
 
-  // Helper opsional di window untuk sinkronisasi batch data lokal ke Sheet per 150 baris
   window.WeddingWishSync = {
     syncFromSheet: syncWishesFromSheet,
     syncLocalBatchToSheet: async function syncLocalBatchToSheet(batchSize = 150) {
@@ -261,7 +284,7 @@
 
       for (let i = 0; i < combined.length; i += batchSize) {
         const chunk = combined.slice(i, i + batchSize);
-        const ok = await postToAppsScript({
+        const ok = await sendSinglePayloadToAppsScript({
           action: "syncBatch",
           items: chunk
         });
@@ -929,18 +952,30 @@
       e.preventDefault();
       const nameInput = document.getElementById("guestNameInput");
       const attSelect = document.getElementById("attendanceSelect");
+      const catSelect = document.getElementById("wishCategory");
       const wishInput = document.getElementById("wishInput");
 
       const nameVal = nameInput ? nameInput.value.trim() : "";
       const attVal = attSelect ? attSelect.value : "";
+      const rawCatVal = catSelect ? String(catSelect.value || "").trim().toLowerCase() : "haru";
       const wishVal = wishInput ? wishInput.value.trim() : "";
       if (!nameVal || !wishVal) return;
+
+      const normalizedCategory = rawCatVal.includes("keluarga")
+        ? "keluarga"
+        : rawCatVal.includes("becanda") || rawCatVal.includes("wanti")
+          ? "becanda"
+          : "haru";
+
+      const badgeLabel = [attVal, catSelect && catSelect.value ? catSelect.value : ""]
+        .filter(Boolean)
+        .join(" • ") || "Doa & Ucapan";
 
       const newWish = {
         id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name: nameVal,
-        badge: attVal,
-        category: "haru",
+        badge: badgeLabel,
+        category: normalizedCategory,
         stream: "live_stream",
         sourceGroup: "web-rsvp",
         text: wishVal,
@@ -966,42 +1001,42 @@
     });
   }
 
- (function startOnceOnlyWishesStream() {
-  const intervalsMs = [4000, 5600, 7200, 4800, 8400, 6200];
+  (function startOnceOnlyWishesStream() {
+    const intervalsMs = [4000, 5600, 7200, 4800, 8400, 6200];
 
-  function scheduleNextWish() {
-    if (liveStreamQueue.length === 0) return;
-    const chosenMs = intervalsMs[Math.floor(Math.random() * intervalsMs.length)];
-
-    setTimeout(() => {
+    function scheduleNextWish() {
       if (liveStreamQueue.length === 0) return;
-      if (currentSearch.trim() === "" && currentPage === 1) {
-        const nextUniqueWish = liveStreamQueue.shift();
-        if (nextUniqueWish) {
-          wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
-          postToAppsScript(buildSheetPayload(nextUniqueWish, "live_stream"));
-          renderWishes();
+      const chosenMs = intervalsMs[Math.floor(Math.random() * intervalsMs.length)];
 
-          const firstCard = document.querySelector("#wishesList .wish-item");
-          if (firstCard) {
-            firstCard.style.transition = "background-color 0.65s ease";
-            firstCard.style.backgroundColor = "#fff3d6";
-            setTimeout(() => {
-              firstCard.style.backgroundColor = "";
-            }, 950);
+      setTimeout(() => {
+        if (liveStreamQueue.length === 0) return;
+        if (currentSearch.trim() === "" && currentPage === 1) {
+          const nextUniqueWish = liveStreamQueue.shift();
+          if (nextUniqueWish) {
+            wishesData = mergeUniqueWishes(wishesData, [nextUniqueWish]);
+            postToAppsScript(buildSheetPayload(nextUniqueWish, "live_stream"));
+            renderWishes();
+
+            const firstCard = document.querySelector("#wishesList .wish-item");
+            if (firstCard) {
+              firstCard.style.transition = "background-color 0.65s ease";
+              firstCard.style.backgroundColor = "#fff3d6";
+              setTimeout(() => {
+                firstCard.style.backgroundColor = "";
+              }, 950);
+            }
           }
         }
-      }
-      scheduleNextWish();
-    }, chosenMs);
-  }
+        scheduleNextWish();
+      }, chosenMs);
+    }
 
-  scheduleNextWish();
-})();
+    scheduleNextWish();
+  })();
+
   applyLanguage("id");
   syncWishesFromSheet();
 
-  // Fallback jika wishes.js belum mengisi data saat app.js dieksekusi
   if (wishesData.length === 0 && typeof fetch === "function") {
     fetch("./wishes.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
